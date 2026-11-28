@@ -1,0 +1,126 @@
+\subsection{The limiting value of the cyclic third moment}
+\begin{lema}[An exact identity]\label{lem:identidad-t}
+For every $R\in\Lat_{m,n}$, $\sum_{c\ne1,2}t_{12c}=(m-2)\,|S_1\cap S_2|$. Hence, under $\mu_m$,
+\[
+ \Cov(\cod_{12},t_{123})=\frac{m-2}{n-2}\,\Var\cod,\qquad
+ \Cov(\cod_{12},\cod_{13})=-\frac{\Var\cod}{n-2}.
+\]
+The same holds for $R^{-r}$, with $m-1$ in place of $m$, under the joint law of $(R,r)$.
+\end{lema}
+\begin{proof}
+Every symbol lies in exactly $m$ columns, one for each row. A symbol common to columns $1$ and $2$ lies
+in $m-2$ other columns, each of which counts it in its $t_{12c}$. Likewise
+$\sum_{j\ne1}|S_1\cap S_j|=m(m-1)$. The covariances follow from the symmetry between the columns
+$3,\dots,n$, which the law of $R^{-r}$ also has.
+\end{proof}
+
+\begin{lema}[Three cells]\label{lem:tres}
+In the situation of (M5) there is $C_3'$, depending only on $(M_0,\gamma)$, such that for cells
+$e,f,h$ of the support in distinct rows and columns,
+$\per M_{efh}/\per M=(1+\theta_{efh})/\ell^3$ with $|\theta_{efh}|\le C_3'/n$.
+\end{lema}
+\begin{proof}
+$\per M_{efh}/\per M=(\per M_e/\per M)(\per(M_e)_{fh}/\per M_e)$, and the first factor is
+$(1+\theta_e)/\ell$. The minor $M_e$ is not regular. Its scaling lies in the class $(2M_0,\gamma/2)$,
+by the stability of the class under minors~\cite[Section~2]{m1}, and it satisfies (H) at size $n-1$
+with constants $(\frac54M_0,\frac34\gamma)$ by Proposition~\ref{prop:torres}(b) (with $C_p=M_0$ and
+$\gamma_A=\gamma$ for $M$). By Proposition~\ref{prop:torres}(c), the rook point $p'$ of $M_e$ satisfies
+$|p'_f/p_f-1+\mathsf G(e,f)|\le C/n^2$, and $|\mathsf G(e,f)|\le C/n$ because $e$ and $f$ share no
+line; hence $p'_f=\ell^{-1}(1+O(1/n))$, and likewise $p'_h$. Proposition~\ref{prop:torres}(c), applied
+to $M_e$, gives $\pi^T_{fh}(M_e)=p'_fp'_h(1+O(1/n))$. The scalings of $M_e$ and $(M_e)_{fh}=M_{efh}$ lie
+in the classes $(2M_0,\gamma/2)$ and $(8M_0,\gamma/8)$, on which $|g_T|\le C/n$~\cite[Lemma~2.1]{m1}.
+By~\eqref{eq:cocientes} for $M_e$, the second factor is $\ell^{-2}(1+O(1/n))$.
+\end{proof}
+
+Let $A=\uno[\sigma(1)\in S_2^-]$ and $A'=\uno[\sigma(2)\in S_1^-]$, so that $c^{12}=A+A'$ is the
+increment of $\cod_{12}$ when the row is added; $A_1,A_2,B_1,B_2$ and $Q_r$ are those of the proof of
+Proposition~\ref{prop:tercer}, with $c^{13}=A_1+A_2$ and $c^{23}=B_1+B_2$. Let $Q'_r$ be the analogue of
+$Q_r$ for the pairs $\{1,2\}$ and $\{2,3\}$, which share column $2$.
+
+\begin{lema}[A product of three increments]\label{lem:tres-incrementos}
+Let $U_1=c^{12}$, $U_2=c^{13}$, $U_3=c^{23}$ be evaluated at a uniform perfect matching $\sigma$ of
+$M_{R^{-r}}$, and let $\sigma'$ be an independent copy. If $R\in\G$, then
+$\E\bigl[U_1(\sigma)(U_2(\sigma)-U_2(\sigma'))(U_3(\sigma)-U_3(\sigma'))\bigr]=2\,\E[U_1]\,Q_r+O(1/n)$.
+\end{lema}
+\begin{proof}
+Expanding, the expectation equals $\Cov(U_1U_2,U_3)-\E U_2\,\Cov(U_1,U_3)+\E U_1\,\Cov(U_2,U_3)$. By
+the proof of Proposition~\ref{prop:tercer}, $\Cov(U_2,U_3)=Q_r+O(1/n)$ and $\Cov(U_1,U_3)=Q'_r+O(1/n)$.
+For $\Cov(U_1U_2,U_3)$ there are eight terms $\Cov(XY,Z)$ with $X\in\{A,A'\}$, $Y\in\{A_1,A_2\}$ and
+$Z\in\{B_1,B_2\}$. Since $\sigma(c)\notin S_c^-$, an indicator $\uno[\sigma(c)\in S_{c'}^-]$ can be $1$
+only at a symbol of $S_{c'}^-\setminus S_c^-$. If $X$, $Y$ and $Z$ depend on cells of three distinct
+columns, as for $(A,A_2,B_1)$ and $(A',A_1,B_2)$, their sets of possible symbols ($S_2^-\setminus S_1^-$,
+$S_1^-\setminus S_3^-$, $S_3^-\setminus S_2^-$ and $S_1^-\setminus S_2^-$, $S_3^-\setminus S_1^-$,
+$S_2^-\setminus S_3^-$) are pairwise disjoint. If $X$ and $Y$ depend on the same column and $Z$ on
+another, as for $(A,A_1,B_1)$ and $(A,A_1,B_2)$, the sets of $A$ and $A_1$ may intersect, but $AA_1$ is
+the indicator of the single event $\sigma(1)\in(S_2^-\cap S_3^-)\setminus S_1^-$, whose set of symbols is
+disjoint from those of $B_1$ and $B_2$, namely $S_3^-\setminus S_2^-$ and $S_2^-\setminus S_3^-$. In
+both cases the cells involved lie in distinct rows and columns of the mask, and the covariance is
+$O(1/n)$ by (M5) and Lemma~\ref{lem:tres}. If $Z$ depends on the same
+column as one of the
+other two, the covariance factorises up to $O(1/n)$:
+$\Cov(AA_2,B_2)=\PP(A)\Cov(A_2,B_2)+O(1/n)$, $\Cov(A'A_1,B_1)=\PP(A_1)\Cov(A',B_1)+O(1/n)$,
+$\Cov(A'A_2,B_2)=\PP(A')\Cov(A_2,B_2)+O(1/n)$ and $\Cov(A'A_2,B_1)=\PP(A_2)\Cov(A',B_1)+O(1/n)$,
+with $\Cov(A_2,B_2)=Q_r+O(1/n)$ and $\Cov(A',B_1)=Q'_r+O(1/n)$. Thus
+$\Cov(U_1U_2,U_3)=\E U_1\,Q_r+\E U_2\,Q'_r+O(1/n)$, and the terms with $Q'_r$ cancel.
+\end{proof}
+
+\begin{proposicion}[Cyclic third moment, limiting value]\label{prop:T3}
+For $2\le m\le cn$,
+\[
+ \bigl|\E_{\mu_m}[X_{12}X_{13}X_{23}]-n\varsigma^3\bigr|\le C\sqrt n .
+\]
+\end{proposicion}
+\begin{proof}
+We use~\eqref{eq:identidad-W}. Given $(r,R^{-r})$, exchanging $\sigma_r$ and $\sigma'$ changes the
+sign of the three $\Delta_i$, so $\E[\Delta_1\Delta_2\Delta_3]=0$; and by Lemma~\ref{lem:xi2} and (M2),
+$|\E[\xi_i\bar Z_j\bar Z_k]|\le C/n$. Consider $\E[\bar Z_1\Delta_2\Delta_3]$, which equals the other two
+terms. With $\bar Z_1=\bar Z_1^-+c^{12}(\sigma_r)$,
+\[
+ \E[\bar Z_1\Delta_2\Delta_3]=\E\bigl[\bar Z_1^-\,\E[\Delta_2\Delta_3\mid r,R^{-r}]\bigr]
+ +\E\bigl[c^{12}(\sigma_r)\Delta_2\Delta_3\bigr].
+\]
+By Lemma~\ref{lem:tres-incrementos} the last term is $\E[2(\alpha_r+\beta_r)Q_r]+O(1/n)$. In the proof
+of Proposition~\ref{prop:tercer}, $\|Q_r-q_*\|_2\le C/\sqrt n$; moreover
+$\E Q_r=\nu_2-\tau'^2-\Cov(N_1,N_2)/\ell^2=O(1/n)$ with $\nu_2=(m-1)(m-2)/((n-1)(n-2))$, because the
+exact means of $\cod(R^{-r})$ and $t(R^{-r})$ give $\E N_{12}/\ell=\nu_2$ and $\E N_1/\ell=\tau'$, and
+$\Cov(N_1,N_2)=-\Var\cod(R^{-r})/(n-2)$ by Lemma~\ref{lem:identidad-t}. As the standard deviation of
+$\alpha_r+\beta_r$ is $O(n^{-1/2})$, that term is $O(1/n)$. For the first term,
+$\E[\Delta_2\Delta_3\mid r,R^{-r}]=2Q_r+\varrho_r$ with $|\varrho_r|\le C/n$ on $\G$, and
+$|\E[\bar Z_1^-\varrho_r]|\le C/\sqrt n$. What remains is $2\E[\bar Z_1^-Q_r]=2\Cov(\cod^-_{12},Q_r)+
+O(1/n)$, where $\cod^-=\cod(R^{-r})$ and $Q_r=N_{12}/\ell-N_1N_2/\ell^2$:
+\begin{itemize}
+\item $N_{12}=\cod^-_{12}-t^-_{123}$. By Lemma~\ref{lem:identidad-t} for $R^{-r}$,
+$\Cov(\cod^-_{12},N_{12})=\Var(\cod^-)\bigl(1-\frac{m-3}{n-2}\bigr)=\Var(\cod^-)\,\frac\ell{n-2}$, and
+$\Var(\cod^-)=\Var(w_r)=n\varsigma^2+O(1)$ by Step~1 of the proof of Proposition~\ref{prop:var3} and by
+Proposition~\ref{prop:var3}. So $\Cov(\cod^-_{12},N_{12})/\ell=\varsigma^2+O(1/n)$.
+\item $N_1=\bar n-\widetilde Z_{13}$ and $N_2=\bar n-\widetilde Z_{23}$, where $\widetilde Z$ are the
+centred codegrees of $R^{-r}$ and $\bar n\le n$ is a constant. Then $\Cov(\cod^-_{12},N_1N_2)=
+-\bar n[\Cov(\cod^-_{12},\cod^-_{13})+\Cov(\cod^-_{12},\cod^-_{23})]+\E[\widetilde Z_{12}\widetilde
+Z_{13}\widetilde Z_{23}]$. The two covariances are $O(1)$ by Lemma~\ref{lem:identidad-t}, and the third
+moment is $O(n)$ by Proposition~\ref{prop:tercer}, because $|\widetilde Z-\bar Z|\le4$. Divided by
+$\ell^2$, all this is $O(1/n)$.
+\end{itemize}
+Hence $\E[\bar Z_1\Delta_2\Delta_3]=2\varsigma^2+O(n^{-1/2})$, and~\eqref{eq:identidad-W} gives
+$\E W=\lamR^{-1}(2\varsigma^2+O(n^{-1/2}))$. As $1/\lamR=m\ell/(2(n-1))=n\varsigma/2+O(1)$,
+$\E W=n\varsigma^3+O(\sqrt n)$, and~\eqref{eq:XW} gives the claim.
+\end{proof}
+
+\begin{corolario}[The cubic trace, limiting value]\label{cor:traza3}
+For $1\le m\le cn$, $\bigl|\E_{\mu_m}\tr B^3-5g^3/n^2\bigr|\le Cn^{-5/2}$.
+\end{corolario}
+\begin{proof}
+In~\eqref{eq:traza3} the second term has mean $3(g/n)(\E\varepsilon_R-g^2/n)=3g^3/n^2+O(n^{-3})$ by
+Corollary~\ref{cor:eps3}, and the third $n(n-1)(n-2)(n\varsigma^3+O(\sqrt n))/d^6=g^3/n^2+O(n^{-5/2})$,
+because $n^4\varsigma^3/d^6=g^3/n^2$. If $m=1$, both sides are $O(n^{-5})$.
+\end{proof}
+When $m/n\to\tau\in(0,1)$, the trace $\tr B=g$ and the equivalents
+$\E\tr B^2\sim2g^2/n$ and $\E\tr B^3\sim5g^3/n^2$ give the first three moments $1,2,5$ of
+the Marchenko--Pastur law with ratio one after division by $n(g/n)^j$ in degree $j$.
+The positive-density assumption matters for these relative estimates. For $m=1$, $g=1/(n-1)$,
+and the $n-1$ nonzero eigenvalues of $B$ all equal $(n-1)^{-2}$. Thus
+\[
+ \frac{\tr B^2}{2g^2/n}=\frac{n}{2(n-1)}\longrightarrow\frac12,\qquad
+ \frac{\tr B^3}{5g^3/n^2}=\frac{n^2}{5(n-1)^2}\longrightarrow\frac15 .
+\]
+For $1\le m\le cn$, Corollaries~\ref{cor:eps3} and~\ref{cor:traza3} give uniform absolute
+errors $O(n^{-2})$ for $\E\tr B^2$ and $O(n^{-5/2})$ for $\E\tr B^3$.

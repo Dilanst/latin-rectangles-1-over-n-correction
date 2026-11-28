@@ -1,0 +1,111 @@
+\subsection{The error of the regression and the variance of the codegrees}
+We return to $R\sim\mu_m$. For a row $r$ we apply Section~\ref{sec:casilla} to $M=M_{R^{-r}}$, of
+degree $\ell=n-m+1$, with $(M_0,\gamma_*)$; on $\G$ its hypotheses hold by (M3). The matrices $b$, $B$,
+$B'$, $q$, $\dd$ and $\dd'$ are those of this mask.
+
+\begin{lema}[Three bounds in mean square]\label{lem:tres-cotas}
+For $2\le m\le cn$, every row $r$ and all $j,t\in[n]$,
+\[
+ \|\dd'_j\uno_{\G}\|_2\le\frac C{n^2},\qquad\|\dd_t\uno_{\G}\|_2\le\frac C{n^2},\qquad
+ \|q_{jt}\uno_{\G}\|_2\le\frac C{n^2}.
+\]
+\end{lema}
+\begin{proof}
+On $\G$, $\|B'\|_{\rm op}\le(1-\gamma_*)^2$, so $0\le\dd'_j\le\Gamma(B'^2)_{jj}=\Gamma\bigl[\beta^2+
+\ell^{-4}\sum_{l\ne j}X_{jl}(R^{-r})^2\bigr]$ by (M1) applied to $R^{-r}$. Since
+$|X_{jl}(R^{-r})-X_{jl}(R)|\le2$ and $\E X_{jl}^4\le9n^2$, the Cauchy--Schwarz inequality gives
+$\E\bigl(\sum_{l\ne j}X_{jl}(R^{-r})^2\bigr)^2\le(n-1)^2\cdot8(9n^2+16)$; with $\beta\le M_0/n$ and
+$\ell\ge n/M_0$ this is the first bound. The second is the same for the codegrees of the symbols.
+For the third, on $\G$, $\sum_{j,t}q_{jt}^2=\tr[B^3(I-B)^{-2}]\le\Gamma^2\tr B^3$, and $\tr B^3\ge0$.
+By~\eqref{eq:traza3} applied to $R^{-r}$, with $g'=(m-1)/\ell$ and $X^-=X(R^{-r})$,
+$\tr B^3=g'^3/n^2+(3g'/n)F_{R^{-r}}/\ell^4+\ell^{-6}\sum X^-_{ij}X^-_{jl}X^-_{li}$. As $|X^--X|\le2$,
+$\E(X^-_{12})^2\le2\E X_{12}^2+8\le Cn$ and
+$|\E[X^-_{12}X^-_{13}X^-_{23}]-\E[X_{12}X_{13}X_{23}]|\le6\E X_{12}^2+12(\E X_{12}^2)^{1/2}+8\le Cn$,
+so Proposition~\ref{prop:tercer} and the symmetry between columns give $\E\tr B^3\le C/n^2$ for the mask
+of $R^{-r}$. Finally, the law of $R$ is invariant under the permutations of the columns and of the
+symbols, which permute the rows and the columns of the mask and preserve $\G$; hence
+$\E[q_{jt}^2;\G]$ does not depend on $(j,t)$, and it equals $n^{-2}\E[\sum q^2;\G]\le C/n^4$.
+\end{proof}
+
+\begin{lema}[The error of the regression]\label{lem:xi2}
+For $2\le m\le cn$ and every row $i$ of the mask,
+\[
+ \Bigl\|\uno_{\G}\sum_{s:\,M_{is}=1}|\theta_{(i,s)}|\Bigr\|_2\le\frac Cn,\qquad
+ \|\xi\,\uno_{\G}\|_2\le\frac C{n^2},\qquad\bigl|\E[\bar Z\,\xi]\bigr|\le\frac C{n^{3/2}} .
+\]
+\end{lema}
+\begin{proof}
+Sum Lemma~\ref{lem:chat} over the $\ell$ cells of row $i$ and bound each sum over the support by the
+sum over $[n]$, which is legitimate because $\dd,\dd'\ge0$. This gives a combination of the $\dd_t$,
+the $\dd'_j$ and the $|q_{jt}|$ with \emph{deterministic} nonnegative coefficients: those of $\dd$ and
+$\dd'$ add up to at most $6n$, and those of $|q|$ to at most $(3+M_0)n$. By Lemma~\ref{lem:tres-cotas}
+and the triangle inequality in $L^2$, the sum of the $|\hat c_{(i,s)}|$ has norm at most $C/n$, and
+Lemma~\ref{lem:casilla2} adds at most $\ell C'_U/n^2$. In (M6), $\Theta_r$ is a sum of $\theta_e$ over
+cells of the support of rows $1$ and $2$ of the mask, so $\|\Theta_r\uno_{\G}\|_2\le C/n$, and
+$\xi=-(m\ell)^{-1}\sum_r\Theta_r$ gives the second bound. For the third, $\|\bar Z\|_2\le\sqrt n$,
+$|\xi|\le4M_0$ and $\mu_m(\G^c)$ is exponentially small.
+\end{proof}
+
+\begin{proposicion}[Variance of the codegrees]\label{prop:var3}
+Let $\varsigma=\tau(1-\tau)$. For $2\le m\le cn$,
+\[
+ \bigl|\Var_{\mu_m}\cod-n\varsigma^2+\varsigma(1-5\varsigma)\bigr|\le\frac C{\sqrt n}.
+\]
+\end{proposicion}
+\begin{proof}
+In~\eqref{eq:B1}, the last term is $O(n^{-1/2})$ by Lemma~\ref{lem:xi2}, since $1/\lamR\le n$.
+
+\emph{Step 1: $\alpha_r$.} $\E\alpha_r=\tau'$ exactly. On $\G$, $\alpha_r=w_r/\ell+a_r$ with
+$a_r=\ell^{-1}\sum_{s\in T_2}\theta_{(1,s)}$, and $\|a_r\uno_{\G}\|_2\le C/n^2$ by Lemma~\ref{lem:xi2}.
+The standard deviation of $w_r/\ell$ is at most $C/\sqrt n$, so $\Var\alpha_r=\Var(w_r)/\ell^2+
+O(n^{-5/2})$. Now $w_r=m-1-\cod(R)+c_r$ with $c_r=\chi_r+\chi'_r\in\{0,1,2\}$, and
+$\sum_rc_r=2\cod$, so that $\Cov(\cod,c_r)=\frac2m\Var\cod\le2$ by (M2). Hence
+$\Var(w_r)=\Var\cod+O(1)=n\varsigma^2+O(\sqrt n)$ by~\eqref{eq:B1}, and
+$\Var\alpha_r=\tau^2/n+O(n^{-3/2})$. The same holds for $\beta_r$.
+
+\emph{Step 2: $\kappa_r$.} On $\G$, for $e=(1,s)$ with $s\in T_2$ and $f=(2,s')$ with $s'\in T_1$,
+Proposition~\ref{prop:R0} and Lemma~\ref{lem:casilla2} give
+$\theta_{ef}-\theta_e-\theta_f-\theta_e\theta_f=-\mathsf G(e,f)+O(n^{-2})$, so
+$\kappa_r=-\ell^{-2}\sum_{s,s'}\mathsf G(e,f)+O(n^{-2})$. The cells $e,f$ share no line; by
+Lemma~\ref{lem:green}, with $a_e^\top u_+=a_f^\top u_+=2$ and $a_e^\top v=0$,
+$\mathsf G(e,f)=-(\tauT\ell)^{-1}[\K_{12}+\K_{1\bar s'}+\K_{2\bar s}+\K_{\bar s\bar s'}+\frac1n]$. Here
+$\K_{12}=-[B'(I-B')^{-1}]_{12}$, $\K_{\bar s\bar s'}=-[B(I-B)^{-1}]_{ss'}$, $\K_{1\bar s'}=b_{1s'}+
+q_{1s'}$ and $\K_{2\bar s}=b_{2s}+q_{2s}$. Since $s'\in S_1(R^{-r})$ and $s\in S_2(R^{-r})$, the cells
+$(1,s')$ and $(2,s)$ are not in the support: $b_{1s'}=b_{2s}=-1/n$. Therefore
+\[
+ \mathsf G(e,f)=\frac1{\tauT\ell}\Bigl[\frac1n+[B'(I-B')^{-1}]_{12}+[B(I-B)^{-1}]_{ss'}
+ -q_{1s'}-q_{2s}\Bigr].
+\]
+Summing over $s\in T_2$, $s'\in T_1$ and dividing by $\ell^2$, the first term gives
+$(w_r^2/\ell^2)/(n\tauT\ell)$. The others are errors, which we bound on $\G$: $|[B'(I-B')^{-1}]_{12}|\le
+|B'_{12}|+\Gamma((B'^2)_{11}(B'^2)_{22})^{1/2}$ has $L^1$ norm at most $C\sqrt n/\ell^2+C/n^2$; since
+$T_1\cap T_2=\emptyset$, the sum of the $[B(I-B)^{-1}]_{ss'}$ is at most $n(\tr B^2(I-B)^{-2})^{1/2}\le
+n\Gamma\varepsilon_{R^{-r}}^{1/2}$, which divided by $\ell^2$ has $L^1$ norm at most $Cn^{-3/2}$; and
+$\ell^{-2}\sum_{s,s'}|q_{1s'}|\le(w_r/\ell^2)\sum_{s'}|q_{1s'}|$ has $L^2$ norm at most $C/n^2$ by
+Lemma~\ref{lem:tres-cotas}, and likewise for $q_{2s}$. As $1/(\tauT\ell)=1-1/(\ell-1)$, $\E w_r=\tau'\ell$
+and $\Var w_r\le Cn$, we get $\E\kappa_r=-\tau^2/n+O(n^{-3/2})$.
+
+\emph{Step 3: the sum.} By Steps 1 and 2,
+$\E[\alpha_r(1-\alpha_r)+\beta_r(1-\beta_r)+2\kappa_r]=2\tau'(1-\tau')-4\tau^2/n+O(n^{-3/2})$. We
+multiply by $1/\lamR=m\ell/(2(n-1))$. With $m=\tau n$ and $\ell=n(1-\tau)+1$,
+\[
+ \frac{m\ell}{n-1}\,\tau'(1-\tau')=\frac{m\ell(m-1)(n-m)}{(n-1)^3}
+ =n\varsigma^2+\varsigma(-1+5\tau-3\tau^2)+O(1/n),
+\]
+and $\frac{m\ell}{2(n-1)}\cdot\frac{4\tau^2}n=2\tau^2\varsigma+O(1/n)$. The sum is
+$n\varsigma^2+\varsigma(-1+5\tau-5\tau^2)+O(n^{-1/2})$, and $-1+5\tau-5\tau^2=-(1-5\varsigma)$.
+\end{proof}
+
+\begin{corolario}[The mean of $\varepsilon_R$]\label{cor:eps3}
+For $2\le m\le cn$, with $v_1=-\varsigma(1-5\varsigma)$,
+\[
+ \E F_R=n^3\varsigma^2+n^2v_1+O(n^{3/2}),\qquad
+ \E\varepsilon_R=\frac{2g^2}n-\frac{\tau(1-5\tau+5\tau^2)}{(1-\tau)^3\,n^2}+O(n^{-5/2}).
+\]
+In particular $\E\varepsilon_R=2g^2/n+O(n^{-2})$, and this holds also for $m=1$.
+\end{corolario}
+\begin{proof}
+$\E X_{12}^2=\Var\cod+x_0^2$ with $x_0=\varsigma n/(n-1)$, and $\E F_R=n(n-1)\E X_{12}^2$; this gives
+$\E F_R$. Then $\E\varepsilon_R=g^2/n+\E F_R/d^4$ by (M1), with $n^3\varsigma^2/d^4=g^2/n$ and
+$v_1/(1-\tau)^4=-\tau(1-5\tau+5\tau^2)/(1-\tau)^3$. For $m=1$, $F_R<1$ and $g=1/(n-1)$.
+\end{proof}

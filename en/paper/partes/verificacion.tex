@@ -1,0 +1,70 @@
+\section{Formal verification}\label{sec:formal}
+The formalisation uses Lean 4.27.0~\cite{lean4} and Mathlib~\cite{mathlib} at revision
+\texttt{a3a10db0}. It imports the formalisation of the first paper in the series~\cite{m1}.
+The sources and project files of that dependency are identical to those in its repository.
+The declarations below belong to the namespace \texttt{Erdos725.Articulo2}.
+
+Theorems~\ref{teo:Ap}, \ref{teo:B}, \ref{teo:Sp} and~\ref{teo:D} are proved without external
+hypotheses by \texttt{teoremaAp\_final}, \texttt{teoremaB\_final},
+\texttt{teoremaSp\_final} and \texttt{teoremaD\_final}, respectively.
+For Theorem~\ref{teo:C}, \texttt{equivalencia\_de\_CM} proves the equivalence under
+\texttt{HipCMCentral}, the central case of Canfield and McKay's Theorem~1(b)~\cite{cm}.
+It states that $\Delta(n,j)/(An^2)\to0$ for $j=\lfloor n/2\rfloor$, where $A$ and $\Delta$
+are as in~\eqref{eq:cm}. For Theorem~\ref{teo:E}, \texttt{teoremaE\_de\_ONeil} takes
+\texttt{HipONeilSimpleE} as a hypothesis. For each fixed $a\ge2$ it requires the probability of
+simplicity in the configuration model to be at least some $\delta_a>0$ for all sufficiently
+large $n$. O'Neil's limit $e^{-(a-1)^2/2}$ implies this bound~\cite{oneil}.
+
+For Proposition~\ref{prop:fino}, \texttt{proposicion\_fina\_final} takes the two hypotheses
+of the statement. At $j=\lfloor n/2\rfloor$ these are $n(Q_{n-j,j}-1)\to0$ and boundedness
+of $\Delta(n,j)$. Conjectures~\ref{conj:C2} and~\ref{conj:ab} are stated as
+\texttt{ConjeturaC2} and \texttt{ConjeturaAB}. Both remain open.
+The axiom reports for the proved declarations contain only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Scope of the auxiliary lemmas.}
+For nine lemmas the formal proof establishes the estimates used in the main theorems.
+For Lemma~\ref{lem:chat} it gives the Ward projection for each cell and a bound on the sum of
+squares over the support. The printed bound separates the row and column averages.
+For Lemma~\ref{lem:tres-cotas} the good-event averages after deletion of a row control an
+off-diagonal entry of the left block and the Frobenius norms of the right and cross blocks.
+The printed lemma gives three entrywise $L^2$ bounds of order $n^{-2}$.
+For Lemma~\ref{lem:tres} the formal proofs give the one- and two-cell insertion estimates and
+the minor bounds. The three-cell relative bound for an arbitrary mask satisfying (M5) is
+outside their scope.
+
+For Lemma~\ref{lem:tres-incrementos} the remainder for a fixed triple is bounded by
+$576/\sqrt n$ after averaging over rectangles. The printed estimate is $O(1/n)$
+conditional on each good rectangle. For Lemma~\ref{lem:C4} the exchange identity includes the
+cycle of four codegrees. The formal proof of Corollary~\ref{cor:traza4} uses the variance of
+$\varepsilon_R$; the separate $O(n^{3/2})$ bound on that cycle is outside the verification.
+
+For Lemma~\ref{lem:cota} the formal proofs bound the sum over a forest with additional edges,
+the $O(n^{-3})$ loss from repeated labels at excess two, and the replacement in mean.
+The three general inequalities for edge matrices, an exceptional Frobenius norm and an
+exceptional diagonal sum lie outside this calculation. For Lemma~\ref{lem:identidades}
+the formalisation gives entry moments of orders two through four, the double-edge contribution,
+and the resolvent contraction used in the two-loop term. The last printed identity allows an
+arbitrary matrix $X$.
+
+For Lemma~\ref{lem:int} the formalisation gives the integral for $N(\sigma)$, its cycle factors
+for $t>4$ and a bound on the full polynomial on $[0,4]$. The explicit Chebyshev identity and
+the bound on each factor on that interval are outside its scope. For Lemma~\ref{lem:unif21}
+the formal estimates give the cycle terms and integrated remainders for each derangement,
+with an extra $n^{-8}$ on either side. They yield both averages in Theorem~\ref{teo:D}.
+The printed pointwise estimate has an exponentially small $\eta_n$.
+
+Remarks~\ref{obs:hijo}, \ref{obs:costo}, \ref{obs:regular}, \ref{obs:mejora} and~\ref{obs:siguiente},
+the Marchenko--Pastur comparison following Corollary~\ref{cor:traza3}, the heuristic in
+Section~\ref{sec:respuesta}, the exact computations of Section~\ref{sec:datos} and the numerical
+tables are outside the verification.
+
+\paragraph{Code availability.} The Lean project is in the directory \texttt{lean} of the repository
+\begin{center}\url{https://github.com/Dilanst/latin-rectangles-1-over-n-correction}\end{center}
+Its script \texttt{comprobar.py} compiles every source with warnings treated as errors, compares
+the statements with fixed fingerprints and queries the axioms of every public declaration.
+
+\paragraph{Independent rebuild.} A clean rebuild from an empty directory used the official
+Mathlib cache. The checker \texttt{lean4checker}~\cite{lean4checker}, at tag v4.27.0, replayed
+the 294 modules of this project and the 269 modules of the dependency through the Lean kernel
+without errors.

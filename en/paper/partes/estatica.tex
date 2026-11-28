@@ -1,0 +1,103 @@
+\section{The second order of the static functional}\label{sec:estatica}
+By Proposition~\ref{prop:Lestrella}, on $\G$ we have $\mathcal E(P_R)=\fe(nP_R)/n+O(n^{-2})$, and
+$\E[\fe(nP_R);\G]=\fz(\tau)+O(1/n)$. Off $\G$ the matrix $I-B$ may be singular, so the static
+functional is used only on $\G$. This section computes the next order of the mean on $\G$:
+\begin{equation}\label{eq:e2}
+ \E\bigl[\mathcal E(P_R);\G\bigr]=\frac{\fz(\tau)}n+\frac{e_2(\tau)}{n^2}+O(n^{-5/2}),\qquad
+ e_2=-\tfrac34g^2-\tfrac12g^3=-\frac{\tau^2(3-\tau)}{4(1-\tau)^3}
+\end{equation}
+(Proposition~\ref{prop:e2}). The tool is the expansion of Proposition~\ref{prop:hechos}, rewritten in
+connected form. Constants depend only on $(M_0,\gamma)$, or only on $c$ when $D=P_R$.
+
+\subsection{Patterns}
+By~(F2), for $|s|\le q$ the vertex factor is $F(w)=\exp\{\sum_{k\ge3}\lambda_kw^k\}$ with
+$\lambda_k=(-1)^{k+1}/k$. A \emph{pattern} is a connected multigraph whose vertices have valences
+$k_i\ge3$; an edge may be a \emph{self-loop}, which counts twice in the valence. A pattern with $v$
+vertices and $P$ edges has cycle rank $L=P-v+1$, and we say that it has $L$ \emph{loops}. Its
+\emph{sum} is
+$\sum\prod_{\rm edges}\K_{a_xa_y}(s)$, one entry of $\K(s)$ for each edge between the vertices $x,y$
+(with $x=y$ for a self-loop), where the line $a_x$ of each vertex runs over all $2K$ lines, \emph{without}
+the condition that they be distinct. Its \emph{weight} is $\prod_i\lambda_{k_i}$ times the number of
+Wick pairings of the half-edges of $v$ labelled vertices, with the given valences, whose multigraph is
+the pattern, divided by $\prod_kv_k!$, where $v_k$ is the number of vertices of valence $k$. Let
+$\Phi_L(s)$ be the sum over the patterns with $L$ loops of the weight times the sum.
+
+\begin{lema}[A bound for pattern sums]\label{lem:cota}
+Consider a pattern with $v$ vertices and $L$ loops, and assign to each edge a matrix of order $2K$,
+with entries of modulus at most $\kappa_0/K$ and absolute line sums at most $\kappa_1\ge1$. Let $S$ be
+the sum over the lines of the vertices of the product of the entries.
+\begin{itemize}
+\item[\textup{(a)}] $|S|\le2K\kappa_1^{v-1}(\kappa_0/K)^L$. If two given vertices are required to carry
+the same line, the bound holds with an extra factor $\kappa_0/(K\kappa_1)$.
+\item[\textup{(b)}] If an edge that is not a self-loop carries a matrix $A$ with $\|A\|_F\le\eta$, then
+$|S|\le2K\eta\,\kappa_1^{v-2}(\kappa_0/K)^L$.
+\item[\textup{(c)}] If a self-loop carries a diagonal matrix $A$ with $\sum_a|A_{aa}|\le\eta_1$, then
+$|S|\le\eta_1\kappa_1^{v-1}(\kappa_0/K)^{L-1}$.
+\end{itemize}
+\end{lema}
+\begin{proof}
+Take a spanning tree of the pattern; the $L$ remaining edges, self-loops included, are
+bounded by $\kappa_0/K$. (a) Sum the lines of the vertices from the leaves to a root: each edge of the
+tree gives $\kappa_1$, and the root gives $2K$. Requiring two vertices to carry the same line identifies
+them, which gives a pattern with $v-1$ vertices and $L+1$ loops. (b) Choose the tree through the given
+edge. Removing it leaves two subtrees; summing each of them from its leaves gives
+$\sum_{a,a'}|A_{aa'}|\le2K\|A\|_F$, by the Cauchy--Schwarz inequality. (c) Root the tree at the vertex
+of the self-loop; the last sum is $\sum_a|A_{aa}|$.
+\end{proof}
+
+\begin{lema}[Connected form]\label{lem:conexa}
+Let $D$ be of the class $(M_0,\gamma)$. Then $\Phi_2(s)=\mathfrak f(s)/K$, and for
+$s\in[1-\delta,1+\delta]$, $\Phi_2(s)=O(1/K)$, $\Phi_3(s)=O(K^{-2})$ and
+$\log\mathcal W_b(s)=\Phi_2(s)+\Phi_3(s)+O(K^{-3})$.
+\end{lema}
+\begin{proof}
+There are three patterns with two loops: one vertex of valence $4$ with two self-loops (weight
+$\lambda_4\cdot3=-\frac34$); two vertices of valence $3$ joined by a triple edge
+($\lambda_3^2\cdot3!/2!=\frac13$); and two vertices of valence $3$, each with a self-loop, joined by an edge
+($\lambda_3^2\cdot9/2!=\frac12$). Their contributions are
+$-\frac34\sum_a\K_{aa}^2+\frac13\sum_{a,a'}\K_{aa'}^3+\frac12\sum_{a,a'}\K_{aa}\K_{aa'}\K_{a'a'}=
+\mathfrak f(s)/K$. By~(F2) and Lemma~\ref{lem:cota}(a) with the constants $\kappa_0,\kappa_1$ of~(F2),
+the sum of a pattern with $L$ loops is $O(K^{1-L})$, and $O(K^{-L})$ if two of its vertices carry the
+same line. The number of patterns with $L\le4$ and their weights are absolute.
+
+The relation between patterns and the diagrams of~(F2) is the following. As formal series,
+$\prod_aF(w_a)=\exp(\sum_a\sum_{k\ge3}\lambda_kw_a^k)$, and the logarithm of its Gaussian mean is the
+sum of the connected Wick pairings, that is, $\sum_L\Phi_L$; the exponential of this sum is the sum of
+all, possibly disconnected, pairings with free lines. Grouping the vertices that carry the same line
+into one vertex of the summed valence turns such a pairing into a diagram with distinct lines, and this
+raises the excess by one for each identification; a pattern with all its lines distinct has excess
+$L-1$, and a product of $c$ patterns has excess $\sum(L_i-1)$. Hence the class of excess one is the
+part of $\Phi_2$ with distinct lines, that is, $\Phi_2-\frac56\sum_a\K_{aa}^3$ (the triple edge and
+the pattern with two self-loops and an edge give $\frac13+\frac12$ when $a=a'$). The class of excess two is
+$\frac56\sum_a\K_{aa}^3$ plus the part of $\Phi_3+\frac12\Phi_2^2$ with all its lines distinct. The
+part of $\Phi_3$ with a coincidence of lines is $O(K^{-3})$; so is the part of $\frac12\Phi_2^2$ with a
+coincidence, because gluing two patterns with two loops at a vertex gives a pattern with four loops.
+
+By~(F3), the class of excess two converges absolutely, and its tail beyond the order $N$ is smaller
+than any power of $K$. Therefore
+$\mathcal W_b(s)-1=(\Phi_2-\frac56\sum\K_{aa}^3)+(\frac56\sum\K_{aa}^3+\Phi_3+\frac12\Phi_2^2)+
+O(K^{-3})$, that is, $\mathcal W_b-1-\Phi_2-\Phi_3-\frac12\Phi_2^2=O(K^{-3})$. Taking logarithms,
+with $\Phi_2=O(1/K)$ and $\Phi_3=O(K^{-2})$, gives the claim.
+\end{proof}
+
+\begin{lema}[Identities on a regular mask]\label{lem:identidades}
+Let $M$ be a binary regular mask of degree $d=n-m$, $b=M/d-U$, $g=m/d$, $\beta=g/n$ and
+$\alpha_0=(g-1)/n$. Then $b_{ij}=g/n$ on the support and $-1/n$ elsewhere, the line sums of $b$ vanish,
+$B_{jj}=B'_{ii}=\beta$, $\K(s)\uno=0$, and for every matrix $X$ of order $n$,
+\begin{gather*}
+ b_{ij}^2=\alpha_0\,b_{ij}+\frac g{n^2},\qquad\sum_{i,j}b_{ij}^3=\frac{g(g-1)}n,\\
+ \sum_{i,j}b_{ij}^4=\frac{g^3-g^2+g}{n^2},\qquad\sum_{i,j}b_{ij}^2(bX)_{ij}=\alpha_0\tr(BX).
+\end{gather*}
+\end{lema}
+\begin{proof}
+$(b_{ij}-g/n)(b_{ij}+1/n)=0$ gives the first identity, and $B_{jj}=d(g/n)^2+m/n^2=g/n$. Since
+$B_0\uno=0$, $(I+sB_0)\uno=\uno$, so $\K(s)\uno=sB_0\uno=0$ wherever $I+sB_0$ is invertible; near
+$s=0$ this is also an identity of power series. The power sums follow from the first identity,
+$\sum b_{ij}=0$ and $\sum b_{ij}^2=g$. For the last,
+$\sum b^2(bX)=\alpha_0\sum b_{ij}(bX)_{ij}+\frac g{n^2}\uno^\top bX\uno$, and $\uno^\top b=0$.
+\end{proof}
+The identity $\K(s)\uno=0$ is meant where $\K(s)$ is defined. Without a gap, $\K(1)$ may be undefined:
+if $n=2d$ and the cells of $M$ form two disjoint $d\times d$ blocks, then $B_0$ has the eigenvalue
+$-1$. The other identities of the lemma hold for every regular mask. Below, the lemma is used for
+$M=M_R$ with $R\in\G$, whose scaling has gap $\gamma_*$ by (M3); there $\K(s)$ is defined for
+$|s|(1-\gamma_*)<1$.

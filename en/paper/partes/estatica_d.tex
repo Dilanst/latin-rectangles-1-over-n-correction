@@ -1,0 +1,92 @@
+\begin{proposicion}[The static functional to second order]\label{prop:estatica}
+For $1\le m\le cn$ and $R\in\G$,
+\[
+ \mathcal E(P_R)=\frac{\fz(\tau)}n+\frac1{n^2}\Bigl[\frac{g^2}4-\frac{g^3}2\Bigr]
+ -\frac{\varepsilon_R}{2n}+\mathrm{Rest}_R,\qquad\E\bigl[|\mathrm{Rest}_R|;\G\bigr]\le Cn^{-5/2},
+\]
+where $\fz=-\frac g6-\frac{g^2}3$.
+\end{proposicion}
+\begin{proof}
+\emph{An exact representation.} By~(F1), and since $\frac12\log\det(I-B)=-\log h(1)$,
+$e^{\mathcal E(P_R)}=\E_T[\mathcal R_b(s)]/h(1)$ with $s=K/T$. We use $h(s)$ only through the series
+for $\log h(s)$, which converges for $s^2\|B\|<1$, so we split at $|u|\le\delta$. By~(F4) and
+$h(1)\ge1$, the part with $|u|>\delta$ is at most $C_Fe^{-c_Fn+C_F\sqrt n}$. For $|u|\le\delta$, $h$ is
+analytic and nonzero, and~(F2) and Lemma~\ref{lem:conexa} give
+$\mathcal R_b(s)/h(1)=H(s)\mathcal W_b(s)$ with
+\[
+ H(s)=\frac{h(s)}{h(1)}=\exp\Bigl\{\sum_{j\ge1}\frac{(s^{2j}-1)\tr B^j}{2j}\Bigr\},\qquad
+ \mathcal W_b(s)=\exp\{\Phi_2(s)+\Phi_3(s)+O(n^{-3})\}.
+\]
+Since $\tr B=g$ and $\tr B^2=\varepsilon_R$, this gives
+$\mathcal E(P_R)=\log\E_T[e^{\mathcal G(u)};|u|\le\delta]+O(n^{-3})$, where
+\[
+ \mathcal G=\mathcal G_0+\mathcal G_1+\mathcal G_2,\qquad\mathcal G_0=g\,u+\tfrac12g\,u^2,\qquad
+ \mathcal G_1=\tfrac14\bigl((1+u)^4-1\bigr)\varepsilon_R+\Phi_2(1+u),
+\]
+and $\mathcal G_2=\Phi_3(1+u)+\sum_{j\ge3}((1+u)^{2j}-1)\tr B^j/(2j)$. On $|u|\le\delta$: $\Phi_2$ and
+$\Phi_3$ are analytic on the disk $|s-1|\le2\delta$ and bounded there by $C/n$ and $C/n^2$
+(Lemma~\ref{lem:cota}(a)), so by the Cauchy formula the derivatives of $\mathcal G_1$ up to the third
+are at most $C(1/n+\varepsilon_R)$, and $|\mathcal G_2(u)-\Phi_3(1)|\le C|u|(n^{-2}+\tr B^3)$, because
+$(1+\delta)^2\|B\|<1$.
+
+\emph{The unperturbed average.} Let $A=\E_T[e^{\mathcal G_0(u)};|u|\le\delta]$; without the restriction
+this mean would be infinite, because $e^{gs^2/2}$ is not integrable against the gamma density near
+$T=0$. Expanding $e^{\mathcal G_0(u)}=\sum_{k\le5}c_ku^k+O(u^6)$ on $|u|\le\delta$, with $c_0=1$,
+$c_1=g$, $c_2=\frac12(g+g^2)$, $c_3=\frac12g^2+\frac16g^3$ and $c_4=\frac18g^2+\frac14g^3+\frac1{24}g^4$,
+and using~\eqref{eq:momentos-s},
+\[
+ \log A=\frac{g+g^2}{2n}+\frac1{n^2}\Bigl[\frac g2+\frac{11}4g^2+\frac76g^3\Bigr]+O(n^{-3}).
+\]
+In the same way, the means $\E^0$ for the law of $u$ restricted to $|u|\le\delta$ and weighted by
+$e^{\mathcal G_0}/A$ satisfy $\E^0u=g/n+O(n^{-2})$, $\E^0u^2=1/n+O(n^{-2})$, $\E^0u^3=O(n^{-2})$ and
+$\E^0|u|^3=O(n^{-3/2})$.
+
+\emph{The expansion.} Now $\mathcal E(P_R)=\log A+\log\E^0[e^{\mathcal G_1+\mathcal G_2}]+O(n^{-3})$,
+and $\mathcal G_1+\mathcal G_2$ is bounded on $|u|\le\delta$. Hence
+$\log\E^0[e^{\mathcal G_1+\mathcal G_2}]=\E^0[\mathcal G_1+\mathcal G_2]+O\bigl(\Var^0(\mathcal G_1)+
+\Var^0(\mathcal G_2)\bigr)$; in particular the terms $\frac12\mathcal G_1(0)^2$ of the exponential and of
+the logarithm cancel. By the bounds of the first paragraph,
+\[
+ \mathcal E(P_R)=\log A+\mathcal G_1(0)+\frac{g\,\mathcal G_1'(0)+\frac12\mathcal G_1''(0)}n+\Phi_3(1)
+ +O\Bigl(\frac1{n^3}+\frac{(n^{-1}+\varepsilon_R)^2}n+\frac{n^{-1}+\varepsilon_R}{n^{3/2}}
+ +\frac{\tr B^3}{n^{1/2}}\Bigr).
+\]
+By Lemma~\ref{lem:dos}, with $\varphi_2(1)=-\frac56g^2-\frac23g$, $\varphi_2'(1)=-4g^2-2g$ and
+$\varphi_2''(1)=-14g^2-4g$,
+\[
+ \mathcal G_1(0)=\frac{\varphi_2(1)}n-\frac{2g^3}{3n^2}-\frac{(g+2)\varepsilon_R}n,\qquad
+ \mathcal G_1'(0)=\varepsilon_R+\frac{\varphi_2'(1)}n,\qquad
+ \mathcal G_1''(0)=3\varepsilon_R+\frac{\varphi_2''(1)}n,
+\]
+up to the remainders $\mathrm{Rest}_2$, $\mathrm{Rest}_2'$, $\mathrm{Rest}_2''$ at $s=1$ and terms
+$O(n^{-2}+\varepsilon_R/n)$ in the last two. By Lemma~\ref{lem:tres-lazos},
+$\Phi_3(1)=P_3(1)/n^2+\mathrm{Rest}_3(1)$. The coefficient of $1/n$ is
+$\frac12(g+g^2)+\varphi_2(1)=\fz$. The coefficient of $1/n^2$ is
+\[
+ \frac g2+\frac{11}4g^2+\frac76g^3-\frac23g^3+g\varphi_2'(1)+\frac12\varphi_2''(1)
+ +\frac32g+\frac{13}2g^2+3g^3=\frac14g^2-\frac12g^3,
+\]
+and the terms in $\varepsilon_R$ add up to $[-(g+2)+g+\frac32]\varepsilon_R/n=-\varepsilon_R/(2n)$.
+The absolute values of the remainders have mean $O(n^{-5/2})$ on $\G$, by Lemmas~\ref{lem:dos}
+and~\ref{lem:tres-lazos}, (M2) and Corollary~\ref{cor:traza}.
+\end{proof}
+
+\begin{proposicion}[The value of $e_2$]\label{prop:e2}
+For $1\le m\le cn$, \eqref{eq:e2} holds. Its two parts are
+$\lim n\,\E[\fe(nP_R)-\fz(\tau);\G]=-g^2-\frac23g^3$ and, for the remainder
+$r_R=\mathcal E(P_R)-\fe(nP_R)/n$ of $(L^*)$, $\lim n^2\,\E[r_R;\G]=\frac14g^2+\frac16g^3$; the limits
+are uniform in $\tau\le c$, and neither part has a term linear in $g$.
+\end{proposicion}
+\begin{proof}
+Take the mean of Proposition~\ref{prop:estatica} on $\G$, with $\E[\varepsilon_R;\G]=2g^2/n+O(n^{-2})$
+(Corollary~\ref{cor:eps3}): $e_2=\frac14g^2-\frac12g^3-g^2$. For the parts, $\fe=\mathfrak f(1)+
+h''(1)/(2h(1))$ with $\mathfrak f(1)=n\Phi_2(1)$, and $h''(1)/h(1)=t_1+2t_2+t_1^2$ with
+$t_1=\tr B(I-B)^{-1}=g+\varepsilon_R+O(\tr B^3)$ and $t_2=\tr B^2(I-B)^{-2}=\varepsilon_R+O(\tr B^3)$,
+so that $h''(1)/(2h(1))=\frac12(g+g^2)+(g+\frac32)\varepsilon_R+O(\tr B^3+\varepsilon_R^2)$. By
+Lemma~\ref{lem:dos}, $n(\fe-\fz)=-\frac23g^3-\frac12n\varepsilon_R+O(n^2|\mathrm{Rest}_2(1)|
++n\tr B^3+n\varepsilon_R^2)$, whose mean on $\G$ tends to $-\frac23g^3-g^2$. The second part is the
+difference.
+\end{proof}
+The coefficient $\fz$ of $1/n$, which was known, comes out of the same computation. The absence of a
+term linear in $g$ in the remainder of $(L^*)$ is consistent with the case $m=1$, in which everything is
+explicit (Section~\ref{sec:datos}).

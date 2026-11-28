@@ -1,0 +1,110 @@
+\subsection{The series for a fixed number of rows}\label{sec:kfijo}
+For fixed $k$ we write $\log(L_{k,n}/\At_{k,n})\sim\sum_{J\ge2}p_J(k)\,n^{-J}$ in the sense of an
+asymptotic expansion: for every $N\ge2$, the left-hand side minus the sum over $J\le N$ is
+$O(n^{-N-1})$. For $k=2$, $L_{2,n}=n!\,D_n$ gives such an expansion, with $p_J(2)=-(J-1)/(2(J+1))$
+(Remark~\ref{obs:mejora}). This series converges for $n>1$, to $-1-n\log(1-1/n)-1/(2(n-1))$, but the
+left-hand side minus its sum is $1+\log(D_n/n!)$, which is $O(1/(n+1)!)$ and is not zero because
+$e^{-1}$ is irrational. For $k=3$ the expansion follows from the three-row series above. For $k=4$
+and $k=5$ we assume that it exists; only $p_2(k)=-k(k-1)/12$ is given by Theorem~\ref{teo:Sp}.
+
+To compute the coefficients we evaluate the formula of Riordan~\cite{riordan} exactly for $k=3$, and
+use the reduced counts of~\cite{oeis} for $k=4$ (A000573, $n\le50$) and $k=5$ (A275921, $n\le40$);
+the logarithms are evaluated with $120$ significant digits. Each fit solves exactly for the
+coefficients of a truncated series, with as many unknowns as values of $n$. For $k=3$ we use
+$n=40,80,\dots,640$ and impose nothing. For $k=4$ and $k=5$, a fit with nothing imposed, on
+$33\le n\le50$ and on $25\le n\le40$, gives $p_2$ and $p_3$ to at least nine significant digits; we then
+impose $p_2=-k(k-1)/12$ and $p_3=-k(k-1)/8$ and solve for $p_4,\dots,p_{M+3}$ on the $M$ largest values
+of $n$, for $M=10,12,\dots,20$. We call such a window stable if moving it down by one changes $p_4$ by
+less than $10^{-6}$ and $p_6$ by less than $10^{-2}$; this criterion does not use the predicted values.
+For $k=4$ all six windows are stable, and for $k=5$ those with $M\le16$. Table~\ref{tab:kfijo} gives
+the values for the windows $31\le n\le50$ ($k=4$, last order $J=23$) and $25\le n\le40$ ($k=5$, last
+order $J=19$), as fractions when the digits determine them.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $p_2$ & $p_3$ & $p_4$ & $p_5$ & $p_6$ & $p_7$\\
+\midrule
+$2$ & $-\frac16$ & $-\frac14$ & $-\frac3{10}$ & $-\frac13$ & $-\frac5{14}$ & $-\frac38$\\[2pt]
+$3$ & $-\frac12$ & $-\frac34$ & $-\frac25$ & $\frac76$ & $\frac{24}7$ & $-\frac{103}{24}$\\[2pt]
+$4$ & $-1$ & $-\frac32$ & $\frac65$ & $\frac{53}3$ & $\frac{594}7$ & $\approx319.58$\\[2pt]
+$5$ & $-\frac53$ & $-\frac52$ & $7$ & $\frac{244}3$ & $\approx506.42855$ & $\approx2709.1$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients for fixed $k$. For $k=2$ the coefficients are exact; for $k=3$ they
+also follow from the three-row expansion. For $k=4,5$ the leading coefficient is exact;
+the higher entries are fits, including those written as candidate fractions.
+In the last column the fits vary over the stable windows by less than $0.01$ for $k=4$ and less than
+$0.7$ for $k=5$.}\label{tab:kfijo}
+\end{table}
+
+Suppose that, for every fixed $m\ge0$ as well, $\log\E_{\mu_m}e^{Y_R}\sim\sum_{i\ge0}\psi_i(\tau)n^{-i-1}$
+in the same sense, with $\psi_0=\psi$, $\psi_1$ as in Theorem~\ref{teo:B}, and $\psi_i$ analytic at $0$ and
+vanishing there. This hypothesis of structure is not proved, and the following is a check of
+Theorems~\ref{teo:Sp} and~\ref{teo:B} under it, not a proof. It gives
+$p_J(k)=\sum_{j=1}^{J-1}[\tau^j]\psi_{J-1-j}\,S_j(k)$ with $S_j(k)=\sum_{m<k}m^j$. The Taylor
+coefficients of $\psi$ are $-\frac16,0,\frac16,\frac13,\dots$ and those of $\psi_1=(g^3-3g)/12$ are
+$-\frac14,-\frac14,-\frac16,0,\frac14,\dots$ Thus $p_2(k)=-k(k-1)/12$, as in Theorem~\ref{teo:Sp}, and
+$p_3(k)=-k(k-1)/8$, which is $[\tau]\psi_1=-\frac14$. The value $p_4(2)$ gives
+$[\tau]\psi_2=-\frac{13}{60}$, and then $[\tau^2]\psi_1=-\frac14$ predicts $p_4(3)=-\frac25$,
+$p_4(4)=\frac65$ and $p_4(5)=7$, as observed. At the order $J=5$ the data for $k\le4$ give
+$[\tau^3]\psi_1$, $[\tau^2]\psi_2$ and $[\tau]\psi_3$ equal to $-\frac16$, $-\frac34$ and $\frac14$ to
+eleven digits, and predict $p_5(5)=\frac{244}3$, against the fitted value $81.33333342$. At the order
+$J=6$ the data for $k\le5$ give $|[\tau^4]\psi_1|\le3.2\cdot10^{-4}$ for every pair of stable windows,
+and $|[\tau^4]\psi_1|\le2.3\cdot10^{-5}$ when the window for $k=5$ has $M\ge12$; the windows of
+Table~\ref{tab:kfijo} give $-8.7\cdot10^{-7}$, against the value $0$ of $\psi_1$. With
+$[\tau^4]\psi_1=0$, the data for $k\le4$ give $[\tau^3]\psi_2=-1$, $[\tau^2]\psi_3=-\frac94$ and
+$[\tau]\psi_4=\frac{67}{28}$, and predict $p_6(5)=\frac{3545}7=506.428571\ldots$, against the fitted
+value $506.42855$.
+
+At positive density, let $\res(k,n)=\log(L_{k,n}/R'_{k,n})-k/(12(n-1))$, which by Theorem~\ref{teo:B}
+is $O(k/n^{5/2})$. With the exact values of~\cite{mw} and~\cite{oeis} (A001009), $n^2\res(k,n)$ at
+$k/n=\frac12$ equals $-0.0958$, $-0.0981$ and $-0.0982$ for $n=8$, $10$ and $12$.
+
+\subsection{The variance of the codegrees for a fixed number of rows}
+For fixed $m$ we write $\Var\cod\sim\sum_{j\ge1}\omega_j(m)\,n^{-j}$, again in the sense of an
+asymptotic expansion. For $m\le1$ the codegree vanishes, so $\omega_j(0)=\omega_j(1)=0$. For $m=2$,
+with $R=(\mathrm{id},\sigma)$ and
+$\sigma$ a uniform derangement, $\cod=\uno[\sigma(1)=2]+\uno[\sigma(2)=1]$, so that
+$\Var\cod=2/(n-1)+2D_{n-2}/D_n-4/(n-1)^2=(2n^2-4n-2)/(n(n-1)^2)+O(1/n!)$; the expansion exists, and
+its coefficients are those of the rational function. For $m=3$ and $m=4$ we assume that it exists,
+and the coefficients after $\omega_2$ are fits. For $m=3$ the variance is
+computed exactly from rook polynomials of forbidden boards, up to $n=1600$; for $m=4$, exactly for
+$5\le n\le48$, by a transfer-matrix count over the cycles of the second row, which reproduces the
+counts A000573 for $n\le30$ and the values $0$, $\frac{1928}{6825}$, $\frac{6352}{13471}$ and
+$\frac{61195800}{107419613}$ obtained by complete enumeration for $n=5,\dots,8$. Each fit imposes
+$\omega_1$ and $\omega_2$ at the values derived below and solves exactly for $\omega_3,\dots,\omega_{M+2}$
+on $M$ consecutive values of $n$ (Table~\ref{tab:var}). For $m=3$ the window $41\le n\le60$ ($M=20$)
+gives $\omega_3$, $\omega_4$ and $\omega_5$ equal to integers to twelve digits. For $m=4$ the window
+$29\le n\le48$ ($M=20$) gives them to within $2\cdot10^{-10}$, and every window ending at $n=48$ with
+$M=8,10,\dots,20$ gives $\omega_3$ and $\omega_4$ to at least six digits and $\omega_5$ to five.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $\omega_1$ & $\omega_2$ & $\omega_3$ & $\omega_4$ & $\omega_5$\\
+\midrule
+$2$ & $2$ & $0$ & $-4$ & $-8$ & $-12$\\
+$3$ & $6$ & $-12$ & $-36$ & $-48$ & $-48$\\
+$4$ & $12$ & $-48$ & $-96$ & $-24$ & $264$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of $\Var\cod$ for fixed $m$. The first row is exact. For $m=3,4$
+the first two coefficients are imposed and the last three are integer fits.}\label{tab:var}
+\end{table}
+
+Suppose that the expansion $\Var\cod\sim n\varsigma^2+v_1(\tau)+v_2(\tau)/n+\cdots$ of
+Proposition~\ref{prop:var3}, with $v_1=-\varsigma(1-5\varsigma)=-\tau+6\tau^2-10\tau^3+5\tau^4$, also
+holds for every fixed $m\ge0$, in the same sense and with every $v_i$ analytic at $0$; this goes
+beyond Proposition~\ref{prop:var3}, which starts at $m=2$. Then $\omega_j(m)$ is a
+polynomial in $m$ without constant term. Its terms of degree $j+1$ and $j$ come from $n\varsigma^2$ and
+$v_1$; its other $j-1$ coefficients involve $v_2,v_3,\dots$, which are not known. The cases $m=1,2$
+give two conditions. For $\omega_1$ and $\omega_2$ they leave nothing free: $\omega_1=m(m-1)$ and
+$\omega_2=-2m(m-1)(m-2)$, and these cases check the coefficients $-1$ and $6$ of $v_1$. They give
+$\omega_3=m(m-1)(m^2-9m+12)$, whose values $-36$ and $-96$ at $m=3,4$ agree with the fits; this
+checks the coefficient $-10$. For $\omega_4$ one coefficient remains free: adding
+$\lambda\tau(\tau-1/n)(\tau-2/n)/n$ to the expansion keeps $n\varsigma^2$, $v_1$ and the cases $m\le2$,
+and changes $\omega_4(m)$ by $\lambda m(m-1)(m-2)$. The fit for $m=3$ fixes it, which gives
+$\omega_4=m(m-1)(5m^2-29m+34)$; its value $-24$ at $m=4$ agrees with the fit for $m=4$, which was not
+used, and this checks the coefficient $5$. The coefficient $\omega_5$ is not checked.
+

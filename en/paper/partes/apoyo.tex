@@ -1,0 +1,105 @@
+\section{Evidence for \textup{(C2)}: the sparse case}\label{sec:apoyo}
+\subsection{Two rows and one: proof of Theorem~\ref{teo:D}}
+Let $\sigma$ be a derangement of $[n]$, $c_l(\sigma)$ its number of cycles of length $l$,
+$c=\sum_lc_l$, and $N(\sigma)$ the number of permutations $\pi$ with $\pi(i)\ne i$ and
+$\pi(i)\ne\sigma(i)$ for all $i$. For $w>0$ let $\langle f\rangle_w$ be the mean of $f$ over the
+derangements with weight $w^{c(\sigma)}$. A $2$-regular support is a union of cycles, and each cycle
+can be distributed between two rows in two ways; taking the first row to be the identity,
+$A(G)=2^{c(\sigma)}$ and Lemma~\ref{lem:desacople} gives
+$Q_{2,1}(n)=\langle N\rangle_1/\langle N\rangle_{1/2}$.
+
+\begin{lema}[Integral representation]\label{lem:int}
+Let $T_l$ be the Chebyshev function of the first kind of degree $l$. Then
+\[
+ N(\sigma)=\int_0^\infty e^{-t}\prod_{\rm cycles}P_l(t)\,dt,\qquad P_l(t)=2\,T_l\Bigl(\frac t2-1\Bigr),
+\]
+with one factor for each cycle, of length $l$. If $0\le t\le4$ then $|P_l(t)|\le2$. If $t\ge4$ and
+$\Lambda=\Lambda(t)\ge1$ is the larger root of $\Lambda+\Lambda^{-1}=t-2$, then
+$P_l(t)=\Lambda^l(1+\Lambda^{-2l})$.
+\end{lema}
+\begin{proof}
+By inclusion and exclusion, $N(\sigma)=\sum_j(-1)^jr_j\,(n-j)!$, where $r_j$ is the number of sets of
+$j$ forbidden cells with no common row or column. The forbidden cells of a cycle of length $l$ form a
+cyclic sequence of $2l$ cells in which exactly the consecutive ones share a line, and cells of
+distinct cycles share none. Hence $\sum_jr_jx^j=\prod C_l(x)$ with $C_l(x)=\lambda_1^l+\lambda_2^l$,
+$\lambda_1+\lambda_2=1+2x$, $\lambda_1\lambda_2=x^2$. With $(n-j)!=\int_0^\infty e^{-t}t^{n-j}dt$ we
+get $N(\sigma)=\int_0^\infty e^{-t}\prod t^lC_l(-1/t)\,dt$, and $t^lC_l(-1/t)=\Lambda_1^l+\Lambda_2^l$
+with $\Lambda_1+\Lambda_2=t-2$ and $\Lambda_1\Lambda_2=1$.
+\end{proof}
+For a single cycle this is the classical formula of the \emph{problème des
+ménages}~\cite{touchard,wm}, and the general rule for a board is that of Kaplansky and
+Riordan~\cite{kr}. The lemma is not new; what we use is the positivity for $t\ge4$ and the
+factorisation over cycles.
+
+Figure~\ref{fig:forbidden} shows the forbidden cells contributed by one cycle.
+\input{figuras/forbidden}
+\FloatBarrier
+
+\begin{lema}[The weight]\label{lem:Z}
+Let $Z_m=\int_4^\infty e^{-t}\Lambda(t)^m\,dt$ and $y_k=y_k(n)=Z_{n-2k}/Z_n$. Then
+$Z_m=e^{-2}(I_m-I_{m-2})$ with $I_m=\int_1^\infty e^{-\Lambda-1/\Lambda}\Lambda^m\,d\Lambda$, and
+\[
+ n^4y_2=1+\frac6n+\frac{21}{n^2}+\frac{42}{n^3}+O(n^{-4}),\qquad
+ n^6y_3=1+\frac{15}n+O(n^{-2}),
+\]
+and $y_k=O_k(n^{-2k})$ for each fixed $k$.
+\end{lema}
+\begin{proof}
+The change of variable $t=\Lambda+2+\Lambda^{-1}$ gives the first formula. Expanding
+$e^{-1/\Lambda}$ with the bound $|e^{-u}-\sum_{k<K}(-u)^k/k!|\le u^K/K!$ gives
+$I_m=\sum_{k<K}(-1)^k(m-k)!/k!+O((m-K)!)$, and the expansions follow by arithmetic of series in $1/n$.
+\end{proof}
+
+\begin{lema}[Uniform expansion]\label{lem:unif21}
+There are absolute constants $C$ and $n_0$ such that for $n\ge n_0$ and \emph{every} derangement
+$\sigma$ of $[n]$,
+\[
+ \frac{N(\sigma)}{Z_n}=1+c_2(\sigma)\,y_2+c_3(\sigma)\,y_3+\rho(\sigma),\qquad
+ -\eta_n\le\rho(\sigma)\le\frac{C\,(c_2(\sigma)^2+c_4(\sigma))}{n^8}+\frac C{n^9}+\eta_n ,
+\]
+with $\eta_n\le100\sqrt n\,(12/\sqrt n)^n$.
+\end{lema}
+\begin{proof}
+Let $\Pi_\sigma(y)=\prod_l(1+y^l)^{c_l}$. By Lemma~\ref{lem:int},
+$N(\sigma)=\int_4^\infty e^{-t}\Lambda^n\,\Pi_\sigma(\Lambda^{-2})\,dt+\varepsilon$ with
+$|\varepsilon|\le4\cdot2^{n/2}$, and the integrand is positive. For the lower bound,
+$\Pi_\sigma(y)\ge1+c_2y^2+c_3y^3$ for $y\ge0$. For the upper bound let $t_1=3\sqrt n$. On
+$4\le t\le t_1$ we have $\Lambda\le t$ and $\Pi_\sigma\le2^{n/2}$, so that part is at most
+$2^{n/2}t_1^{\,n+1}$. On $t\ge t_1$, $y=\Lambda^{-2}\le1/(4n)$; with $S=\sum_lc_ly^l\le ny^2/2\le1$ we
+have $\Pi_\sigma\le e^S\le1+S+S^2$, and since $\sum_{l\ge5}c_ly^l\le ny^5/5$,
+\[
+ \Pi_\sigma(y)\le1+c_2y^2+c_3y^3+(c_4+4c_2^2)\,y^4+\tfrac15ny^5+n^2y^6 .
+\]
+Integrate against $e^{-t}\Lambda^n$ and use Lemma~\ref{lem:Z} and $Z_n\ge\frac12e^{-2}(n/e)^n$.
+\end{proof}
+
+\begin{lema}[Cycles with weight $w$]\label{lem:ciclos}
+Let $g^{(w)}_n=[t^n]\,(e^{-t}/(1-t))^w$. For $l\ge2$,
+$\langle c_l\rangle_w=\dfrac wl\,g^{(w)}_{n-l}/g^{(w)}_n$, and $\langle c_2^2\rangle_w$,
+$\langle c_4\rangle_w$ are bounded uniformly in $n$ for $w=1$ and $w=\frac12$. Moreover
+$\langle c_l\rangle_1=\frac1l(1+O(1/(n-l)!))$ and
+\[
+ \langle c_2\rangle_{1/2}=\frac14\Bigl(1+\frac1n+\frac3{4n^2}+O(n^{-4})\Bigr),\qquad
+ \langle c_3\rangle_{1/2}=\frac16\Bigl(1+\frac3{2n}+O(n^{-2})\Bigr).
+\]
+\end{lema}
+\begin{proof}
+By the exponential formula, the sum of $w^c$ over the derangements of $m$ points is $m!\,g^{(w)}_m$;
+marking a cycle of length $l$ costs $\binom nl(l-1)!\,w$ and leaves a derangement of the rest. For
+$w=\frac12$, $e^{-t/2}(1-t)^{-1/2}=e^{-1/2}\sum_k(1-t)^{k-1/2}/(2^kk!)$, from which the expansions in
+$1/n$ follow.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{teo:D}]
+Averaging Lemma~\ref{lem:unif21} with weight $w^c$ and using Lemma~\ref{lem:ciclos},
+$\langle N\rangle_w/Z_n=1+y_2\langle c_2\rangle_w+y_3\langle c_3\rangle_w+O(n^{-8})$ for $w=1$ and
+$w=\frac12$. With $\Delta_l=\langle c_l\rangle_1-\langle c_l\rangle_{1/2}$ the quotient is
+$Q_{2,1}(n)-1=y_2\Delta_2+y_3\Delta_3+O(n^{-8})$, and
+$n^4y_2\Delta_2=(1+\frac6n+\frac{21}{n^2}+\frac{42}{n^3})(\frac14-\frac1{4n}-\frac3{16n^2})+O(n^{-4})$,
+$n^6y_3\Delta_3=\frac16+\frac9{4n}+O(n^{-2})$.
+\end{proof}
+The theorem says more than the limit. In the normalised count $N(\sigma)/Z_n$ of the rows that avoid
+the support, each cycle of length four of the support has weight $y_2=n^{-4}(1+O(1/n))$, uniformly in
+the support (Lemma~\ref{lem:unif21}); and as $n\to\infty$ the mean number of such cycles tends to
+$\frac12$ for the support of a uniform two-row rectangle and to $\frac14$ for a uniform $2$-regular
+support. The term $c_3y_3$ is that of the cycles of length six.

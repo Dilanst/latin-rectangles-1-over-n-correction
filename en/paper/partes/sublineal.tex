@@ -1,0 +1,80 @@
+\section{The sublinear range}\label{sec:sublineal}
+The error of~\cite[Theorem~1.2]{m1} is $O(k/n^2+k^3/n^3)$. Its term $k/n^2$ comes from the remainder of
+$(L^*)$, $|r_R|\le C_{\mathcal E}/n^2$ in each row, and it is of the same order as the main term
+$-k(k-1)/(12n^2)$ when $k$ is bounded. But for small $m$ the matrix $P_R$ is close to the uniform
+matrix $U$, for which $\mathcal E(U)=0$ and $\fe(nU)=0$. We show that the remainder is proportional to
+the distance from $U$ (Proposition~\ref{prop:Lcero}), and deduce Theorem~\ref{teo:Sp}.
+
+For a doubly stochastic matrix $D$ of order $K$, let $b=D-U_K$ and let $\varrho(D)$ be the largest sum
+of the absolute values of the entries of $b$ along a line. For the residual mask, $b$ equals $m/(nd)$
+on the $d$ cells of the support of each line and $-1/n$ on the other $m$, so $\varrho(P_R)=2m/n$. In
+the three lemmas below, $D$ has entries at most $M_0/K$ and $\varrho=\varrho(D)\le\frac14$; then
+$|b_{ij}|\le M_0/K$.
+
+\begin{lema}[The propagator for small $\varrho$]\label{lem:propagador}
+Let $|B_0|$ be the matrix of the absolute values of $B_0$ and $\widehat{\K}=\sum_{r\ge1}(3/2)^r|B_0|^r$.
+For complex $s$ with $|s|\le\frac32$ the series of $\K(s)$ converges, $|\K_{aa'}(s)|\le\widehat{\K}_{aa'}$,
+and
+\[
+ \widehat{\K}_{aa'}\le\frac{3M_0}K\quad(a\ne a'),\qquad\widehat{\K}_{aa}\le\frac{4M_0\varrho}K,\qquad
+ \sum_{a'}\widehat{\K}_{aa'}\le3\varrho .
+\]
+Moreover $\|B\|_{\rm op}\le\varrho^2$ and $\tr B\le M_0\varrho$.
+\end{lema}
+\begin{proof}
+$|B_0|$ has entries at most $M_0/K$, line sums at most $\varrho$ and zero diagonal. By induction, the
+line sums of $|B_0|^r$ are at most $\varrho^r$ and its entries at most $(M_0/K)\varrho^{r-1}$. As
+$\frac32\varrho\le\frac38$, the series converges and
+$\sum_{r\ge1}(3/2)^r\varrho^{r-1}\le\frac32\cdot\frac85$.
+On the diagonal only $r\ge2$ contributes, and $\sum_{r\ge2}(3/2)^r\varrho^{r-1}\le\frac94\cdot\frac85\,
+\varrho$. The line sums are at most $\sum_{r\ge1}(3\varrho/2)^r\le\frac{12}5\varrho$. Finally
+$\|b\|_{\rm op}^2\le\|b\|_{1\to1}\|b\|_{\infty\to\infty}\le\varrho^2$ and
+$\tr B=\sum b_{ij}^2\le(M_0/K)\sum|b_{ij}|\le M_0\varrho$.
+\end{proof}
+
+\begin{lema}[The class of excess two]\label{lem:clase2}
+There is an absolute constant $A_2$ such that, for real $s$ with $|s|\le\frac32$,
+\[
+ \sum_m\bigl|f_m^{(2)}(s)\bigr|\le\frac{A_2M_0^4\,\varrho}{K^2},\qquad
+ \Bigl|\sum_a\K_{aa}(s)^3\Bigr|\le\frac{128M_0^3\varrho^3}{K^2}.
+\]
+\end{lema}
+\begin{proof}
+The degrees of a diagram of excess two satisfy $\sum_i(g_i-2)=4$ with $g_i\ge3$: they are $(6)$,
+$(4,4)$, $(5,3)$, $(3,3,4)$ or $(3,3,3,3)$. So there are at most four vertices, six pairs and a finite
+number of pairings. Expanding each $\K(st)$ and taking absolute values term by term,
+\[
+ \sum_m\bigl|f_m^{(2)}(s)\bigr|\le\sum_{\text{degrees}}\ \prod_i|\phi_{g_i}|\sum_{\text{pairings}}\
+ \sum_{a_1,\dots,a_v}\ \prod_{\text{pairs}}\widehat{\K}_{aa'},
+\]
+where now the lines $a_1,\dots,a_v$ run over all $v$-tuples. Given the degrees and the pairing, we have a
+multigraph with self-loops, and the sum over the lines factorises over its connected components. A component
+with $v_c$ vertices has $v_c+j_c$ pairs with $j_c\ge1$, because the degrees are at least $3$. If
+$v_c=1$, all its pairs are self-loops, and by Lemma~\ref{lem:propagador} its sum is at most
+$2K(4M_0\varrho/K)^{j_c+1}$. If $v_c\ge2$, take a spanning tree and sum the lines from the leaves to the
+root: each edge of the tree gives $3\varrho$, the root runs over $2K$ lines, and the other $j_c+1$
+pairs are at most $4M_0/K$; the sum is at most $2K(3\varrho)^{v_c-1}(4M_0/K)^{j_c+1}$, and
+$(3\varrho)^{v_c-1}\le3\varrho$. In both cases the component is at most $6\varrho(4M_0)^{j_c+1}K^{-j_c}$.
+The $j_c$ add up to two and there are at most two components, so the product is at most
+$9\varrho(4M_0)^4K^{-2}$, because $(6\varrho)^2\le9\varrho$. The number of degree sequences and pairings
+is absolute and $|\phi_g|\le\frac13$. The second bound is $2K(4M_0\varrho/K)^3$.
+\end{proof}
+
+\begin{lema}[$\log h$ and $\mathfrak f$]\label{lem:hf}
+Let $\Lambda=\log h$. The functions $\Lambda$ and $\mathfrak f$ are analytic on $|s|<\frac32$, and for
+$s\in[\frac34,\frac54]$ and $0\le r\le4$,
+$|\Lambda^{(r)}(s)|\le r!\,4^r\cdot2M_0\varrho$ and $|\mathfrak f^{(r)}(s)|\le r!\,4^r\cdot41M_0^2\varrho$.
+\end{lema}
+\begin{proof}
+For $|s|\le\frac32$, $|s|^2\|B\|_{\rm op}\le\frac9{64}$, and $\Lambda(s)=\frac12\sum_{j\ge1}s^{2j}\tr B^j/j$
+satisfies $|\Lambda(s)|\le\frac12\cdot\frac94\tr B/(1-\frac9{64})\le2M_0\varrho$. By
+Lemma~\ref{lem:propagador}, with all the entries of $\widehat{\K}$ at most $4M_0/K$,
+\begin{align*}
+ |\mathfrak f(s)|&\le K\Bigl[\tfrac34\cdot2K\Bigl(\frac{4M_0\varrho}K\Bigr)^2
+ +\tfrac12\Bigl(\frac{4M_0\varrho}K\Bigr)^2\,2K\cdot3\varrho
+ +\tfrac13\Bigl(\frac{4M_0}K\Bigr)^2\,2K\cdot3\varrho\Bigr]\\
+ &=M_0^2\bigl(24\varrho^2+48\varrho^3+32\varrho\bigr)\le41M_0^2\varrho .
+\end{align*}
+The derivatives follow from the Cauchy inequalities on the circle of radius $\frac14$ centred at $s$,
+which lies in $|z|\le\frac32$.
+\end{proof}

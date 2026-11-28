@@ -1,0 +1,89 @@
+\section{The square as a decoupling}\label{sec:cuadrado}
+\subsection{The decoupling identity}
+An \emph{$a$-regular support} is an $n\times n$ matrix of zeros and ones with all line sums equal to
+$a$; there are $B_a(n)$ of them. For a support $G$, $A(G)$ is the number of Latin rectangles with $a$
+rows whose cells (column, symbol) are those of $G$, and $F_b(G)$ is the number of Latin rectangles
+with $b$ rows that use no cell of $G$.
+\begin{lema}[Decoupling identity]\label{lem:desacople}
+Let $a+b=k\le n$ and let $G$ be uniform among the $a$-regular supports. Then
+$L_{k,n}=\sum_GA(G)F_b(G)$, $L_{a,n}=\sum_GA(G)$ and
+\[
+ Q_{a,b}(n):=\frac{L_{k,n}\,B_a(n)}{L_{a,n}\sum_GF_b(G)}=\frac{\E[A\,F_b]}{\E[A]\,\E[F_b]}
+ =1+\frac{\Cov(A,F_b)}{\E[A]\,\E[F_b]} .
+\]
+If $k=n$ then $F_b(G)=A(J-G)$ and $Q_{n-j,j}(n)=L(n)\,B_j(n)/(L_{n-j,n}L_{j,n})$, which is symmetric
+under $j\leftrightarrow n-j$. Equivalently, $Q_{a,b}=\E_\leylat[F_b]/\E_\unif[F_b]$, where $\E_\unif$ is
+the uniform mean over the supports and $\E_\leylat$ the mean with weights $A(G)/L_{a,n}$, the law of the
+support of a uniform Latin rectangle with $a$ rows.
+\end{lema}
+\begin{proof}
+The first $a$ rows of a rectangle with $k$ rows occupy an $a$-regular support $G$ and the other $b$
+rows avoid it. This gives the first sum; the rest are definitions, and $B_{n-j}(n)=B_j(n)$.
+\end{proof}
+
+Figure~\ref{fig:support} illustrates one term of the sum in Lemma~\ref{lem:desacople}.
+\input{figuras/support}
+\FloatBarrier
+
+\subsection{The formula of Canfield and McKay}
+For fixed $j$, $B_j(n)\sim(jn)!\,e^{-(j-1)^2/2}/(j!)^{2n}$~\cite{oneil} (see~\cite[Section~1]{cm}). For
+$j$ of order $n$,
+\cite[Theorem~1]{cm} with equal row and column sums gives, for $\lambda=j/n$ and
+$A=\frac12\lambda(1-\lambda)$,
+\begin{equation}\label{eq:cm}
+ B_j(n)=\frac{\binom nj^{2n}}{\binom{n^2}{jn}}\Bigl(1-\frac1n\Bigr)^{n-1}
+ \exp\Bigl(\frac12+\frac{\Delta(n,j)}{A\,n^2}\Bigr),
+\end{equation}
+which we take as the definition of $\Delta(n,j)$. Case~(b) of that theorem gives
+$\Delta(n,j)/(An^2)=o(1)$ when $\lambda\to\frac12$. Conjecture~1 of~\cite{cm} states that
+their formula holds uniformly whenever $m+n\to\infty$; their exact and numerical computations suggest
+that $-\frac1{12}<\Delta<0$ always. No further term of the expansion is known for square matrices. Our
+exact count of $B_j(n)$ gives the values of $\Delta(n,\lfloor n/2\rfloor)$ in Table~\ref{tab:delta}.
+For the orders in that table, $\Delta$ decreases at even orders and increases at odd orders, and both
+sets of values approach $-\frac1{32}$ over the displayed range.
+
+\subsection{An exact decomposition of the residual}
+Let $\res_k=\log L_{k,n}-\log R'_{k,n}-\dfrac k{12(n-1)}$ for $k<n$ and
+$\res(n)=\log L(n)-\log R'_{n-1,n}-\dfrac1{12}$.
+\begin{lema}[Exact decomposition]\label{lem:desc}
+For $1\le j\le n-1$,
+\[
+ \frac{R'_{n-j,n}\,R'_{j,n}}{R'_{n-1,n}}=\frac{\binom nj^{2n}}{\binom{n^2}{jn}}
+ \Bigl(1-\frac1n\Bigr)^{(n-1)/2},
+\]
+and therefore
+\[
+ \res(n)=\log Q_{n-j,j}(n)+\res_{n-j}+\res_j-\frac{\Delta(n,j)}{A\,n^2}
+ +\Bigl[\frac1{12(n-1)}-\frac{n-1}2\log\Bigl(1-\frac1n\Bigr)-\frac12\Bigr],
+\]
+where the bracket equals $-\dfrac1{6n}+\dfrac1{24n^3}+O(n^{-4})$.
+\end{lema}
+\begin{proof}
+Since $(n)_j(n)_{n-j}=n!\binom nj$, the product of the two factors $R'$ is
+$(n!)^{3n}\binom nj^{2n}((n-j)n)!\,(jn)!\,(n^2)!^{-2}(1-\frac1n)^{n(n-1)/2}$, and
+$R'_{n-1,n}=(n!)^{3n}(n^2)!^{-1}(1-\frac1n)^{(n-1)^2/2}$. The second identity follows from
+$L(n)=Q_{n-j,j}(n)\,L_{n-j,n}L_{j,n}/B_j(n)$, from~\eqref{eq:cm} and from
+$\frac{n-j}{12(n-1)}+\frac j{12(n-1)}-\frac1{12}=\frac1{12(n-1)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{teo:C}]
+Let $j=\lfloor n/2\rfloor$. By~\eqref{eq:escalaHM} with $c=\frac23$, and since
+$\frac k{12(n-1)}-\frac k{12n}=O(1/n)$, both $\res_j$ and $\res_{n-j}$ are $O(n^{-1/2})$.
+By~\cite[Theorem~1(b)]{cm}, $\Delta(n,j)/(An^2)\to0$. By Lemma~\ref{lem:desc},
+$\res(n)-\log Q_{n-j,j}(n)\to0$. Hence $\res(n)\to0$ if and only if $Q_{n-j,j}(n)\to1$, and
+$\res(n)\to0$ is (Sq): by Stirling's formula, $(1-\frac1n)^{(n-1)^2/2}=\exp\{-\frac n2+\frac34+o(1)\}$.
+\end{proof}
+Thus, given the two halves, (C2) is not a missing step on the way to the square: it \emph{is} the
+problem of the square, restated as the asymptotic lack of correlation between $A(G)$ and $A(J-G)$ for
+a uniform $\lfloor n/2\rfloor$-regular support $G$.
+
+\begin{proposicion}[The term $-1/(6n)$]\label{prop:fino}
+Assume that $Q_{n-j,j}(n)-1=o(1/n)$ for $j=\lfloor n/2\rfloor$, and that $\Delta(n,\lfloor n/2\rfloor)$
+is bounded, as the computations of~\cite{cm} suggest (this is not their Conjecture~1, which for $m=n$
+and $\lambda\to\frac12$ adds nothing to their Theorem~1(b)). Then
+$\log L(n)=\log R'_{n-1,n}+\frac1{12}-\frac1{6n}+o(1/n)$.
+\end{proposicion}
+\begin{proof}
+By Theorem~\ref{teo:B}, $\res_k=O(k\,n^{-5/2})=O(n^{-3/2})$ for the two halves, and
+$\Delta/(An^2)=O(n^{-2})$. Apply Lemma~\ref{lem:desc}.
+\end{proof}

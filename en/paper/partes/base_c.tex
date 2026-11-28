@@ -1,0 +1,78 @@
+\subsection{Two cells of a uniform matching}
+On a binary mask, directly from the definitions~\cite[Section~2]{m1}, with
+$\pi^T_{ef}=e^{L_T(M_{ef})-L_T(M)}$,
+\begin{equation}\label{eq:cocientes}
+ \frac{\per M_e}{\per M}=e^{L_T(M_e)-L_T(M)}e^{g_T(M_e)-g_T(M)},\qquad
+ \frac{\per M_{ef}}{\per M}=\pi^T_{ef}\,e^{g_T(M_{ef})-g_T(M)}.
+\end{equation}
+The estimate (T) of~\cite{m5} describes $g_T$. In the form proved in~\cite[Appendix~A]{m1}
+(Lemmas~A.7, A.9, A.11, A.15 and~A.16 and Remark~A.19 there), which does not need the closed form of its
+coefficient, it reads as follows. Let $M$ be a binary mask of size $k$
+whose doubly stochastic scaling $P$ lies in the class $(M_0',\gamma')$, and $k$ large. Then
+$g_T(M)=\phiT(P)/k+R(M)$, where $\phiT=\fe+\delta_1$ (the functional $\Phi$ of~\cite[Remark~A.19]{m1};
+in~\cite{m1}, $\phiT$ denotes the closed form $\mathfrak F-\frac1{12}$) is the sum of the coefficient of
+$(L^*)$ and of
+the first coefficient of the expansion of $g_T-\mathcal E$, with $|\phiT(P)|\le C$ and
+$|R(M)|\le C/k^2$; moreover, if $P''$ is the scaling of the minor obtained by removing $r\in\{1,2\}$
+rows and $r$ columns (it is the scaling of the corresponding minor of $P$), then $P''$ lies in the
+class $(2M_0',\gamma'/2)$ and $|\phiT(P'')-\phiT(P)|\le C/k$. The constants depend only on
+$(M_0',\gamma')$.
+
+\begin{proposicion}[Two cells of a uniform matching]\label{prop:R0}
+Let $M$ be a $d$-regular binary mask of size $n$ whose scaling $M/d$ lies in the class
+$(M_0,\gamma)$, that is, $n/d\le M_0$ and $\|M/d-U\|_{\rm op}\le1-\gamma$. There are $n_0$ and $C$,
+depending only on $(M_0,\gamma)$, such that for $n\ge n_0$ and all cells $e,f$ of $M$ in distinct rows
+and columns,
+\[
+ \Bigl|\frac{\per M_{ef}}{\per M}-\frac1{d^2}\bigl\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\bigr\}\Bigr|
+ \le\frac C{n^4},\qquad\bigl|g_T(M_e)-g_T(M)\bigr|+\bigl|g_T(M_{ef})-g_T(M)\bigr|\le\frac C{n^2}.
+\]
+\end{proposicion}
+\begin{proof}
+By (T) as stated above, applied to $M$ and to $M_{ef}$,
+\[
+ g_T(M_{ef})-g_T(M)=\frac{\phiT(P'')-\phiT(P)}{n-2}+\phiT(P)\Bigl(\frac1{n-2}-\frac1n\Bigr)
+ +R(M_{ef})-R(M)=O(n^{-2}),
+\]
+and the minor $M_e$ is the case $r=1$. The mask $M$ satisfies (H) with $(M_0,\gamma)$, and its rook
+point is $p_e=1/d$. By Proposition~\ref{prop:torres}(c), $\pi^T_{ef}\le C/n^2$, so
+by~\eqref{eq:cocientes} $|\per M_{ef}/\per M-\pi^T_{ef}|\le C/n^4$; and again by
+Proposition~\ref{prop:torres}(c), $|\pi^T_{ef}-d^{-2}\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\}|\le C/n^4$.
+\end{proof}
+The ratio $\per M_{ef}/\per M$ is the probability that a uniform perfect matching of $M$ contains $e$
+and $f$. In~\cite{m5} the first estimate is called (R0), and it is stated there, without explicit
+constants, for the binary masks of the class $\mathcal K$ of~\cite[Section~4]{m5};
+Proposition~\ref{prop:R0} is the version with constants that are uniform over
+the regular masks of a class, which is what the Latin masks require.
+
+\paragraph{What is cited and where it is proved.} Table~\ref{tab:citas} lists the statements
+of~\cite{m5} used in this paper. Several steps of their proofs in~\cite{m5} are stated there in one
+sentence; complete proofs of all of them, with constants uniform in the class, are given
+in~\cite[Appendix~A]{m1}. Theorem~\ref{teo:Sp} uses only Propositions~\ref{prop:Lestrella}
+and~\ref{prop:hechos}; Theorem~\ref{teo:Ap} uses Propositions~\ref{prop:Lestrella}, \ref{prop:torres}
+and~\ref{prop:R0}; Theorem~\ref{teo:B} uses all of them.
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}L{.25\linewidth}L{.27\linewidth}L{.40\linewidth}@{}}
+\toprule Statement & In~\cite{m5} & Steps proved in~\cite[Appendix~A]{m1}\\ \midrule
+Propositions~\ref{prop:Lestrella} and~\ref{prop:hechos} & Appendix~H, «The static estimate $(L^*)$»
+& Bounds for the propagator, the classes of excess at least two, the tail of the series, the region
+outside the window and the gamma average, uniformly in the class $(M_0,\gamma)$\\
+Proposition~\ref{prop:torres}, parts (a), (b) and (d) & Theorem~H.7 «Rook insertion» and Steps 2
+to 4 of its proof
+& Bounds after deletion and two slack constants, in parts (a) and (c)
+of~\cite[Remark~A.20]{m1}. Remark~\ref{obs:hijo} gives the constants of Step~4.\\
+Proposition~\ref{prop:torres}(c) & Corollary~H.8 «Two cells» & Change of the Green matrix
+inside the sum (part (b) of the same remark)\\
+(T), used in Proposition~\ref{prop:R0} & Section~4 and Appendix~H, estimates (T) and (R0) & The rook
+point in the class; the expansion $g_T-\mathcal E=\delta_1/k+O(k^{-2})$ with uniform constants; the
+class of the scaling of a minor; the stability of the coefficient under minors (Lemma~A.17
+and Remark~A.19)\\
+\bottomrule
+\end{tabular}
+\caption{Statements used from~\cite{m5}.}\label{tab:citas}
+\end{table}
+\FloatBarrier
+The closed form $\mathfrak F-\frac1{12}$ of the coefficient of (T) in~\cite{m5} rests on the algebraic
+identity $\fe+\delta_1=\mathfrak F-\frac1{12}$, stated there in one sentence and proved
+in~\cite[Appendix~A]{m1}. Proposition~\ref{prop:R0} does not use it: it needs only that the coefficient
+is a bounded functional of the scaling that changes by $O(1/k)$ when one or two lines are removed.

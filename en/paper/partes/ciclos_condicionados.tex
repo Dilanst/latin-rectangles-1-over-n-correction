@@ -1,0 +1,60 @@
+Fix two columns and two symbols. In the Latin model prescribe the four entries of their cycle
+with a proper assignment of rows to its edges. Start with $a$ independent uniform permutations,
+and let $S$ be the event that they have no coincidence. In the configuration model each vertex
+has $a$ labelled points. Prescribe a pair of points for each of the four edges, using distinct
+points on both sides. Start with a uniform bijection of the $an$ points on each side, and let
+$S$ be the event that its projected graph is simple. Write $P$ for the prescription in each
+model. We shall use
+\[
+ \PP(P\mid S)=\PP(P)\frac{\PP(S\mid P)}{\PP(S)},\qquad
+ |\PP(S\mid P)-\PP(S)|=O_a(1/n).
+\]
+For the second relation take $n\ge6$ and impose the four images one at a time by
+Lemma~\ref{lem:acopla}.
+At one step write $u$ for the prescribed argument, $v$ for its new image and $z$ for the
+old preimage of $v$. Only the entries at $u,z$ can change. At every stage the unassigned
+images form a uniform bijection between the remaining points.
+
+In the Latin model, consider another row. At $u$ the old image of the active row is uniform
+among at least $n-4$ symbols, independently of the other row. The new image $v$ differs from
+any entry already prescribed there in the other row by compatibility. If that entry is free,
+its chance of equalling $v$ is at most $1/(n-4)$. The point $z$ is uniform among the remaining
+columns of the active row; it hits a prescribed column of the other row with probability at most
+$4/(n-4)$. Elsewhere, given the active row and $z$, the entry of the other row is uniform
+among at least $n-4$ symbols. It agrees with the old or new image at $z$ with probability
+at most $2/(n-4)$. Summing over $a-1$ other rows and four steps bounds the probability that
+the indicator of $S$ changes by $O_a(1/n)$.
+
+Here $\PP(S)\to e^{-\binom a2}$ by Erd\H{o}s and Kaplansky~\cite{ek}. Thus each marked cycle
+has its free probability multiplied by $1+O_a(1/n)$ under conditioning, uniformly in the marks.
+With $T_j=a(a-1)\cdots(a-j+1)$, the exact expected count of marked cycles in the free model is
+\[
+ \binom n2^{\!2}\left[\frac{T_4}{n^4}+
+ \frac{2T_3}{n^3(n-1)}+\frac{T_2}{n^2(n-1)^2}\right].
+\]
+The three terms distinguish four, three and two rows. On $S$ each cycle has one marking.
+The display therefore gives $\E_\leylat c_4$ up to an additive $O_a(1/n)$, and its leading
+constant is $(T_4+2T_3+T_2)/4=((a-1)^4+(a-1))/4$. For example, at $a=2,n=4$ the display
+gives $1/2$. Fixing the first Latin row gives nine derangements for the second row, with six
+marked $2$-cycles in total, so $\E_\leylat c_4=2/3$.
+
+For the configuration model put $N=an$. In any of the five stages, two distinct left points
+in one vertex have images in the same right vertex with probability at most $a/(N-5)$ for
+$N>5$. If both are prescribed they end in distinct vertices, since the four projected edges
+are distinct. Otherwise expose the other image first and use uniformity for a free image.
+The same estimate holds for preimages. Hence before or after a swap the edge at a fixed
+left point $u$ has a parallel edge with probability at most $(a-1)a/(N-5)$. Before the swap
+the same bound applies to the edge ending at the fixed right point $v$, whose preimage is $z$.
+
+After the swap let $D$ be the set of left points whose edge has a parallel edge. Counting
+pairs at each vertex gives $\E|D|\le2n\binom a2 a/(N-5)=O_a(1)$. Given the new bijection,
+Lemma~\ref{lem:acopla} bounds the mass of each possible $z$ by $1/(N-3)$, since the step
+number is at most four. Consequently $\PP(z\in D)\le\E|D|/(N-3)=O_a(1/n)$.
+Every parallel pair created or destroyed contains a changed edge. The four steps therefore
+give the asserted bound on the change of $\PP(S)$ in this model as well.
+
+O'Neil's formula~\cite{oneil} gives $\PP(S)\to e^{-(a-1)^2/2}$. Each simple support has
+$(a!)^{2n}$ realisations by point bijections, hence its conditional law is uniform.
+There are $\binom n2^2[a(a-1)]^4$ marked cycles, each with free probability $(an-4)!/(an)!$.
+On $S$ their count equals $c_4$. Multiplying the free mean by $1+O_a(1/n)$ gives
+$\E_\unif c_4=(a-1)^4/4+O_a(1/n)$.

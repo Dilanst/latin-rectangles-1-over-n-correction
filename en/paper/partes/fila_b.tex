@@ -1,0 +1,58 @@
+\subsection{The two normalisations to second order}
+Let $u=1-\tau$, $\alpha(\tau)=\frac1{2u}-\frac1{6u^2}-\frac14$ as in~\cite[Section~10]{m1}, and
+\[
+ \alpha_1(\tau)=\frac1{4u^2}-\frac1{12u^3}-\frac1{12},\qquad
+ \psi_1(\tau)=\frac{g^3-3g}{12}=\frac1{12u^3}-\frac1{4u^2}+\frac16 .
+\]
+\begin{lema}[The normalisation to second order]\label{lem:escala}
+For $1\le k\le cn$,
+$\log(\At_{k,n}/R'_{k,n})=\sum_{i<k}\bigl[\alpha(i/n)/n+\alpha_1(i/n)/n^2\bigr]+O(k/n^3)$.
+Moreover $\alpha+\psi=\frac1{12}$ and $\alpha_1+\psi_1=\frac1{12}$.
+\end{lema}
+\begin{proof}
+By~\cite[Lemma~10.1(a)]{m1}, row $i$ contributes
+$\sum_{r<n}\log(1-r/N_i)+\frac n{2(n-i)}-\frac12-\frac{n-1}2\log(1-\frac1n)$, with $N_i=n(n-i)=n^2u$
+and $u=1-i/n\ge1-c$. With the power sums of $r$,
+\[
+ \sum_{r<n}\log\Bigl(1-\frac r{N_i}\Bigr)=-\frac1{2u}+\frac1n\Bigl[\frac1{2u}-\frac1{6u^2}\Bigr]
+ +\frac1{n^2}\Bigl[\frac1{4u^2}-\frac1{12u^3}\Bigr]+O(n^{-3}),
+\]
+uniformly in $i<k$, and $-\frac12-\frac{n-1}2\log(1-\frac1n)=-\frac1{4n}-\frac1{12n^2}+O(n^{-3})$. The
+term $-1/(2u)$ cancels with $n/(2(n-i))$. The two identities are algebra; the first
+is~\cite[Lemma~10.1(d)]{m1}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{teo:B}}
+By Propositions~\ref{prop:reduccion}, \ref{prop:EW} and~\ref{prop:e2}, for $1\le m\le cn$,
+\[
+ \log\E_{\mu_m}e^{Y_R}=\frac{g^2}{2n}+\frac{w_2}{n^2}+\frac{\fz}n+\frac{e_2}{n^2}+O(n^{-5/2})
+ =\frac{\psi(\tau)}n+\frac{w_2(\tau)+e_2(\tau)}{n^2}+O(n^{-5/2}),
+\]
+uniformly in $m$, and
+$w_2+e_2=(-\frac g4+\frac34g^2+\frac7{12}g^3)+(-\frac34g^2-\frac12g^3)=\frac{g^3-3g}{12}=\psi_1$.
+Summing over $1\le m<k$ with~\cite[Lemma~3.1(a)]{m1} (the row $m=0$ contributes $0$, as does the right
+side, since $\psi(0)=\psi_1(0)=0$) gives the first formula of Theorem~\ref{teo:B}, with error
+$\sum_{m<k}O(n^{-5/2})=O(k/n^{5/2})$. By Lemma~\ref{lem:escala}, each row contributes
+$(\psi+\alpha)/n+(\psi_1+\alpha_1)/n^2=\frac1{12n}+\frac1{12n^2}$ to $\log(L_{k,n}/R'_{k,n})$, up to
+$O(n^{-5/2})$; and $\frac k{12n}+\frac k{12n^2}-\frac k{12(n-1)}=-\frac k{12n^2(n-1)}$. This gives
+the second formula. All the constants depend only on $c$.\qed
+
+\medskip
+Since $\psi_1$ is bounded on $[0,c]$, the first formula of Theorem~\ref{teo:B} contains the first
+inequality of Theorem~\ref{teo:Ap}. The proof of Theorem~\ref{teo:Ap} given above is shorter and does
+not use Section~\ref{sec:estatica} or Proposition~\ref{prop:hechos}.
+
+\begin{observacion}[The scale of $R'$ and the point $\tau=1$]\label{obs:regular}
+In the scale of $R'$ every row contributes $\frac1{12n}+\frac1{12n^2}$ up to $O(n^{-5/2})$, with no
+dependence on $\tau$: the poles of $\psi$ and $\psi_1$ at $\tau=1$ are those of $-\alpha$ and
+$-\alpha_1$. Conversely, consider the rational functions with a cubic numerator over $(1-\tau)^3$ that
+vanish at $\tau=0$. The requirement that $\psi_1+\alpha_1$ have neither a pole nor a term in
+$1/(1-\tau)$, which would integrate to a logarithm, at $\tau=1$ fixes the coefficients of $(1-\tau)^{-3}$,
+$(1-\tau)^{-2}$ and $(1-\tau)^{-1}$, and with $\psi_1(0)=0$ it determines $\psi_1$. This regularity
+principle is a heuristic, not a theorem: nothing is known near $\tau=1$. It is not used in the proof of
+Theorem~\ref{teo:B}. The Taylor coefficients of $\psi_1$ at $\tau=0$ follow from its formula; the first
+four are $-\frac14$, $-\frac14$, $-\frac16$ and $0$. Under the hypothesis that the expansion by rows
+also holds for fixed $m$, the exact coefficients for two and three rows and the fits for four and five
+rows provide checks of these four values (Section~\ref{sec:datos}). Since the principle gives the same
+$\psi_1$, they are also checks of the principle.
+\end{observacion}

@@ -1,0 +1,108 @@
+\section{Introduction}\label{sec:intro}
+A $k\times n$ Latin rectangle is a $k\times n$ array in which every row is a permutation of
+$[n]=\{1,\dots,n\}$ and no column contains a symbol twice; $L_{k,n}$ is the number of such arrays and
+$L(n)=L_{n,n}$ the number of Latin squares of order $n$. Erdős Problem 725~\cite{bloom} asks for an
+asymptotic formula for $L_{k,n}$. For $k=o(n)$ the answer is known: after Erdős and
+Kaplansky~\cite{ek}, Yamamoto~\cite{yamamoto}, Stein~\cite{stein} and Godsil and McKay~\cite{gm},
+Li~\cite{li} proved that $L_{k,n}=\At_{k,n}\exp\{O(k^2/n^2)\}$ for all $k=o(n)$, where
+\[
+ \At_{k,n}=(n!)^k\Bigl(\frac{(n)_k}{n^k}\Bigr)^{n}\exp\Bigl\{\tfrac12\bigl[n(H_n-H_{n-k})-k\bigr]\Bigr\}
+\]
+with $(n)_k=n!/(n-k)!$, and $H_j$ is the $j$th harmonic number. The first paper of this series~\cite{m1}
+reached the linear
+range: for every fixed $c<1$ and all $1\le k\le cn$,
+\begin{equation}\label{eq:m1}
+ \log\frac{L_{k,n}}{\At_{k,n}}=\varphi\Bigl(\frac kn\Bigr)+O\Bigl(\frac k{n^{3/2}}\Bigr),\qquad
+ \varphi(x)=\frac16\Bigl[\frac1{1-x}+3\log(1-x)-1+2x\Bigr],
+\end{equation}
+or, in the scale of Hasheminezhad and McKay~\cite{hm},
+$\log(L_{k,n}/R'_{k,n})=k/(12n)+O(k/n^{3/2})$ with
+\begin{equation}\label{eq:Rprima}
+ R'_{k,n}=\frac{\bigl((n)_k\bigr)^{2n}\,((n-k)n)!\,(n!)^k}{(n^2)!}\,\Bigl(1-\frac1n\Bigr)^{k(n-1)/2}.
+\end{equation}
+This paper does three things. It sharpens~\eqref{eq:m1} in the linear range by one order: it finds the
+second-order term of each row, whose sum over the rows is the term of order $1/n$ of the logarithm when
+$k$ is proportional to $n$. It reduces the case of the full square,
+$k=n$, to a single statement about the lack of
+correlation between two halves of the square, which we conjecture. Finally, it proves the analogous
+decoupling law in a sparse case, where one row is added to a rectangle with a bounded number of rows;
+this case differs from the statement about the square, whose two halves have comparable size.
+
+\paragraph{The linear range.} Let $\tau=m/n$, $g=g(\tau)=\tau/(1-\tau)$ and
+\[
+ \psi(\tau)=\frac{g^2-g}6=-\frac{\tau(1-2\tau)}{6(1-\tau)^2},\qquad
+ \psi_1(\tau)=\frac{g^3-3g}{12},\qquad\varphi(x)=\int_0^x\psi .
+\]
+\begin{teorema}[Linear range with error $O(k/n^2)$]\label{teo:Ap}
+Let $0<c<1$. There are $n_0$ and $C$, depending only on $c$, such that for $n\ge n_0$ and
+$1\le k\le cn$,
+\[
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\frac1n\sum_{m<k}\psi\Bigl(\frac mn\Bigr)\Bigr|\le\frac{Ck}{n^2}
+ \qquad\text{and}\qquad
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\varphi\Bigl(\frac kn\Bigr)\Bigr|\le\frac{Ck}{n^2}.
+\]
+\end{teorema}
+\begin{teorema}[The second-order term of each row]\label{teo:B}
+Let $0<c<1$. For $n\ge n_0(c)$ and $1\le k\le cn$,
+\[
+ \log\frac{L_{k,n}}{\At_{k,n}}=\sum_{m<k}\Bigl[\frac1n\,\psi\Bigl(\frac mn\Bigr)+\frac1{n^2}\,
+ \psi_1\Bigl(\frac mn\Bigr)\Bigr]+O\Bigl(\frac k{n^{5/2}}\Bigr),
+\]
+and, equivalently,
+\[
+ L_{k,n}=R'_{k,n}\exp\Bigl\{\frac k{12(n-1)}+O\Bigl(\frac k{n^{5/2}}\Bigr)\Bigr\}.
+\]
+\end{teorema}
+In the scale of $R'$ the whole second-order correction is the replacement of $k/(12n)$ by
+$k/(12(n-1))$: it adds $1/(12n(n-1))$ per row, which sums to a term of order $1/n$ when $k$ is
+proportional to $n$ (Figure~\ref{fig:row-terms}). For a bounded or slowly growing number of rows these
+error terms are too coarse, and we prove a separate statement.
+\begin{teorema}[Sublinear range]\label{teo:Sp}
+There are absolute constants $n_0$ and $C$ such that for $n\ge n_0$ and $1\le k\le n/4$,
+\[
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}+\frac{k(k-1)}{12n^2}\Bigr|\le\frac{Ck^3}{n^3}.
+\]
+In particular $\log(L_{k,n}/\At_{k,n})=-k(k-1)/(12n^2)+O_k(n^{-3})$ for fixed $k\ge2$.
+\end{teorema}
+Theorem~\ref{teo:Sp} removes the term $k/n^2$ from the error of~\cite[Theorem~1.2]{m1} and identifies
+exactly the constant in Li's bound $O(k^2/n^2)$. For $k=2$ and $k=3$ the asymptotic expansion of
+$\log(L_{k,n}/\At_{k,n})$ in powers of $1/n$ follows from classical
+results~\cite{riordan,gessel,stones,yamamoto3}; for $k=4$ and $k=5$ we assume that it exists and fit
+its first coefficients to published counts~\cite{oeis}. Under the hypothesis that the expansion by
+rows also holds for a fixed number of rows, these coefficients are consistent with the Taylor
+coefficients of $\psi$ and $\psi_1$ at $\tau=0$, which follow from their formulas, and they check the
+first four coefficients of $\psi_1$ (Section~\ref{sec:datos}).
+
+\paragraph{The square.} The estimates above stop at $k\le cn$ because the residual mask of a rectangle
+with $n-o(n)$ rows is sparse. Instead of following the rows to the end, we cut the square in the
+middle. Let $B_j(n)$ be the number of $n\times n$ matrices of zeros and ones with all line sums equal
+to $j$; we call them $j$-regular supports. For a regular support $G$ let $A(G)$ be the number of
+Latin rectangles whose set of cells (column, symbol) is $G$; they have as many rows as the degree of
+$G$. Then $L(n)=\sum_GA(G)\,A(J-G)$, and with $G$ uniform among the $j$-regular supports
+\begin{equation}\label{eq:Qintro}
+ Q_{n-j,j}(n):=\frac{L(n)\,B_j(n)}{L_{n-j,n}\,L_{j,n}}
+ =\frac{\E[A(G)\,A(J-G)]}{\E[A(G)]\,\E[A(J-G)]} .
+\end{equation}
+The identity holds for every $j$. Canfield and McKay~\cite{cm} determined $B_j(n)$ asymptotically for
+$j$ of order $n$. At the central cut $j=\lfloor n/2\rfloor$ both numbers of rows, $n-j$ and $j$, are
+about $n/2$, so the two factors $L_{n-j,n}$ and $L_{j,n}$ lie in the linear range. Hence $L(n)$ is
+known as soon as the correlation ratio~\eqref{eq:Qintro} at the central cut is.
+\begin{teorema}[The square is a decoupling]\label{teo:C}
+Let $j=\lfloor n/2\rfloor$. The following are equivalent:
+\begin{itemize}
+\item[\textup{(C2)}] $Q_{n-j,j}(n)\to1$ as $n\to\infty$;
+\item[\textup{(Sq)}] $L(n)=e^{1/12}R'_{n-1,n}\,(1+o(1))=\dfrac{(n!)^{3n}}{(n^2)!}\,
+\exp\Bigl\{-\dfrac n2+\dfrac56+o(1)\Bigr\}$.
+\end{itemize}
+\end{teorema}
+The proof uses only~\cite{m1} and~\cite[Theorem~1]{cm}. We do not prove (C2).
+\begin{conjetura}\label{conj:C2}
+\textup{(C2)} holds. More precisely,
+$\log L(n)=\log R'_{n-1,n}+\dfrac1{12}-\dfrac1{6n}+o\Bigl(\dfrac1n\Bigr)$.
+\end{conjetura}
+The first assertion says that the function $e^{x/12}$, which is the limit of $L_{k,n}/R'_{k,n}$ at
+density $x<1$~\cite{m1}, is also the limit at $x=1$. The form (Sq) agrees with the conjecture of
+Timashov~\cite{timashov}, as stated in~\cite[Conjecture~7.1]{stones}, in every term that grows with
+$n$; the two constants differ by the factor $e^{25/12}/(\pi\sqrt{2\pi})=1.0199$
+(Section~\ref{sec:timashov}). The term $-1/(6n)$ is derived in Proposition~\ref{prop:fino} from
+Theorem~\ref{teo:B} and two further hypotheses.

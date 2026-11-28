@@ -1,0 +1,21 @@
+\section{The profile is uniform}\label{sec:perfil}
+In the $n$-queens problem the limiting density of a partial placement is not uniform: the two families
+of diagonals are not equivalent to the rows and the columns, they have different lengths, and they are
+exhausted first at the centre of the board~\cite{pv}. For Latin rectangles built row by row nothing of
+the kind can happen, and the reason is elementary: every residual mask $M_R$ is exactly $d$-regular,
+with $d=n-m$, so its doubly stochastic scaling is $M_R/d$ \cite[Lemma~3.2]{m1}: it gives the same
+weight $1/d$ to every allowed cell, and for a uniformly random rectangle every entry has mean $1/n$, by
+symmetry. The support depends on the rectangle; the weights do not.
+There is no variational problem to solve, and nothing has to be proved
+about the profile. All the difficulty lies in the fluctuations of the mask around this profile: the
+expansion by rows in the linear range (Theorems~\ref{teo:Ap} to~\ref{teo:Sp}) and the passage to the
+full square (Theorem~\ref{teo:C}).
+
+The symmetries of the cube $[n]^3$ point in the same direction, although we neither need nor prove
+this. They exchange the three families of constraints of a Latin square (one cell for each pair
+row--symbol, column--symbol and row--column), and each family is transitive. In the mean-field
+approximation, which treats the three families of lines as independent, the multiplier at density
+$\rho$ of occupied cells is $\lambda=\rho/(1-\rho)^3$ at every cell, and the three families are
+exhausted simultaneously, at $\rho=1$; this is a heuristic, not a statement about Latin squares. The
+first-order term, $L(n)^{1/n^2}\sim n/e^2$, is classical and follows from the permanent inequalities of
+Egorychev and Falikman~\cite{egorychev,falikman} and of Brégman~\cite{bregman}, see~\cite{vlw}.

@@ -1,0 +1,63 @@
+\subsection{The rook predictor, one cell and two cells}
+Let $M$ be a mask of size $k$ with nonnegative weights $w_e$ on its cells. Its \emph{rook point} is
+the solution $p$ of $p_e(1-p_e)=w_e\exp(z_i+y_j)$, for $e=(i,j)$, with unit row and column sums and
+$0<p_e<\frac12$. With $\tau(u)=u(1-u)/(1-2u)$, $\tau_e=\tau(p_e)$, $a_e$ the incidence vector of the
+two lines of $e$, $S_T=\sum_e\tau_ea_ea_e^\top$, $\Pi$ the orthogonal projector onto the vector $v$
+that is $1$ on rows and $-1$ on columns, and $G^0=(S_T+\Pi)^{-1}$, the rook predictor is
+\begin{align*}
+ L_T(M)={}&\sum_e\Bigl[-p_e\log\frac{p_e}{w_e}+(1-p_e)\log(1-p_e)\Bigr]
+ -\frac12\sum_e\log\frac{1-2p_e}{(1-p_e)^2}\\
+ &-\frac12\log\det(S_T+\Pi)+\frac12\log(4\pi k),
+\end{align*}
+and $g_T(M)=\log\per M-L_T(M)$. Hypothesis (H) with constants $(C_p,\gamma_A)$ is: $p_e\le C_p/k$ for
+every cell and $\lambda_{\min}(S_T+\Pi)\ge\gamma_A$. We write $\mathsf G(e,f)=a_e^\top G^0a_f$,
+and $M_e$, $M_{ef}$ for the minors without the lines of $e$, and of $e$ and $f$. Let
+$c_2(u)=\log(1-2u)-2\log(1-u)$; a dot denotes the derivative in $u$.
+
+\begin{proposicion}[Rook insertion and two cells]\label{prop:torres}
+The assertions below are from~\cite[Appendix~H]{m5}. Let $M$ satisfy \textup{(H)} with constants
+$(C_p,\gamma_A)$. There are $k_2$, $C$ and $c_G$,
+depending only on $(C_p,\gamma_A)$, such that for $k\ge k_2$:
+\begin{itemize}
+\item[\textup{(a)}] for every cell $e$, $w_e\,e^{L_T(M_e)-L_T(M)}=p_e(1+\hat c_e)e^{r_e}$ with
+$|\hat c_e|\le C/k$ and $|r_e|\le C/k^2$, where $p_e(1+\hat c_e)=\partial L_T/\partial\log w_e$; and
+$\sum_{e\in a}p_e\hat c_e=0$ on every line $a$;
+\item[\textup{(b)}] the minor $M_e$ satisfies \textup{(H)} at size $k-1$ with constants
+$(\frac54C_p,\frac34\gamma_A)$;
+\item[\textup{(c)}] for cells $e,f$ in distinct rows and columns,
+$\bigl|w_ew_f\,e^{L_T(M_{ef})-L_T(M)}-p_ep_f\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\}\bigr|\le
+C\,p_ep_f/k^2$, and the rook point $p'$ of $M_e$ satisfies $|p'_f/p_f-1+\mathsf G(e,f)|\le C/k^2$;
+\item[\textup{(d)}] $|G^0_{ab}-\delta_{ab}|\le c_G/k$ for all lines $a,b$; for every line $a$ and every
+cell $e$, $\sum_{e'\in a}\tau_{e'}\mathsf G(e',e)$ equals $1$ if $e$ lies on $a$ and $0$ otherwise; and
+\[
+ \hat c_e=\frac{\tau_e}{2p_e}X_e,\qquad X_e=\sum_{e'}\tau_{e'}\varpi_{e'}\mathsf G(e,e')-\varpi_e,
+ \qquad\varpi_{e'}=\dot c_2(p_{e'})+\dot\tau(p_{e'})\,\mathsf G(e',e')-2 .
+\]
+\end{itemize}
+\end{proposicion}
+Part~(a) is the theorem «Rook insertion» of~\cite{m5} (Theorem~H.7 there), with the identity that
+follows its equation for $\hat c_e$; part~(b) is the last sentence of Step~4 of its proof; part~(c) is
+the corollary «Two cells» (Corollary~H.8 there) with the second of its displayed estimates; part~(d)
+collects the bound for the Green matrix of Step~2 and the Ward identities and the formula for $\hat c_e$
+of Step~3. Summing the Ward identity over the lines of $e'$ gives $\sum_{e'}\tau_{e'}\mathsf G(e,e')=1$.
+A $d$-regular binary mask $M$ of size $n$ with $d\ge3$ has $p_e=1/d$. If moreover
+$\|M/d-U\|_{\rm op}<1$, it satisfies (H) with $C_p=n/d$ and $\gamma_A=1-\|M/d-U\|_{\rm op}$, by the
+insertion proof in~\cite[proof of Lemma~6.1]{m1}. Both conditions are needed. For $d=2$, two entries
+below $\frac12$ cannot sum to one on a line, and $\frac12$ is the pole of $\tau$. If $n=2d$ and the
+cells of $M$ form two disjoint $d\times d$ blocks, then $\|M/d-U\|_{\rm op}=1$. Both conditions hold
+when $M/d$ lies in the class $(M_0,\gamma)$ and $n\ge3M_0$, which is the case used below, as in
+Proposition~\ref{prop:R0}; then (H) holds with $C_p=M_0$ and $\gamma_A=\gamma$.
+
+\begin{observacion}[The constants of part~(b)]\label{obs:hijo}
+The last sentence of Step~4 follows from the inequalities proved in that step. There
+$p'_e\le1.09\,p_e$ and $\tau'_e\ge0.9\,\tau_e$ for the rook point $p'$ of the minor, and the operator
+$S'(\tau|)$ of the minor with the weights of $M$ satisfies $x^\top S'(\tau|)x\ge(\gamma_A-\bar\tau)|x|^2$
+on the orthogonal complement of $v_I$, the vector $v$ restricted to the remaining lines, where
+$\bar\tau=\max_e\tau_e$. First, $p'_e\le1.09\,C_p/k\le\frac54C_p/(k-1)$. Next, $\tau(u)\le\frac76u$ for
+$u\le\frac18$ (Step~1), so $\bar\tau\le\frac76C_p/k$; the threshold of~\cite[Theorem~H.7]{m5} gives
+$k\ge34K_GC_p/\gamma_A$ with $K_G=1+(1+\frac76\sqrt{2C_p})/\gamma_A\ge2$, hence
+$\bar\tau\le7\gamma_A/408<\gamma_A/58$. Since $S'$ is a sum of terms $\tau_ea_ea_e^\top$ with nonnegative
+coefficients, $S'(\tau')\ge0.9\,S'(\tau|)\ge0.9\,(1-\frac1{58})\gamma_A>0.88\,\gamma_A$ on that
+complement, while on $v_I$ the projector of the minor acts as the identity. Thus the least eigenvalue
+is at least $\frac34\gamma_A$.
+\end{observacion}

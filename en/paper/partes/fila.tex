@@ -1,0 +1,100 @@
+\section{The second-order term of each row and the scale of \texorpdfstring{$R'$}{R'}}\label{sec:fila}
+By~\cite[Lemma~3.1(a)]{m1}, $\log(L_{k,n}/\At_{k,n})=\sum_{m<k}\log\E_{\mu_m}e^{Y_R}$, exactly, and the
+row $m=0$ contributes $0$. Both Theorem~\ref{teo:Ap} and Theorem~\ref{teo:B} are therefore estimates for
+one row, uniform in $1\le m\le cn$, summed over the rows. As in Section~\ref{sec:momentos}, $c<1$ is
+fixed and the constants depend only on $c$.
+
+Figure~\ref{fig:row-terms} compares the two row coefficients and the accumulated corrections.
+\input{figuras/row_terms}
+
+\subsection{One row to first order: Theorem~\ref{teo:Ap}}
+\begin{proposicion}[One row, error $O(n^{-2})$]\label{prop:fila2}
+For $0\le m\le cn$, $\bigl|\log\E_{\mu_m}e^{Y_R}-\psi(\tau)/n\bigr|\le C/n^2$.
+\end{proposicion}
+\begin{proof}
+For $m=0$ both terms vanish. Let $m\ge1$ and $\eta_R=Y_R-\fz(\tau)/n$; recall $\psi=\fz+\frac12g^2$.
+
+\emph{On the good event.} For an eigenvalue $\lambda\in[0,(1-\gamma_*)^2]$ of $B$,
+$0\le-\log(1-\lambda)-\lambda-\lambda^2/2-\lambda^3/3\le\Gamma\lambda^4/4$. Summing, with
+$\sum\lambda^4\le(\tr B^2)^2$,
+\begin{equation}\label{eq:W}
+ W_R=\tfrac14\varepsilon_R+\tfrac16\tr B^3+\omega_R,\qquad0\le\omega_R\le\tfrac\Gamma8\varepsilon_R^2 .
+\end{equation}
+With $|r_R|\le C_{\mathcal E}/n^2$ and $|\fe(nP_R)-\fz(\tau)|\le C_3\varepsilon_R$ from (M7),
+$\eta_R=\frac14\varepsilon_R+\frac16\tr B^3+\zeta'_R$ with
+$|\zeta'_R|\le C(\varepsilon_R^2+\varepsilon_R/n+n^{-2})$, and $|\eta_R|\le C(\varepsilon_R+n^{-2})\le
+C_1$. As $|e^x-1-x|\le\frac12x^2e^{|x|}$ and $\E\varepsilon_R^2\le C/n^2$,
+\[
+ \Bigl|\E\bigl[e^{\eta_R};\G\bigr]-\mu_m(\G)-\tfrac14\E[\varepsilon_R;\G]-\tfrac16\E[\tr B^3;\G]\Bigr|
+ \le\E\bigl[|\zeta'_R|;\G\bigr]+\tfrac12e^{C_1}\E\bigl[\eta_R^2;\G\bigr]\le\frac C{n^2}.
+\]
+
+\emph{Off the good event.} By (M4), $e^{\eta_R}\le e^{M_0+1}n^{M_0/2}$ and $\varepsilon_R\le M_0^3$, and
+$|\tr B^3|\le\|B\|_{\rm op}\varepsilon_R\le M_0^3$ because $\|B\|_{\rm op}\le1$; with (M3), the
+contributions of $\G^c$ are at most $n^{-2}$.
+
+\emph{Conclusion.} $\E e^{\eta_R}=1+\frac14\E\varepsilon_R+\frac16\E\tr B^3+O(n^{-2})$. By
+Corollaries~\ref{cor:traza} and~\ref{cor:eps3}, $\E\tr B^3=O(n^{-2})$ and
+$\frac14\E\varepsilon_R=\frac12g^2/n+O(n^{-2})$. Taking logarithms,
+$\log\E e^{\eta_R}=\frac12g(\tau)^2/n+O(n^{-2})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{teo:Ap}]
+Sum Proposition~\ref{prop:fila2} over $m<k$. The Riemann sum differs from $\varphi(k/n)$ by at most
+$k\sup_{[0,c]}|\psi'|/(2n^2)$.
+\end{proof}
+
+\begin{corolario}[The scale of $R'$, error $O(k/n^2)$]\label{cor:hm2}
+For $n\ge n_0(c)$ and $1\le k\le cn$, $\bigl|\log(L_{k,n}/R'_{k,n})-k/(12n)\bigr|\le Ck/n^2$.
+\end{corolario}
+\begin{proof}
+By~\cite[Lemma~10.1(b),(d)]{m1}, $\log(\At_{k,n}/R'_{k,n})=\frac1n\sum_{i<k}\alpha(i/n)+O(k/n^2)$ and
+$\alpha+\psi=\frac1{12}$; add Theorem~\ref{teo:Ap}.
+\end{proof}
+\begin{observacion}[What the improvement costs]\label{obs:costo}
+Corollary~\ref{cor:hm2} improves both parts of~\cite[Corollary~1.3]{m1}: the error $O(k/n^{3/2})$ for
+$k\le cn$, and, for $k\le n/4$, the error $O(k/n^2+k^3/n^3)$. The second improvement has a price:
+\cite[Corollary~1.3(b)]{m1} uses from~\cite{m5} only the static estimate $(L^*)$, whereas
+Corollary~\ref{cor:hm2} also uses the rook estimates, through Propositions~\ref{prop:torres}
+and~\ref{prop:R0}. The order $k/n^2$ is the limit of this method, because the comparison of the two
+normalisations in~\cite[Lemma~10.1(b)]{m1} has that error; Lemma~\ref{lem:escala} below removes it.
+\end{observacion}
+
+\subsection{One row to second order}
+\begin{proposicion}[The mean of $W_R$]\label{prop:EW}
+For $1\le m\le cn$,
+\[
+ \E_{\mu_m}[W_R;\G]=\frac{g^2}{2n}+\frac{w_2(\tau)}{n^2}+O(n^{-5/2}),\qquad
+ w_2(\tau)=-\frac{\tau(3-15\tau+5\tau^2)}{12(1-\tau)^3}=-\frac g4+\frac34g^2+\frac7{12}g^3 .
+\]
+\end{proposicion}
+\begin{proof}
+On $\G$, by~\eqref{eq:W} and the bound $\sum_{j\ge4}\lambda^j/(2j)\le\Gamma\lambda^4/8$, we have
+$0\le\omega_R\le\frac\Gamma8\tr B^4$, so $\E[\omega_R;\G]=O(n^{-5/2})$ by
+Corollary~\ref{cor:traza4}. The contributions of $\G^c$ to $\E\varepsilon_R$ and $\E\tr B^3$ are
+exponentially small. By Corollaries~\ref{cor:eps3} and~\ref{cor:traza3},
+\[
+ \E[W_R;\G]=\frac{g^2}{2n}+\frac1{n^2}\Bigl[-\frac{\tau(1-5\tau+5\tau^2)}{4(1-\tau)^3}
+ +\frac{5\tau^3}{6(1-\tau)^3}\Bigr]+O(n^{-5/2}),
+\]
+and the bracket is $w_2(\tau)$. If $m=1$, $B$ has $n-1$ eigenvalues equal to $(n-1)^{-2}$, so that
+$W_R=\frac14(n-1)^{-3}+O(n^{-5})$ for every $R$, and $g^2/(2n)+w_2(1/n)/n^2=1/(4n^3)+O(n^{-4})$.
+\end{proof}
+
+\begin{proposicion}[Reduction to the static functional]\label{prop:reduccion}
+For $1\le m\le cn$,
+$\log\E_{\mu_m}e^{Y_R}=\E[W_R;\G]+\E[\mathcal E(P_R);\G]+O(n^{-5/2})$.
+\end{proposicion}
+\begin{proof}
+If $m=1$, then $\per M_R$ is the number of derangements of $[n]$ for every $R$, so $Y_R$ is
+constant, $\G$ is the whole of $\Lat_{1,n}$ and the claim holds with no error term;
+let $m\ge2$. On $\G$, $Y_R=W_R+\mathcal E(P_R)$ exactly~\cite[proof of Lemma~3.4]{m1}, and
+$|Y_R-\fz/n|\le C_1$ by (M7). Let $y_0=\E[Y_R;\G]$. As $|e^x-1-x|\le\frac12x^2e^{|x|}$,
+$\E[e^{Y_R};\G]=e^{y_0}\bigl(\mu_m(\G)+\E[Y_R-y_0;\G]+O(\E[(Y_R-y_0)^2;\G])\bigr)$, and
+$\E[Y_R-y_0;\G]=y_0\,\mu_m(\G^c)$ is exponentially small, as is $\E[e^{Y_R};\G^c]$ by (M3) and (M4).
+It remains to show $\E[(Y_R-y_0)^2;\G]\le Cn^{-5/2}$. This follows from $\Var\varepsilon_R\le
+Cn^{-5/2}$ (Corollary~\ref{cor:vareps}); from $(\tr B^3)^2\le\|B\|_{\rm op}^2\varepsilon_R^2\le
+\varepsilon_R^3$ and $\omega_R^2\le C\varepsilon_R^3$, whose means on $\G$ are $O(n^{-5/2})$ by the same
+corollary; and from $|\mathcal E(P_R)-\fz/n|\le C_3\varepsilon_R/n+C_{\mathcal E}/n^2$ (M7), whose
+square has mean $O(n^{-4})$.
+\end{proof}

@@ -1,0 +1,64 @@
+\section{The moments of the mask}\label{sec:momentos}
+This section computes the moments of the residual mask under $\mu_m$ that the term of order $1/n$
+requires: the variance of the codegrees with its term of order one
+(Proposition~\ref{prop:var3}), the mean of $\varepsilon_R=\tr B^2$ to the order $n^{-2}$
+(Corollary~\ref{cor:eps3}), the mean of $\tr B^3$ (Corollaries~\ref{cor:traza} and~\ref{cor:traza3}),
+and bounds for $\tr B^4$ and for the variance of $\varepsilon_R$ (Corollaries~\ref{cor:traza4}
+and~\ref{cor:vareps}). Throughout, $c<1$ is fixed, $M_0=1/(1-c)$, the constants $C$ depend only on
+$c$ and may change from line to line, and $n$ is larger than a threshold that depends only on $c$.
+
+\subsection{What we use from the first paper}\label{sec:usamos}
+We keep the notation of~\cite{m1}. For $R\in\Lat_{m,n}$, $S_i$ is the set of symbols of column $i$;
+for a pair of columns $p=\{i,i'\}$, $\cod_p=|S_i\cap S_{i'}|$ is its codegree, $\cod=\cod_{\{1,2\}}$,
+$\bar Z_p=\cod_p-m(m-1)/(n-1)$ and $X_{ii'}=|S_i\cap S_{i'}|-m^2/n$; $F_R=\sum_{i\ne i'}X_{ii'}^2$.
+The rows of $R$ are permutations $\sigma_1,\dots,\sigma_m$, and $R^{-r}$ is the rectangle without row
+$r$. The following facts are proved in~\cite{m1}.
+\begin{itemize}
+\item[(M1)] \cite[Lemma~3.1]{m1}: $B'_{ii}=g/n$, $B'_{ii'}=X_{ii'}/d^2$ for $i\ne i'$, and
+$\varepsilon_R=g^2/n+F_R/d^4$; the same holds for $B$, with the codegrees of the symbols.
+\item[(M2)] \cite[Propositions~4.1 and~4.3]{m1}: $\E\cod=m(m-1)/(n-1)$,
+$\Var\cod\le m(m-1)d/(n-1)^2\le\min(m,n)$, $\E(\cod-\E\cod)^4\le n^2$, $\E X_{12}^4\le9n^2$,
+$\E\varepsilon_R^2\le C/n^2$, and $\E\varepsilon_R\le24m^2/n^3$ if $m\le n/2$. The Gaussian tail
+of~\cite[Proposition~4.3]{m1} also gives $\E|\bar Z_p|^{2j}\le C_jn^j$ for $j\le4$.
+\item[(M3)] \cite[Lemma~5.1]{m1}: let $a_c=\frac12(1-c)^2$, $\gamma_*=1-2^{-1/4}$ and
+$\G=\G_m=\{R:|X_{ii'}(R)|\le a_cn-2\text{ for all }i\ne i'\}$. Then $\mu_m(\G^c)\le n^2e^{-2a_c^2n}$;
+if $R\in\G$, the scalings of the masks of $R$ and of every $R^{-r}$ have entries at most $M_0/n$ and
+gap $\gamma_*$, and $\varepsilon_R\le\frac12$. For every $R$, $|X_{ii'}(R^{-r})-X_{ii'}(R)|\le2$.
+\item[(M4)] \cite[Lemma~5.2]{m1}: for every $R$, $-g/2\le Y_R\le M_0(1+\frac12\log n)$ and
+$\varepsilon_R\le M_0^3$.
+\item[(M5)] \cite[Lemma~6.1]{m1}: if $M$ is a binary mask of size $n$, regular of degree $\ell$, with
+$n/\ell\le M_0$ and $\|M/\ell-U\|_{\rm op}\le1-\gamma$, and $n\ge n_U$, then $\per M_e/\per M=
+(1+\theta_e)/\ell$ for every cell $e$ and $\per M_{ef}/\per M=(1+\theta_{ef})/\ell^2$ for cells $e,f$
+in distinct rows and columns, with $|\theta_e|,|\theta_{ef}|\le C_U/n$.
+\item[(M6)] \cite[Lemma~6.3 and Proposition~7.1]{m1}: given $R^{-r}$, the row $\sigma_r$ is a uniform
+perfect matching of $M_{R^{-r}}$, which is regular of degree $\ell=n-m+1$. Let $r$ be uniform, let
+$\sigma'$ be a uniform perfect matching of $M_{R^{-r}}$, independent of $\sigma_r$ given $R^{-r}$, and
+let $R'$ be $R$ with row $r$ replaced by $\sigma'$. Then $(R,R')$ is exchangeable, and
+$\Delta_p=\cod_p(R)-\cod_p(R')$ satisfies
+\begin{equation}\label{eq:regresion}
+ \E[\Delta_p\mid R]=\lamR\,\bar Z_p+\xi_p(R),\qquad\lamR=\frac{2(n-1)}{m\ell},
+\end{equation}
+with $|\xi_p|\le2C_U/\ell$ on $\G$ and $|\xi_p|\le4M_0$ always. For $p=\{1,2\}$ let
+$T_2=S_2(R^{-r})\setminus S_1(R^{-r})$, $T_1=S_1(R^{-r})\setminus S_2(R^{-r})$,
+$\chi_r=\uno[\sigma_r(1)\in T_2]$, $\chi'_r=\uno[\sigma_r(2)\in T_1]$ and
+$w_r=m-1-\cod(R^{-r})=|T_1|=|T_2|$; let $\alpha_r$, $\beta_r$ and $\kappa_r$ be the conditional
+probabilities of $\chi_r=1$ and of $\chi'_r=1$ and their conditional covariance, given $R^{-r}$; and
+$\Theta_r=\ell(\alpha_r+\beta_r)-2w_r$. Then $\xi=\xi_{\{1,2\}}=-(m\ell)^{-1}\sum_r\Theta_r$,
+$\sum_r\cod_p(R^{-r})=(m-2)\cod_p(R)$, $\E\alpha_r=\E\beta_r=\tau'=(m-1)/(n-1)$, and
+\begin{equation}\label{eq:B1}
+ \Var\cod=\frac1\lamR\,\E\bigl[\alpha_r(1-\alpha_r)+\beta_r(1-\beta_r)+2\kappa_r\bigr]
+ -\frac1\lamR\,\E[\bar Z\,\xi],
+\end{equation}
+and $\bigl|\Var\cod-n\tau^2(1-\tau)^2\bigr|\le C\sqrt n$.
+\item[(M7)] \cite[Lemmas~3.2 to~3.4]{m1}: if the scaling of $M_R$ lies in the class
+$(M_0,\gamma)$, then $Y_R=W_R+\fe(nP_R)/n+r_R$ with $W_R=-\frac12\log\det(I-B)-\frac12\tr B$,
+$|r_R|\le C_{\mathcal E}/n^2$, $\frac14\varepsilon_R\le W_R\le\frac\Gamma4\varepsilon_R$ and
+$|\fe(nP_R)-\fz(\tau)|\le C_3\varepsilon_R$, where $\Gamma=(1-(1-\gamma)^2)^{-1}$; if $m\le n/4$ this
+holds for every $R$, with $(M_0,\gamma)=(\frac43,\frac23)$.
+\end{itemize}
+The law $\mu_m$ is invariant under permutations of the rows, of the columns and of the symbols. The
+map that replaces every row $\sigma_r$ by $\sigma_r^{-1}$ is a bijection of $\Lat_{m,n}$ that
+preserves $\mu_m$, exchanges the codegrees of the columns with those of the symbols and commutes with
+the removal of a row; so every bound below for the codegrees of the columns holds also for those of
+the symbols. On $\G$ we write $\Gamma=(1-(1-\gamma_*)^2)^{-1}$, so that $\|(I-B)^{-1}\|\le\Gamma$ for
+the masks of $R$ and of every $R^{-r}$.

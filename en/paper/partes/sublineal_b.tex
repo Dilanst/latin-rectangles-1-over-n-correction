@@ -1,0 +1,91 @@
+\begin{proposicion}[$(L^*_0)$: the static estimate near the uniform matrix]\label{prop:Lcero}
+Let $M_0\ge1$. There are $K_0$ and $C_0$, depending only on $M_0$, such that every doubly stochastic
+matrix $D$ of order $K\ge K_0$ with entries at most $M_0/K$ and $1/K\le\varrho(D)\le\frac14$ satisfies
+\[
+ \Bigl|\mathcal E(D)-\frac{\fe(KD)}K\Bigr|\le\frac{C_0\,\varrho(D)}{K^2}.
+\]
+\end{proposicion}
+\begin{proof}
+Since $\|b\|_{\rm op}\le\varrho\le\frac14$, $D$ lies in the class $(M_0,\frac34)$; then $\delta=\frac3{16}$
+and $I=[1-\delta,1+\delta]\subset[\frac34,\frac54]$. The constants depend only on $M_0$. Let $S=K/T$.
+
+\emph{Step 1.} By~(F3), Lemma~\ref{lem:clase2} and $K^{-3}\le\varrho/K^2$,
+$\mathcal W_b(s)=1+\mathfrak f(s)/K+\mathfrak e(s)$ with $|\mathfrak e(s)|\le C\varrho/K^2$ for $s\in I$.
+
+\emph{Step 2.} By~\eqref{eq:momentos-s}, $\E S=1$, $\E(S-1)^2=1/(K-1)$, and $\E(S-1)^3$ and
+$\E(S-1)^4$ are $O(K^{-2})$. By the tails of the gamma law, $\PP(S\notin I)\le2e^{-cK}$ with $c>0$
+absolute, and $\E[|S-1|^r;S\notin I]\le Ce^{-cK/2}$ for $r\le4$.
+
+\emph{Step 3.} Let $H=h/h(1)=e^{\Lambda-\Lambda(1)}$. By Lemma~\ref{lem:hf}, on $I$ the derivatives of
+$H$ up to the fourth are at most $C\varrho$ (each term of the Faà di Bruno formula contains a derivative
+of $\Lambda$), and $0<H\le C$. Taylor's formula at $1$ gives
+$H(S)=1+\Lambda'(1)(S-1)+\frac12(\Lambda''+\Lambda'^2)(1)(S-1)^2+\frac16H'''(1)(S-1)^3
++O(\varrho(S-1)^4)$, and by Step~2,
+$\E[H(S);S\in I]=1+\frac1{2K}(\Lambda''+\Lambda'^2)(1)+O(\varrho/K^2)$; the exponentially small terms
+left by $S\notin I$ are at most $K^{-3}\le\varrho/K^2$ for $K\ge K_0$. Likewise $G=H\mathfrak f$ has
+$|G''|\le C\varrho$ on $I$, so $\E[G(S);S\in I]=\mathfrak f(1)+O(\varrho/K)$. Finally
+$\E[H(S)|\mathfrak e(S)|;S\in I]\le C\varrho/K^2$ by Step~1.
+
+\emph{Step 4.} By~(F1), (F2) and~(F4), and since $h(1)\ge1$,
+\begin{gather*}
+ \frac{K^K\per D}{K!\,h(1)}=\E\bigl[H(S)\mathcal W_b(S);S\in I\bigr]+O\bigl(e^{-c_FK+C_F\sqrt K}\bigr)
+ =1+x,\\ x=\frac{\mathfrak f(1)}K+\frac{(\Lambda''+\Lambda'^2)(1)}{2K}+O\Bigl(\frac\varrho{K^2}\Bigr),
+\end{gather*}
+because the exponential term is at most $K^{-3}\le\varrho/K^2$ for $K\ge K_0$. As
+$\Lambda''+\Lambda'^2=h''/h$, $x=\fe(KD)/K+O(\varrho/K^2)$, and $|x|\le C\varrho/K$ by
+Lemma~\ref{lem:hf}. Finally $-\log h(1)=\frac12\log\det(I-B)$, so $\mathcal E(D)=\log(1+x)=x+O(x^2)$.
+\end{proof}
+If $\varrho(D)>\frac14$ and $D$ lies in the class of $(L^*)$, the same bound holds with
+$C_0=4C_1$, by Proposition~\ref{prop:Lestrella}. The condition $\varrho\ge1/K$ only absorbs the terms of
+order $K^{-3}$; residual masks with $m\ge1$ satisfy it.
+
+\begin{proof}[Proof of Theorem~\ref{teo:Sp}]
+Let $1\le m\le n/4$. By (M7), every $P_R$ lies in the class with $(M_0,\gamma)=(\frac43,\frac23)$,
+$Y_R=W_R+\fe(nP_R)/n+r_R$ with $0\le W_R\le\frac\Gamma4\varepsilon_R$ and
+$|\fe(nP_R)-\fz(\tau)|\le C_3\varepsilon_R$, with absolute constants. For the remainder: if $m\le n/8$,
+then $1/n\le\varrho(P_R)=2m/n\le\frac14$ and Proposition~\ref{prop:Lcero} gives $|r_R|\le2C_0m/n^3$; if
+$n/8<m\le n/4$, Proposition~\ref{prop:Lestrella} gives $|r_R|\le C_1/n^2\le8C_1m/n^3$. In both cases
+$|r_R|\le Cm/n^3$. Hence $\eta_R=Y_R-\fz(\tau)/n$ satisfies $|\eta_R|\le C\varepsilon_R+Cm/n^3\le C_1'$,
+because $\varepsilon_R\le g^3$~\cite[Remark~3.5]{m1}. Then
+$|\E e^{\eta_R}-1|\le e^{C_1'}\E|\eta_R|\le C(\E\varepsilon_R+m/n^3)$, and $\E\varepsilon_R\le24m^2/n^3$
+by (M2); so $|\log\E e^{\eta_R}|\le Cm^2/n^3$. Moreover $\fz(\tau)+\tau/6=-\tau^2(3-\tau)/(6(1-\tau)^2)$
+has absolute value at most $\tau^2$ for $\tau\le\frac14$, so $|\fz(\tau)/n+m/(6n^2)|\le m^2/n^3$. Summing
+$\log\E e^{Y_R}=-m/(6n^2)+O(m^2/n^3)$ over $1\le m<k$, with~\cite[Lemma~3.1(a)]{m1}, gives the
+theorem; for $k=o(n)$ it reads $\log(L_{k,n}/\At_{k,n})=-\frac{k(k-1)}{12n^2}(1+O(k/n))$.
+\end{proof}
+Theorem~\ref{teo:Sp} uses from~\cite{m5} only the static estimate $(L^*)$ and the four steps of its
+proof in Proposition~\ref{prop:hechos}; the rook estimates are not used. For $k=2$ and $k=3$ it agrees
+with the classical exact formulas. Its bound is additive and uniform in $1\le k\le n/4$. As a relative
+equivalent, $-k(k-1)/(12n^2)$ is the leading term when $2\le k=o(n)$; for $k=n/4$ the difference
+between the two sides has a nonzero limit (Remark~\ref{obs:mejora}).
+
+\begin{corolario}[A unified form]\label{cor:unificado}
+For $n$ large and $1\le k\le n/4$,
+\[
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\frac1n\sum_{m<k}\psi\Bigl(\frac mn\Bigr)\Bigr|
+ \le C\min\Bigl(\frac k{n^2},\frac{k^3}{n^3}\Bigr).
+\]
+\end{corolario}
+\begin{proof}
+The bound $Ck/n^2$ is Theorem~\ref{teo:Ap} with $c=\frac14$. For the other,
+$\psi(\tau)+\tau/6=\tau^3/(6(1-\tau)^2)\le\tau^3$ for $\tau\le\frac14$, so
+$\frac1n\sum_{m<k}\psi(m/n)=-k(k-1)/(12n^2)+O(k^4/n^4)$, and Theorem~\ref{teo:Sp} applies.
+\end{proof}
+
+\begin{observacion}[Two rows, and what cannot be improved]\label{obs:mejora}
+For $k=2$, $L_{2,n}=n!\,D_n$ with $D_n$ the number of derangements, $|D_n/n!-e^{-1}|\le1/(n+1)!$, and
+$\At_{2,n}=(n!)^2(1-\frac1n)^n\exp\{1/(2(n-1))\}$; expanding $-n\log(1-\frac1n)$ and $1/(2(n-1))$ gives
+$\log(L_{2,n}/\At_{2,n})=-\frac1{6n^2}-\frac1{4n^3}+O(n^{-4})$, without~\cite{m5}. So for fixed $k$ the
+error of Theorem~\ref{teo:Sp} is not zero; for $k=2$ it is of order $n^{-3}$. The exact values
+of Section~\ref{sec:datos} suggest that the remainder $r_R$ of $(L^*)$ is of order $m^2/n^4$ rather than
+$m/n^3$. Even with such a bound, and with an error proportional to $\tau$ in the variance of the
+codegrees, this method would give at best an error $O(k^2/n^3+k^4/n^4)$ in Theorem~\ref{teo:Sp}; and
+no bound $O(k^2/n^3)$ can hold for all $k\le n/4$.
+Indeed, by Theorem~\ref{teo:Ap}, $\log(L_{k,n}/\At_{k,n})$ differs from $\frac1n\sum_{m<k}\psi(m/n)$ by
+$O(k/n^2)$, and $\frac1n\sum_{m<k}\psi(m/n)+\frac{k(k-1)}{12n^2}=\frac1n\sum_{m<k}\frac{\tau^3}
+{6(1-\tau)^2}\big|_{\tau=m/n}$ is of exact order $k^4/n^4$ for $2\le k\le
+n/4$;
+for $k=n/4$ it tends to
+$\varphi(\frac14)+\frac1{192}=2.56\ldots\cdot10^{-4}$, while $k^2/n^3\to0$. The two forms coincide
+only for $k=O(\sqrt n)$.
+\end{observacion}

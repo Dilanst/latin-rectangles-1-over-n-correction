@@ -1,0 +1,94 @@
+\subsection{Numerical form of the decomposition}
+Table~\ref{tab:corte} gives the five terms of Lemma~\ref{lem:desc}, multiplied by $n$, for the orders
+at which $L(n)$ is known~\cite{mw}. The column «predicted» is the sum of the fixed term and the
+Canfield--McKay term, that is, the prediction of the central cut with $\res_j=\res_{n-j}=0$ and $Q=1$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$n$ & $j$ & bracket & $-\Delta/(An)$ & $n(\res_{n-j}+\res_j)$ & $n\log Q$ & $n\,\res(n)$ & predicted\\
+\midrule
+8 & 4 & $-0.1659$ & $0.0303$ & $-0.0240$ & $0.0134$ & $-0.1461$ & $-0.1355$\\
+9 & 4 & $-0.1661$ & $0.0285$ & $-0.0230$ & $0.0075$ & $-0.1531$ & $-0.1375$\\
+10 & 5 & $-0.1662$ & $0.0247$ & $-0.0196$ & $0.0077$ & $-0.1534$ & $-0.1415$\\
+11 & 5 & $-0.1663$ & $0.0231$ & $-0.0184$ & $0.0067$ & $-0.1549$ & $-0.1431$\\
+\bottomrule
+\end{tabular}
+\caption{The terms of Lemma~\ref{lem:desc}, multiplied by $n$.}\label{tab:corte}
+\end{table}
+
+The error of the prediction in $\log L(n)$ is $0.0013$, $0.0017$, $0.0012$ and $0.0011$, that is,
+between $0.1$ and $0.2$ per cent of $L(n)$. In the table, the three variable terms behave like
+$1/n^2$ in $\log L(n)$; if this pattern persists then, heuristically,
+$n\,\res(n)\approx-\frac16+0.13/n$; the value
+$-\frac16$ was derived with the data in view. No exact value of $L(n)$ is known for $n>11$.
+
+\FloatBarrier
+\subsection{A reformulation in terms of cycles of length four}
+By Lemma~\ref{lem:desacople}, (C2) says that $A(G)$ and $A(J-G)$, for $G$ uniform among the
+$(n-j)$-regular supports, are asymptotically uncorrelated, in the sense that their covariance divided by
+the product of their means tends to $0$. The
+following identity shows that the numbers of cycles of length four of $G$ and of $J-G$ differ by a
+constant. If these numbers govern the main fluctuations of $\log A$, as the heuristic hypothesis (R1) of
+Section~\ref{sec:respuesta} assumes, then both factors depend to first order on the same statistic of
+$G$.
+\begin{lema}\label{lem:c4}
+If $G$ is a $j$-regular support and $\bar G=J-G$, then $\bar G\bar G^\top=GG^\top+(n-2j)J$ and the
+number of cycles of length four is $c_4(G)=\frac14\bigl[\tr((GG^\top)^2)-2nj^2+nj\bigr]$.
+Consequently $c_4(\bar G)-c_4(G)$ depends only on $(n,j)$.
+\end{lema}
+\begin{proof}
+$(J-G)(J-G)^\top=nJ-2jJ+GG^\top$ and $\uno^\top GG^\top\uno=nj^2$, so that
+$\tr((\bar G\bar G^\top)^2)-\tr((GG^\top)^2)=(n-2j)^2n^2+2(n-2j)nj^2$. For $c_4$, sum
+$\binom{x_{ii'}}2$ over pairs $i<i'$, with $x=GG^\top$, $x_{ii}=j$ and
+$\sum_{i\ne i'}x_{ii'}=nj^2-nj$.
+\end{proof}
+
+\subsection{Comparison with the conjecture of Timashov}\label{sec:timashov}
+Timashov~\cite[eqs.~(17)--(18)]{timashov} conjectured an asymptotic formula for the number $L(n)$
+of Latin squares. Let $R_n$ count the squares whose first row and first column are in natural order.
+Using $L(n)=n!\,(n-1)!\,R_n$, his Corollary~4 (p.~72) gives
+\[
+ R_n\sim\tfrac12\,(2\pi)^{3n/2}\exp\bigl(-2n^2+\tfrac32n-1\bigr)\,n^{\,n^2-n/2-1}.
+\]
+This is also the form recorded by Stones~\cite[Conjecture~7.1]{stones}. Table~\ref{tab:tim} uses
+the right-hand side multiplied by $n!\,(n-1)!$. Its ratio to the equivalent written directly for
+$L(n)$ in~\cite[eqs.~(17)--(18)]{timashov} is $(n!)^2/[2\pi n(n/e)^{2n}]$.
+The logarithm of this ratio is $1/(6n)+O(n^{-3})$.
+\begin{lema}\label{lem:tim}
+Let $\mathcal T(n)=n!\,(n-1)!\cdot\frac12(2\pi)^{3n/2}e^{-2n^2+3n/2-1}n^{n^2-n/2-1}$. Then
+\[
+ \log\frac{e^{1/12}R'_{n-1,n}}{\mathcal T(n)}\longrightarrow\frac{25}{12}-\log\bigl(\pi\sqrt{2\pi}\bigr)
+ =0.019665 .
+\]
+\end{lema}
+\begin{proof}
+By Stirling's formula,
+$\log[(n!)^{3n}/(n^2)!]=n^2\log n-2n^2+\frac{3n}2\log(2\pi n)-\frac12\log(2\pi n^2)+\frac14+o(1)$, and
+(Sq) adds $-\frac n2+\frac56$. On the other hand $\log(n!\,(n-1)!)=2n\log n-2n+\log(2\pi)+o(1)$. The
+difference of the constants is $\frac14+\frac56-\frac12\log(2\pi)-[\log(2\pi)-\log2-1]$.
+\end{proof}
+The decimal in Lemma~\ref{lem:tim} is rounded to six places.
+The terms in $n^2\log n$, $n^2$, $n\log n$, $n$ and $\log n$ coincide. If (C2) holds, the
+multiplicative constant in (Sq) exceeds Timashov's by the factor
+$e^{25/12}/(\pi\sqrt{2\pi})\simeq1.0199$. The exact counts through $n=11$ allow either limiting
+constant. In the last column of Table~\ref{tab:tim}, the values differ from $0.0197-1/(2n)$ by
+at most $7\cdot10^{-4}$. The expansion with that $1/n$ term uses the additional hypotheses of
+Proposition~\ref{prop:fino}.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & $\log\bigl(L(n)/(e^{1/12}R'_{n-1,n})\bigr)$ & $\log\bigl(L(n)/\mathcal T(n)\bigr)$\\
+\midrule
+7 & $-0.0215$ & $-0.0523$\\
+8 & $-0.0183$ & $-0.0424$\\
+9 & $-0.0170$ & $-0.0360$\\
+10 & $-0.0153$ & $-0.0304$\\
+11 & $-0.0141$ & $-0.0258$\\
+\bottomrule
+\end{tabular}
+\caption{The two candidate constants against the exact values.}\label{tab:tim}
+\end{table}
+
+\FloatBarrier

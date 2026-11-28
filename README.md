@@ -2,10 +2,11 @@
 
 Dilan Steven Mejia
 
-This repository contains the Lean 4 formalisation of the main results of the paper.
+This repository contains the paper and the Lean 4 formalisation of its main results.
 
 | Folder | Contents |
 |---|---|
+| `en/paper/` | The paper: LaTeX sources, which compile with XeLaTeX, the figures with the programs that generate them, and the PDF |
 | `lean/` | The Lean 4 project (Lean 4.27.0, Mathlib `a3a10db0`): sources, target theorems, checking scripts and fingerprints |
 | `lean/base/articulo1/` | The formalisation of the first paper of the series, which this project imports. Its files are identical to those in the `lean/` folder of [latin-rectangles-linear-rows](https://github.com/Dilanst/latin-rectangles-linear-rows) |
 

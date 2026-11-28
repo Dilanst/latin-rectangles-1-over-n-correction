@@ -1,0 +1,56 @@
+\subsection{The mean of the static functional for one and two rows}
+For $m=1$ everything is explicit: $M_R=J-I$, $\per M_R=D_n$ and $B=(I-J/n)/(n-1)^2$, so that, up to an
+exponentially small term,
+\[
+ \mathcal E(P_R)=-n\log\Bigl(1-\frac1n\Bigr)-1+\frac{n-1}2\log\Bigl(1-\frac1{(n-1)^2}\Bigr)
+ =-\frac1{6n^2}-\frac1{2n^3}-\frac{21}{20n^4}-\frac2{n^5}+O(n^{-6}),
+\]
+and $\fe(nP_R)/n$ is a rational function of $n$, equal to $-\frac1{6n^2}-\frac1{2n^3}-\frac4{3n^4}+
+O(n^{-5})$. For $m=2$ and $n\ge5$ we may take, by symmetry, the identity as first row, so that
+$R=(\mathrm{id},\sigma)$ with $\sigma$ a uniform derangement, and $\|b\|_{\rm op}\le2/(n-2)<1$;
+$\per M_R$ and
+$\det(I-B)$ depend only on the cycle type of $\sigma$ (the first by Lemma~\ref{lem:int}, the second
+equals $\prod_{\rm cycles}(s_l-2)/((n-2)^{2n-2}n(n-4))$ with $s_0=2$, $s_1=(n-2)^2-2$ and
+$s_{l+1}=s_1s_l-s_{l-1}$), so $\E\mathcal E(P_R)$ is a finite sum over the partitions of $n$ into
+parts at least $2$, computed with exact weights and logarithms to $60$ digits up to $n=54$;
+$\E\fe(nP_R)$ is computed in the same way from the resolvent of $P_\sigma+P_\sigma^\top$ on each cycle,
+where $P_\sigma$ is the permutation matrix of $\sigma$, up to $n=90$. Let $A_i(m)$, $a_i(m)$ and
+$\rho_i(m)=A_i(m)-a_i(m)$ be the coefficients of $n^{-i}$ in the asymptotic expansions of
+$\E\mathcal E(P_R)$, $\E\fe(nP_R)/n$ and $\E r_R$ (Table~\ref{tab:e2}). For $m=1$ these expansions
+exist by the formulas above; for $m=2$ we assume that they exist. The fits are exact solves as in
+Section~\ref{sec:kfijo}. On $45\le n\le54$, a fit with nothing imposed gives $A_2(2)$ and $A_3(2)$
+equal to $-\frac13$ and $-2$ to eight digits, and with these values imposed the same window gives
+$A_4(2)\approx-8.59999999994$. On $79\le n\le90$, with nothing imposed, the fit gives $a_2(2)$ and
+$a_3(2)$ equal to $-\frac13$ and $-2$ to twelve digits and $a_4(2)\approx-9.66666666664$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$m$ & $A_2$ & $A_3$ & $A_4$ & $a_2$ & $a_3$ & $a_4$ & $\rho_4$\\
+\midrule
+$1$ & $-\frac16$ & $-\frac12$ & $-\frac{21}{20}$ & $-\frac16$ & $-\frac12$ & $-\frac43$
+ & $\frac{17}{60}$\\[2pt]
+$2$ & $-\frac13$ & $-2$ & $-\frac{43}5$ & $-\frac13$ & $-2$ & $-\frac{29}3$ & $\frac{16}{15}$\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients of the mean of the static functional and its two parts.
+The first row gives exact fractions from the one-row formulas. The second gives candidate fractions
+read from numerical fits to the two-row data.}\label{tab:e2}
+\end{table}
+
+In particular $\rho_2=\rho_3=0$ in the table. For $m=1$ the mean of the remainder of $(L^*)$ is of
+order $n^{-4}$, with leading coefficient $\frac{17}{60}$; the fits for $m=2$ suggest the same order,
+with leading coefficient $\frac{16}{15}$, and we expect it for every fixed $m$. Suppose that
+$\E\mathcal E(P_R)\sim\fz/n+e_2/n^2+e_3/n^3+\cdots$ in the same sense, with coefficients analytic at $0$
+and vanishing there, also for every fixed $m\ge1$. Then $A_2(m)=[\tau]\fz\,m$,
+$A_3(m)=[\tau^2]\fz\,m^2+[\tau]e_2\,m$ and
+$A_4(m)=[\tau^3]\fz\,m^3+[\tau^2]e_2\,m^2+[\tau]e_3\,m$, with
+$\fz=-\frac\tau6-\frac{\tau^2}2-\frac{5\tau^3}6-\cdots$. The exact value $A_3(1)=-\frac12$ gives
+$[\tau]e_2=0$, and $[\tau^2]e_2=(A_4(2)-2A_4(1)+5)/2$, which is $-0.74999999997$ with the fitted value
+of $A_4(2)$; Proposition~\ref{prop:e2} gives $-\frac34$, the coefficient of $g^2$ in $e_2$. This
+hypothesis says nothing about the two parts separately. If moreover $\E\fe(nP_R)/n$ has an expansion
+of the same kind, with first term $\fz/n$, the same elimination applies to it and, by difference, to
+$\E r_R$: the fits give $(a_4(2)-2a_4(1)+5)/2\approx-0.99999999999$ and
+$(\rho_4(2)-2\rho_4(1))/2\approx0.25000000002$, against the coefficients $-1$ and $\frac14$ of $g^2$ in
+the two parts of Proposition~\ref{prop:e2}. These numerical checks of the coefficient of $g^2$ do not
+use Section~\ref{sec:momentos}; the coefficient of $g^3$ would require $m=3$.

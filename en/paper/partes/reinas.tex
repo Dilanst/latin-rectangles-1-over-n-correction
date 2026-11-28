@@ -1,0 +1,39 @@
+\subsection{From the \texorpdfstring{$n$}{n}-queens problem to Latin rectangles}\label{sec:reinas}
+This paper continues~\cite{m1}. It adapts the method developed in five earlier
+papers~\cite{pv,ca,cp,tc,m5} for the number of $n$-queens configurations, whose leading
+exponential order is due to Simkin~\cite{simkin}. In both problems the count is built one row
+at a time. The number of extensions depends on the residual board, and the estimates require
+moments of that board under the uniform law. Previous work~\cite[Section~1.1]{m1} describes
+this method.
+Table~\ref{tab:reinas} records the role of each paper in the present argument.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{@{}L{.20\linewidth}L{.31\linewidth}L{.43\linewidth}@{}}
+\toprule
+Earlier paper & Method for queens & Use for Latin rectangles\\ \midrule
+Variational profile~\cite{pv} & The limiting density records the effect of diagonal constraints.
+& Regularity makes the scaled mask uniform on its allowed cells (Section~\ref{sec:perfil}).\\[2pt]
+Completability~\cite{ca} & Admissible crossings and counts near the last insertion.
+& Hall's theorem gives a completion. The correlation ratio measures how the two parts of a
+rectangle fit together (Section~\ref{sec:cuadrado}).\\[2pt]
+Canonical predictor~\cite{cp} & Scaling and a spectral gap control a row extension.
+& Adding a row is a rook problem. On the good event the static permanent estimate applies
+(Proposition~\ref{prop:Lestrella}).\\[2pt]
+Constant term~\cite{tc} & A cut separates the counts before and after an intermediate board.
+& At the central cut the counts for the two halves and the support leave the ratio
+$Q_{n-j,j}$ (Theorem~\ref{teo:C}).\\[2pt]
+First correction~\cite{m5} & The mean insertion defect and the terms at the stopping board
+give the $1/n$ correction. & Mask moments and the static expansion give the second row coefficient.
+The insertion estimates supply the one- and two-cell probabilities
+(Sections~\ref{sec:momentos}--\ref{sec:fila}).\\
+\bottomrule
+\end{tabular}
+\caption{Methods from the $n$-queens papers and their use for Latin rectangles.}\label{tab:reinas}
+\end{table}
+
+For $k\le cn$ there is no stopping time. Summing the second-order row correction in the scale
+of $R'$ replaces $n$ by $n-1$ in $k/(12n)$ (Theorem~\ref{teo:B}).
+At the central cut the decoupling (C2) is still a conjecture; when one row is added to a
+rectangle of fixed height, Theorem~\ref{teo:E} proves the corresponding law.
+\FloatBarrier
+

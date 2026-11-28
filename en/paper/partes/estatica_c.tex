@@ -1,0 +1,77 @@
+\begin{proof}
+\emph{From $\K$ to $\K^0$.} The sum of a pattern is multilinear in the matrices of its edges, so the
+difference between the sums with $\K$ and with $\K^0$ is a sum of terms with at least one factor
+$\K^1$. Since $\|\mathsf N\|_F+\|\mathsf N'\|_F+\|q_s\|_F\le C\varepsilon_R^{1/2}$ and
+$\sum_a|\dd_a|\le C\varepsilon_R$, Lemma~\ref{lem:cota}(b) and~(c), with $L=3$, bound each such term by
+$Cn^{-2}(\varepsilon_R^{1/2}+\varepsilon_R)$; a diagonal factor on an edge between two vertices
+identifies them and gives a better bound. As $\E\varepsilon_R^{1/2}\le Cn^{-1/2}$, the difference has
+mean $O(n^{-5/2})$ on $\G$.
+
+\emph{The sums with $\K^0$.} Since $B_0$ has zero diagonal blocks, $\K^0_{aa'}(s)^\mu$ equals
+$(-s^2\beta)^\mu$ if $a=a'$ and $s^\mu(B_0)_{aa'}^\mu$ if $a\ne a'$, where the power of $B_0$ is taken entry
+by entry. So each self-loop gives $-s^2\beta$, and each bundle of $\mu$ parallel edges between distinct
+vertices is either of type $\delta$, which identifies its endpoints and gives $(-s^2\beta)^\mu$, or of type
+$b$, which gives $s^\mu(B_0)^\mu_{aa'}$ and requires a row and a column at its ends. Since $\beta\le M_0/n$,
+$|b_{ij}|\le M_0/n$ and $\sum_j|b_{ij}|\le2$, the argument of Lemma~\ref{lem:cota}(a) shows: (i) a choice of
+types in which some bundle of type $\delta$ joins two distinct vertices contributes
+$O(n^{v_H-P})=O(n^{-3})$, where $v_H\le v-1$ is the number of vertices after the identifications. If all the
+bundles between distinct vertices are of type $b$, then (ii) the contribution vanishes if some vertex has
+exactly one edge that is not a self-loop, since the line sums of $b$ vanish, and (iii) it vanishes if the
+pattern contains a triangle, since the rows and columns cannot alternate along it.
+
+There are fifteen patterns with three loops. Since $\sum_i(k_i-2)=4$, their valences are $(6)$,
+$(5,3)$, $(4,4)$, $(4,3,3)$ or $(3,3,3,3)$. With $\nu_x$ self-loops at the vertex $x$ and bundles of
+multiplicity $\xi_{xy}$, the equations $2\nu_x+\sum_y\xi_{xy}=k_x$ leave $1$, $2$, $2$, $5$ and $5$
+patterns, respectively:
+\begin{itemize}
+\item $(6)$: one vertex with three self-loops;
+\item $(5,3)$: a bundle with $\xi=1$ or with $\xi=3$;
+\item $(4,4)$: a bundle with $\xi=2$ or with $\xi=4$;
+\item $(4,3,3)$: the path with a self-loop at each vertex; the triangle in which the vertex of valence four
+has a double edge to each of the other two, which are joined by a simple edge; the triangle in which it
+carries a self-loop and has a simple edge to each of the other two, which are joined by a double edge; and
+the two patterns in which a vertex of valence three carries a self-loop and is joined by a simple edge
+either to the vertex of valence four, which then has a triple edge to the third vertex, or to the third
+vertex, which then has a double edge to the vertex of valence four, and the latter carries a self-loop;
+\item $(3,3,3,3)$: $K_4$, the cycle with multiplicities $1,2,1,2$, and the patterns in which one, two
+or three vertices carry a self-loop.
+\end{itemize}
+Every pattern with valences $(4,3,3)$ either has a vertex of valence three with a self-loop, which has
+exactly one other edge, or contains a triangle; so does the pattern $(5,3)$ with $\xi=1$, and so do
+four of the five patterns $(3,3,3,3)$. By (i) to (iii), these ten patterns contribute $O(n^{-3})$. The
+fifth pattern $(3,3,3,3)$ is a cycle of length four whose edges have multiplicities $1,2,1,2$; by
+Lemma~\ref{lem:identidades}, $b^2=\alpha_0b+(g/n^2)J$ entry by entry, and by the argument of (ii) only
+the product of the two terms $\alpha_0b$ survives, which gives
+$2\alpha_0^2s^6\tr B'^2=2\alpha_0^2s^6\varepsilon_R$, of mean $O(n^{-3})$; its weight is
+$\lambda_3^4\cdot1944/4!=1$. The four remaining patterns, namely $(6)$, the two patterns $(4,4)$ and
+$(5,3)$ with $\xi=3$, contribute at the order $n^{-2}$, and only through the choice in which all their
+bundles are of type $b$:
+\begin{itemize}
+\item one vertex of valence $6$ with three self-loops, weight $\lambda_6\cdot15=-\frac52$, sum
+$2n(-s^2\beta)^3=-2g^3s^6/n^2$;
+\item two vertices of valence $4$ joined by a quadruple edge, weight $\lambda_4^2\cdot4!/2!=\frac34$, sum
+$2s^4\sum_{i,j}b_{ij}^4+O(n^{-3})=2s^4(g^3-g^2+g)/n^2+O(n^{-3})$;
+\item two vertices of valence $4$, each with a self-loop, joined by a double edge, weight
+$\lambda_4^2\cdot72/2!=\frac94$, sum $s^4\beta^2\cdot2s^2\sum b_{ij}^2+O(n^{-3})=2g^3s^6/n^2+O(n^{-3})$;
+\item a vertex of valence $3$ joined by a triple edge to a vertex of valence $5$ with a self-loop, weight
+$\lambda_3\lambda_5\cdot60=4$, sum $-s^2\beta\cdot2s^3\sum b_{ij}^3+O(n^{-3})=-2g^2(g-1)s^5/n^2+O(n^{-3})$.
+\end{itemize}
+Here the weights count the Wick pairings: $5!!=15$ pairings for one vertex; $4!$ for the quadruple
+edge; $\binom42^2\cdot2=72$ for the self-loops and the double edge; $\binom53\cdot3!=60$ for the triple
+edge. The weighted sum is $5g^3s^6+\frac32(g^3-g^2+g)s^4+\frac92g^3s^6-8g^2(g-1)s^5=P_3(s)$.
+\end{proof}
+The same reduction applied to the patterns with two loops gives
+$\varphi_2(1)/n-\frac53g^3/n^2$ with $\K^0$, while Lemma~\ref{lem:dos} has $-\frac23g^3/n^2$: with two
+loops the factor $\K^1$ does contribute at the order $n^{-2}$, through the third pattern, whose sum
+$\dd^\top\K\dd$ is small only because $\K\uno=0$. This is why Lemma~\ref{lem:dos} is proved with the
+full matrices.
+
+\subsection{The average over the gamma variable}
+Let $T$ have the gamma law with parameter $K+1=n+1$; we evaluate the functions of $s$ at $s=K/T$, and
+write $u=s-1$. Since $\E T^{-\ell}=(K-\ell)!/K!$,
+\begin{equation}\label{eq:momentos-s}
+ \E u=0,\qquad\E u^2=\frac1{K-1},\qquad\E u^3=\frac4{(K-1)(K-2)},\qquad
+ \E u^4=\frac{3K+18}{(K-1)(K-2)(K-3)},
+\end{equation}
+and $\E u^5$ and $\E u^6$ are $O(K^{-3})$, while $\E|u|^j=O(K^{-j/2})$; restricting to $|u|\le\delta$
+changes these moments by an exponentially small amount, by the tail bounds of the gamma law.

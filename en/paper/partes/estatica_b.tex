@@ -1,0 +1,74 @@
+\subsection{Two loops}
+In this subsection and the next, $D=P_R$ with $R\in\G$ and $1\le m\le cn$, so that $D$ lies in the class
+$(M_0,\gamma)$ with $\gamma=\gamma_*$ and $K=n$; $\delta=\gamma/4$, and $s$ is complex with
+$|s-1|\le2\delta$. Then $|s|^2\|B\|_{\rm op}\le((1+\frac\gamma2)(1-\gamma))^2\le1-\gamma$, so
+$G_s=(I-s^2B)^{-1}$ and $G'_s=(I-s^2B')^{-1}$ have norm at most $1/\gamma$, and by blocks
+\[
+ \K(s)=\begin{pmatrix}-s^2B'G'_s&s\,bG_s\\ s\,b^\top G'_s&-s^2BG_s\end{pmatrix}.
+\]
+Let $\dd_a(s)=-\K_{aa}(s)-s^2\beta$, that is, $s^4(B'^2G'_s)_{ii}$ or $s^4(B^2G_s)_{jj}$, let
+$t(s)=\tr(B^2G_s)$ and $\varphi_2(s)=-\frac32g^2s^4+\frac23g(g-1)s^3$.
+
+\begin{lema}[Two loops]\label{lem:dos}
+For these $s$,
+\[
+ \Phi_2(s)=\frac{\varphi_2(s)}n-\frac{2g^3s^6}{3n^2}+\frac{\varepsilon_R}n\bigl[-3g\,s^6+2(g-1)s^5\bigr]
+ +\mathrm{Rest}_2(s),\qquad\E\Bigl[\sup_s|\mathrm{Rest}_2(s)|;\G\Bigr]\le Cn^{-5/2}.
+\]
+In particular, the mean of $\Phi_2(s)$ on $\G$ is $\varphi_2(s)/n+\chi(s)/n^2+O(n^{-5/2})$ with
+$\chi(s)=-\frac{20}3g^3s^6+4g^2(g-1)s^5$. The first two derivatives of $\mathrm{Rest}_2$ on
+$[1-\delta,1+\delta]$ satisfy the same bound.
+\end{lema}
+\begin{proof}
+We have $\sum_a\dd_a=2s^4t(s)$, because $B'$ and $B$ have the same nonzero eigenvalues;
+$|t(s)-\varepsilon_R|\le C\tr B^3$; and $|\dd_a|\le C(B^2)_{aa}$ or $C(B'^2)_{aa}$.
+
+\emph{The first pattern.} $\sum_a\K_{aa}^2=2s^4g^2/n+4s^6\beta\,t(s)+\sum_a\dd_a^2$.
+
+\emph{The third pattern.} Since $\K(s)\uno=0$ (Lemma~\ref{lem:identidades}), its sum is
+$\dd^\top\K\,\dd$, of modulus at most $\|\K(s)\|\sum_a|\dd_a|^2$.
+
+\emph{The second pattern.} $\sum_{a,a'}\K_{aa'}^3=-s^6\sum_{i,i'}(B'G'_s)^3_{ii'}
+-s^6\sum_{j,j'}(BG_s)^3_{jj'}+2s^3\sum_{i,j}(bG_s)^3_{ij}$, with entrywise cubes. In the first two sums
+the diagonal gives $-\sum_a(s^2\beta+\dd_a)^3=-2s^6g^3/n^2+\rho_1$ with
+$|\rho_1|\le C(\beta^2\varepsilon_R+\beta\sum|\dd_a|^2+\sum|\dd_a|^3)$. Off the diagonal,
+$(B'G'_s)_{ii'}=B'_{ii'}+s^2(B'^2G'_s)_{ii'}$, and the sum of the cubes is at most
+$4\sum_{i\ne i'}|B'_{ii'}|^3+4\max|(B'^2G'_s)_{ii'}|\cdot\gamma^{-2}\tr B^4$; likewise for $B$. With
+$q_s=s^2bBG_s$ we have $bG_s=b+q_s$ and $\sum(b+q_s)^3=\sum b^3+3\sum b^2q_s+3\sum bq_s^2+\sum q_s^3$.
+By Lemma~\ref{lem:identidades}, $\sum b^3=g(g-1)/n$ and $\sum b^2q_s=\alpha_0s^2t(s)$. Moreover
+$\sum|q_s|^2\le C\tr B^3$, $|b_{ij}|\le M_0/n$ and $|(q_s)_{ij}|\le C(B'_{ii}(B^2)_{jj})^{1/2}\le C/n$.
+
+\emph{Collecting.} The terms of order $1/n$ give $\varphi_2(s)/n$; the deterministic term of order
+$n^{-2}$ is $-\frac23g^3s^6/n^2$; the terms in $t(s)$ are $-3s^6\beta\,t(s)+2\alpha_0s^5t(s)$, and we
+replace $t(s)$ by $\varepsilon_R$. What remains, $\mathrm{Rest}_2$, is at most a constant times
+\[
+ \sum_a|\dd_a|^2+\frac{\tr B^3}n+\frac{\varepsilon_R}{n^2}+\sum_{i\ne i'}|B'_{ii'}|^3
+ +\sum_{j\ne j'}|B_{jj'}|^3+\frac{\tr B^4}n .
+\]
+On $\G$, for the line $a$ of the row $i$,
+$|\dd_a(s)|\le|s|^4\gamma^{-1}(B'^2)_{ii}\le C[\beta^2+d^{-4}\sum_{l\ne i}X_{il}^2]$, so
+$\E|\dd_a|^2\le C/n^4$ by $\E X^4\le9n^2$, and likewise for the symbols; $\E\tr B^3\le C/n^2$
+(Corollary~\ref{cor:traza}); $\E\varepsilon_R\le C/n$; $\tr B^4\le\varepsilon_R^2$ with
+$\E\varepsilon_R^2\le C/n^2$; and $B'_{ii'}=X_{ii'}/d^2$ with $\E|X|^3\le Cn^{3/2}$, so that
+$\sum_{i\ne i'}\E|B'_{ii'}|^3\le Cn^{-5/2}$, and likewise for the symbols. All the bounds are uniform in
+the disk, and the mean of $\Phi_2$ follows from $\E[\varepsilon_R;\G]=2g^2/n+O(n^{-2})$
+(Corollary~\ref{cor:eps3}). For the derivatives, apply the Cauchy formula on the circles of radius
+$\delta$ centred in $[1-\delta,1+\delta]$, which lie in the disk.
+\end{proof}
+
+\subsection{Three loops}
+Write $\K(s)=\K^0(s)+\K^1(s)$ with $\K^0(s)=-s^2\beta\,I+sB_0$ and
+$\K^1(s)=\bigl(\begin{smallmatrix}\mathsf N'&s\,q_s\\ s\,q_s^\top&\mathsf N\end{smallmatrix}\bigr)
+-{\rm diag}(\dd_a)$, where $\mathsf N'$ and $\mathsf N$ are the off-diagonal parts of $-s^2B'G'_s$ and
+$-s^2BG_s$. On $\G$ the entries of $\K$, $\K^0$ and $\K^1$ are at most $C/n$ and their absolute line
+sums at most $C$, by~(F2) and the definitions.
+
+\begin{lema}[Three loops]\label{lem:tres-lazos}
+For $s\in[1-\delta,1+\delta]$,
+\[
+ \Phi_3(s)=\frac{P_3(s)}{n^2}+\mathrm{Rest}_3(s),\qquad
+ P_3(s)=\tfrac32(g-g^2+g^3)s^4+8g^2(1-g)s^5+\tfrac{19}2g^3s^6,
+\]
+with $\E[\sup_s|\mathrm{Rest}_3(s)|;\G]\le Cn^{-5/2}$. In particular
+$P_3(1)=\frac32g+\frac{13}2g^2+3g^3$.
+\end{lema}

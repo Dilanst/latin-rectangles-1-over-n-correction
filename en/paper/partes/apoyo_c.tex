@@ -1,0 +1,61 @@
+\begin{observacion}[The next term: a heuristic]\label{obs:siguiente}
+The same lemmas give the term of order $1/n$ except for one step. Exactly,
+$n\,w_5-p_5=40(a-1)\,c_4(G)$, so that $c_4(G)$ enters $\log\mu_G(t)$ as
+$c_4\,(t^{-4}+8(a-1)t^{-5}+\cdots)$; and $n^4y_2=1+(6-4a)/n+O(n^{-2})$. If the probability of having
+no coincidence, given a prescribed cycle, is taken from the Poisson approximation to order $1/n$,
+then $\E_\leylat c_4=\frac14[(a-1)^4+(a-1)]+\frac12a(a-1)(a-2)^2/n+\cdots$ and
+$\E_\unif c_4=\frac14(a-1)^4\,[1+(2a-2)/(an)+\cdots]$, and
+\[
+ n^4\bigl(Q_{a,1}(n)-1\bigr)=\frac{a-1}4+\frac{(a-1)(3a-1)}{2a\,n}+O(n^{-2}).
+\]
+For $a=2$ this is the coefficient $\frac54$ of Theorem~\ref{teo:D}; for $a=3$ and $a=4$ it gives
+$\frac83$ and $\frac{33}8$, in agreement with the exact values of Section~\ref{sec:datos}.
+\end{observacion}
+
+\subsection{The central cut: a linear-response heuristic}\label{sec:respuesta}
+Let $a=\alpha n$ and $b=\beta n$ with $a+b=n$, and let $G$ be uniform among the
+$a$-regular supports. Three statements, none of them proved, lead to a value for $Q_{a,b}(n)-1$.
+\begin{itemize}
+\item[(R1)] \emph{Sensitivity.} $\log A(G)=\mu_a+\delta c_4(G)/a^3+\cdots$, where $\delta$ denotes the
+deviation from the mean. The reason is that, row by row, the logarithm of the permanent of a dense
+regular mask depends on the mask, to first order, through $\frac14\tr((b^\top b)^2)$, and
+$\tr((GG^\top)^2)=4c_4(G)+{\rm const}$.
+\item[(R2)] \emph{Variance.} ${\rm Var}\,c_4(G)\sim\frac14n^4(\alpha\beta)^4$: there are $\binom n2^2$
+possible cycles and, with the line sums fixed, only the pure component of each fluctuates.
+\item[(R3)] \emph{Two moments.} $\E[A\bar A]/(\E A\,\E\bar A)=\exp\{\Cov(\log A,\log\bar A)+o(n^{-2})\}$
+with $\bar A(G)=A(J-G)$.
+\end{itemize}
+By Lemma~\ref{lem:c4}, $\delta c_4(J-G)=\delta c_4(G)$. Then
+\[
+ Q_{a,b}(n)-1\approx\frac{{\rm Var}\,c_4(G)}{a^3b^3}\approx\frac{\alpha\beta}{4\,n^2},
+\]
+which is $1/(16n^2)$ at the central cut. In the form $ab/(4n^4)$ this is the law of
+Conjecture~\ref{conj:ab} with $a-1$ replaced by $a$: for fixed $a\ge2$ the sensitivity of $\log A$ is not
+small, and the weighted mean must be used in place of the covariance. The only exact data are those
+of $n\le11$: $n^2(Q-1)=0.107$, $0.067$, $0.077$ and $0.074$ for $n=8,\dots,11$, against
+$\alpha\beta/4\approx0.062$. The excess is about $70$ per cent for $n=8$ and below $25$ per cent for
+$n=9,10,11$. In the sparse case $(a,b)=(2,1)$ of Theorem~\ref{teo:D} the first correction has relative
+size $5/n$, above $0.45$ at these orders, so the data are compatible with the heuristic and cannot
+confirm it.
+
+\paragraph{A sufficient criterion.} For (C2) itself much less is needed. By the Cauchy--Schwarz
+inequality, $|Q_{a,b}(n)-1|\le\sqrt{V_a\,V_b}$ with $V_a={\rm Var}(A)/(\E A)^2$ for the uniform
+$a$-regular support, and
+\[
+ 1+V_a=\frac{B_a(n)\sum_GA(G)^2}{L_{a,n}^2},
+\]
+where $\sum_GA(G)^2$ is the number of pairs of Latin rectangles with $a$ rows and the same support.
+Hence (C2) would follow from $V_a\to0$ for $a=\lfloor n/2\rfloor$ and $a=\lceil
+n/2\rceil$. We have not computed this second moment. Taking (R1) and (R2) as heuristics, one would
+predict $V_a\approx\beta^4/(4\alpha^2n^2)$, so that at the central cut the Cauchy--Schwarz bound would
+be an equality to first order. This is a further heuristic prediction, not a deduction: passing from
+$\log A$ to $V_a$ would also require control of the exponential moments of the remainder in (R1).
+The criterion bounds $|Q_{a,b}(n)-1|$ by $\sqrt{V_aV_b}$. For fixed $a\ge2$ the factor $V_a$ does not
+tend to zero. By Lemma~\ref{lem:momentos}, the Latin and uniform means of $c_4(G)$ differ by
+$(a-1)/4+O(1/n)$; this difference is the covariance of $c_4(G)$ and $A(G)/\E A$ under the uniform law,
+so it is at most $({\rm Var}\,c_4(G)\,V_a)^{1/2}$. Moreover ${\rm Var}\,c_4(G)=O_a(1)$: in the
+configuration model of the proof of Lemma~\ref{lem:momentos} the number of marked cycles has bounded
+second moment, and the probability of simplicity has a positive limit. Hence, for fixed $a\ge2$, the
+condition that both relative variances vanish fails for the factor of degree $a$. This does not decide
+whether the product $V_aV_b$ tends to zero, and sequences $a\to\infty$ with $a=o(n)$ are not
+considered here.

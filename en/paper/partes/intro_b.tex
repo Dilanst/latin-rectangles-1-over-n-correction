@@ -1,0 +1,100 @@
+\paragraph{The sparse case of the decoupling.} The ratio~\eqref{eq:Qintro} makes sense for any
+splitting of a rectangle. For $a+b=k\le n$ let $F_b(G)$ be the number of Latin rectangles with $b$
+rows that use no cell of the $a$-regular support $G$, and
+\[
+ Q_{a,b}(n)=\frac{L_{k,n}\,B_a(n)}{L_{a,n}\sum_GF_b(G)}=\frac{\E[A\,F_b]}{\E[A]\,\E[F_b]},
+\]
+so that $Q_{n-j,j}$ is the case $k=n$. When $a$ and $b$ are fixed all the quantities are classical.
+For one added row we obtain the first term of $n^4(Q_{a,1}-1)$ for every fixed $a\ge2$, and three
+further terms for $a=2$; the general case is Conjecture~\ref{conj:ab} below.
+\begin{teorema}[Two rows and one]\label{teo:D}
+As $n\to\infty$,
+\[
+ n^4\bigl(Q_{2,1}(n)-1\bigr)=\frac14+\frac5{4n}+\frac{179}{48\,n^2}+\frac{51}{8\,n^3}+O(n^{-4}).
+\]
+\end{teorema}
+\begin{teorema}[One added row]\label{teo:E}
+For every fixed $a\ge2$ there are $n_a$ and $C_a$ such that for $n\ge n_a$
+\[
+ \Bigl|\,n^4\bigl(Q_{a,1}(n)-1\bigr)-\frac{a-1}4\Bigr|\le\frac{C_a}n .
+\]
+\end{teorema}
+The expansion of Theorem~\ref{teo:D} could also be obtained from the asymptotic series of
+Yamamoto~\cite{yamamoto3} for three-row rectangles. What the proofs add is the mechanism. For a support
+$G$ of fixed degree $a$, the number of ways to add a row that avoids $G$ satisfies
+(Lemma~\ref{lem:unifa})
+\[
+ F_1(G)=Z_n\Bigl[1+\frac{c_4(G)}{n^4}+O\Bigl(\frac{c_4(G)+1}{n^5}\Bigr)\Bigr],
+\]
+where the constant depends only on $a$, $c_4(G)$ is the number of cycles of length four of $G$ (two
+columns and two symbols with their four cells in $G$; see Figure~\ref{fig:cycles}) and $Z_n$ depends
+only on $n$ and on the degree.
+The support of a uniform Latin
+rectangle with $a$ rows has, in the limit, $[(a-1)^4+(a-1)]/4$ such cycles on average, and a uniform
+$a$-regular support has $(a-1)^4/4$; the difference is the constant of Theorem~\ref{teo:E}. For
+general fixed $a$ and $b$ the same mechanism suggests the following.
+\begin{conjetura}[Law of the decoupling]\label{conj:ab}
+For fixed $a\ge1$ and $b\ge1$, $n^4\bigl(Q_{a,b}(n)-1\bigr)\to\dfrac{b\,(a-1)}4$.
+\end{conjetura}
+Theorems~\ref{teo:D} and~\ref{teo:E} are the case $b=1$, and exact computation supports the case
+$(a,b)=(2,2)$ up to $n=56$ (Section~\ref{sec:datos}). At the central cut, a heuristic
+linear-response version of the same argument suggests $n^2(Q-1)\to\frac1{16}$
+(Section~\ref{sec:respuesta}); this would be far more than (C2) needs.
+
+\paragraph{Method.} The proofs of Theorems~\ref{teo:Ap}, \ref{teo:B} and~\ref{teo:Sp} continue the
+method of~\cite{m1}: the number of ways to add a row to a rectangle is the permanent of its residual
+mask; the static estimate $(L^*)$ of~\cite{m5} gives that permanent with relative error $O(n^{-2})$
+in terms of spectral data of the mask; and exchangeable pairs give the moments of those data under the
+uniform law on rectangles. For the term of order $1/n$ one needs the variance and the third trace
+moment of the mask, with relative error $O(n^{-1/2})$ when $m/n\to\tau\in(0,1)$;
+Section~\ref{sec:momentos} gives the corresponding absolute errors uniformly in $1\le m\le cn$. One also
+needs the second order of the static functional, which we compute from the Gaussian diagram expansion
+behind $(L^*)$ (Section~\ref{sec:estatica}). The probabilities of one and of two cells of a uniform
+perfect matching
+of a regular mask, which enter the variance, come from the rook insertion theorem of~\cite{m5} and its
+two-cell corollary. Several steps of the proofs of the statements of~\cite{m5} that we use are stated
+there in one sentence; complete proofs are given in~\cite[Appendix~A]{m1}.
+
+Theorem~\ref{teo:C} is an exact identity followed by two citations. The identity writes the residual
+$\log L(n)-\log R'_{n-1,n}-\frac1{12}$ as the sum of $\log Q_{n-j,j}(n)$, the two residuals of the
+halves, the error term of the Canfield--McKay formula and an explicit elementary term
+(Lemma~\ref{lem:desc}).
+
+Theorems~\ref{teo:D} and~\ref{teo:E} rest on the integral representation
+$F_1(G)=\int_0^\infty e^{-t}\mu_G(t)\,dt$, where $\mu_G$ is the matching generating function of $G$.
+By the theorem of Heilmann and Lieb~\cite{hl} its zeros are real and bounded, so the integrand is
+positive for large $t$ and its logarithm can be expanded in the power sums of the zeros; by a theorem
+of Godsil~\cite{godsil} these count closed walks in the path trees of $G$, and the first power sum
+that depends on more than $n$ and the degree is the fourth, through $c_4(G)$. For $a=2$ the function
+$\mu_G$ is a
+product of Chebyshev functions, one for each cycle, as in the \emph{problème des
+ménages}~\cite{touchard,wm}.
+
+Section~\ref{sec:reinas} relates these methods to earlier papers on the number of $n$-queens
+configurations~\cite{pv,ca,cp,tc,m5}.
+
+\paragraph{Attributions.} The normalisation $\At_{k,n}$, a refined form of the formula of Godsil and
+McKay~\cite{gm}, is due to Li~\cite{li}, and $R'$ to Hasheminezhad and McKay~\cite{hm}. The asymptotic
+formula for $B_j(n)$ with $j$ of order $n$ is the theorem of Canfield and McKay~\cite{cm}; for fixed
+$j$ it goes back to O'Neil~\cite{oneil} (see the survey in~\cite[Section~1]{cm}). The exact values of
+$L_{k,n}$ for $n\le11$ are those of McKay and Wanless~\cite{mw}. The conjecture on the number of Latin
+squares to which we compare (Sq) is
+Timashov's~\cite{timashov}; Stones~\cite{stones} gives the reduced-square form. The asymptotic series for
+three-row rectangles is Yamamoto's~\cite{yamamoto3}. The paper proves the following: Theorems
+\ref{teo:Ap}--\ref{teo:C}, \ref{teo:D} and~\ref{teo:E}; the variance of the codegrees with its
+term of order one
+(Proposition~\ref{prop:var3}), the limiting value of the cubic trace (Corollary~\ref{cor:traza3}) and
+the second order of the static functional (Proposition~\ref{prop:e2}); the reduction of the square to
+(C2); the uniform expansions of $F_1(G)$ in the short cycles of $G$ (Lemmas~\ref{lem:unif21}
+and~\ref{lem:unifa}). It also states Conjectures~\ref{conj:C2} and~\ref{conj:ab}.
+
+\paragraph{Organisation.} Section~\ref{sec:base} recalls the notation and the statements of~\cite{m5}
+and~\cite{m1} that we use, and proves the estimate for two cells with uniform constants.
+Section~\ref{sec:perfil} explains why there is no profile to determine. Section~\ref{sec:momentos}
+computes the moments of the residual mask, Section~\ref{sec:estatica} the second order of the static
+functional, Section~\ref{sec:fila} proves Theorems~\ref{teo:Ap} and~\ref{teo:B}, and
+Section~\ref{sec:sublineal} proves Theorem~\ref{teo:Sp}. Section~\ref{sec:cuadrado} proves
+Theorem~\ref{teo:C} and discusses Conjecture~\ref{conj:C2}. Section~\ref{sec:apoyo} proves
+Theorems~\ref{teo:D} and~\ref{teo:E} and gives the heuristic for the central cut.
+Section~\ref{sec:datos} collects the exact computations. Section~\ref{sec:formal} specifies the
+scope of the Lean verification and its two external hypotheses.

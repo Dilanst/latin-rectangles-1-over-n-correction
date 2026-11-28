@@ -1,0 +1,96 @@
+\subsection{One added row: proof of Theorem~\ref{teo:E}}
+Figure~\ref{fig:cycles} compares two supports of the same degree and marks a cycle of length four.
+\input{figuras/cycles}
+
+Let $a\ge2$ be fixed and let $\mathcal G_a$ be the set of $a$-regular supports, regarded as
+simple $a$-regular bipartite graphs between two copies of $[n]$. For $G\in\mathcal G_a$,
+$F_1(G)=\per(J-G)$, $c_{2l}(G)$ is the number of cycles of length $2l$, $m_j(G)$ the number of
+matchings with $j$ edges, and $\mu_G(t)=\sum_{j=0}^n(-1)^jm_j(G)\,t^{n-j}$.
+\begin{lema}\label{lem:mu}
+For every $G\in\mathcal G_a$: \textup{(a)} $F_1(G)=\int_0^\infty e^{-t}\mu_G(t)\,dt$;
+\textup{(b)} $\mu_G(t)=\prod_{i\le n}(t-\theta_i)$ with $0\le\theta_i<4(a-1)$;
+\textup{(c)} $p_r(G):=\sum_i\theta_i^r=\frac12\sum_vW_{2r}(T(G,v))$, where $v$ runs over the $2n$
+vertices, $T(G,v)$ is the path tree of $G$ from $v$ and $W_\ell(T)$ is the number of closed walks of
+length $\ell$ from the root of $T$.
+\end{lema}
+\begin{proof}
+(a) is inclusion and exclusion over the edges of $G$ used by a permutation. (b) is the theorem of
+Heilmann and Lieb~\cite[Section~IV]{hl} for the matching function $\mu_G(x^2)$ of a graph of maximum
+degree $a$. (c) follows from the theorem of Godsil~\cite{godsil}: the ratio of the matching functions
+of $G\setminus v$ and of $G$ is $\sum_\ell W_\ell(T(G,v))x^{-\ell-1}$, and the derivative of the
+matching function of $G$ is the sum over $v$ of those of $G\setminus v$.
+\end{proof}
+Let $w_r=w_r(a)\le(4a)^r$ be the number of closed walks of length $2r$ from a vertex of the infinite
+$a$-regular tree.
+\begin{lema}[Power sums]\label{lem:potencias}
+For every $G\in\mathcal G_a$: $p_r=n\,w_r$ for $r\le3$; $p_4=n\,w_4-4\,c_4(G)$; and for $r\ge5$,
+\[
+ 0\le n\,w_r-p_r\le2\cdot4^r\sum_{l=2}^{\lfloor r/2\rfloor}l\,(r-2l+1)\,a^{r-2l}\,c_{2l}(G).
+\]
+\end{lema}
+\begin{proof}
+Identify the infinite tree, rooted, with the tree of non-backtracking walks of $G$ from $v$; then
+$T(G,v)$ is the subtree of the walks with no repeated vertex. A minimal node outside $T(G,v)$, at
+depth $\ell$, is a walk that closes a cycle of length $2l\le\ell$ at its last step, and summed over
+$v$ there are at most $c_{2l}\cdot2l\cdot2\cdot a^{\ell-2l}$ of them. At most $4^ra^{r-\ell}$ closed
+walks of length $2r$ pass through a given node $x$ of depth $\ell$: code a walk by its Dyck path, the
+first time $\tau$ at which it reaches $x$, and the child chosen at each step down. Given the path and
+$\tau$, for each level $d<\ell$ the last step from level $d$ to level $d+1$ before $\tau$ is forced, since
+afterwards the walk stays in the subtree of the child it reached, which must contain $x$. There are at
+most $(2r+1)C_r=\binom{2r+1}r\le4^r$ pairs (path, $\tau$), and the remaining $r-\ell$ steps down have
+at most $a$ choices each. For $r\le3$ there is no such node, and
+for $r=4$ there are $2c_4(v)$, each on exactly one closed walk of length $8$.
+\end{proof}
+For $t\ge16a$ let $\Psi_a(t)=\log t-\sum_{r\ge1}w_r/(r\,t^r)$, and for $n\ge128a$ let $t_0=n/8$,
+$Z_n=\int_{t_0}^\infty e^{-t+n\Psi_a(t)}dt$ and $y_2=Z_n^{-1}\int_{t_0}^\infty t^{-4}e^{-t+n\Psi_a(t)}dt$.
+These $Z_n$ and $y_2$ are not those of Lemma~\ref{lem:Z}. In both cases $n^4y_2\to1$, but the terms of
+order $1/n$ differ (for $a=2$, $+6/n$ there and $-2/n$ here), because in this representation $c_4(G)$
+also enters through $8(a-1)c_4(G)\,t^{-5}$; see Remark~\ref{obs:siguiente}.
+\begin{lema}[Uniform expansion]\label{lem:unifa}
+There is $C_a$ such that for $n\ge128a$ and every $G\in\mathcal G_a$,
+\[
+ F_1(G)=Z_n\bigl[1+c_4(G)\,y_2+R(G)\bigr],\qquad
+ -\epsilon_n\le R(G)\le\frac{C_a\,(c_4(G)+1)}{n^5}+\epsilon_n,
+\]
+with $\epsilon_n=\frac n4e^{8a}(e/8)^n$, and $|n^4y_2-1|\le C_a/n$.
+\end{lema}
+\begin{proof}
+For $t\ge16a$, by Lemmas~\ref{lem:mu}(b) and~\ref{lem:potencias},
+$\mu_G(t)=e^{n\Psi_a(t)}\exp\{c_4(G)/t^4+\rho_G(t)\}$ with
+$0\le\rho_G(t)\le5462\,a\,c_4/t^5+\frac{16}9\sum_{l\ge3}c_{2l}(4/t)^{2l}$. Since $c_{2l}(G)\le na^{2l}$,
+for $t\ge t_0$ this gives $\rho_G\le C_a(c_4+1)/n^5$ and $c_4/t^4+\rho_G\le C_a/n^3$, and the part
+$t\ge t_0$ of the integral is $Z_n[1+c_4y_2+R_1]$ with $0\le R_1\le C_a(c_4+1)/n^5$. On $[0,t_0]$,
+$|\mu_G(t)|\le t_0^n$ by Lemma~\ref{lem:mu}(b), while $Z_n\ge e^{-8a}n!/2$. For $y_2$, write it as a
+ratio of means under a gamma law of parameter $n+1$ conditioned on $[t_0,\infty)$; the factor
+$\exp\{-n\sum_rw_r/(rt^r)\}$ lies in $[e^{-64a},1]$ and has derivative $O(a/n)$ there, and the
+Cauchy--Schwarz inequality bounds its covariance with $t^{-4}$ by $C_a/n^5$.
+\end{proof}
+
+\begin{lema}[Coupling]\label{lem:acopla}
+Let $\pi$ be a uniform bijection between two sets of $m$ elements, $u_1,\dots,u_s$ distinct and
+$v_1,\dots,v_s$ distinct. Let $\pi^0=\pi$ and $\pi^k=\tau_k\circ\pi^{k-1}$, where $\tau_k$ exchanges
+$v_k$ and $\pi^{k-1}(u_k)$. Then $\pi^s$ is uniform among the bijections with $\pi(u_k)=v_k$ for all
+$k$; it agrees with $\pi$ outside the points $u_k$ and $z_k=(\pi^{k-1})^{-1}(v_k)$; and, given $\pi^s$,
+each $z_k$ takes each value with probability at most $1/(m-k+1)$, for $1\le k\le s\le m$.
+\end{lema}
+\begin{proof}
+The map $\pi^{k-1}\mapsto\pi^k$ sends the bijections with the first $k-1$ constraints onto those with
+the first $k$, and every image has exactly $m-k+1$ preimages $(v_k\,w)\circ\pi^k$. Hence $\pi^k$ is
+uniform, $w$ is uniform and independent of $\pi^k$, $z_k=(\pi^k)^{-1}(w)$, and $\pi^s$ is a function
+of $\pi^k$. Given $\pi^k$, each possible $z_k$ has mass $1/(m-k+1)$; averaging given $\pi^s$
+preserves this upper bound.
+\end{proof}
+\begin{lema}[Moments of $c_4$]\label{lem:momentos}
+For fixed $a\ge2$,
+\[
+ \E_\leylat\,c_4=\frac{(a-1)^4+(a-1)}4+O(1/n),\qquad\E_\unif\,c_4=\frac{(a-1)^4}4+O(1/n).
+\]
+\end{lema}
+\begin{proof}
+\input{partes/ciclos_condicionados}
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{teo:E}]
+By Lemma~\ref{lem:unifa}, $\E F_1=Z_n[1+y_2\E c_4+\E R]$ under both laws, with $\E R=O(n^{-5})$ by
+Lemma~\ref{lem:momentos}. Hence
+$Q_{a,1}(n)-1=y_2(\E_\leylat c_4-\E_\unif c_4)+O(n^{-5})=n^{-4}(1+O(1/n))\frac{a-1}4+O(n^{-5})$.
+\end{proof}

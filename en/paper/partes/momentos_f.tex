@@ -1,0 +1,78 @@
+\subsection{The quartic trace and the variance of \texorpdfstring{$\varepsilon_R$}{epsilon}}
+\begin{lema}[The cycle of length four]\label{lem:C4}
+For $2\le m\le cn$, $\bigl|\E_{\mu_m}[X_{12}X_{23}X_{34}X_{41}]\bigr|\le Cn^{3/2}$.
+\end{lema}
+\begin{proof}
+Let $p_1=\{1,2\}$, $p_2=\{2,3\}$, $p_3=\{3,4\}$, $p_4=\{4,1\}$, $\bar Z_i=\bar Z_{p_i}$,
+$W_4=\prod_i\bar Z_i$ and $W_4'=\prod_i(\bar Z_i-\Delta_i)$. From $\E W_4=\E W_4'$
+and~\eqref{eq:regresion},
+\[
+ 4\lamR\,\E W_4=\sum_{i<j}\E\bigl[\Delta_i\Delta_j\bar Z_k\bar Z_l\bigr]
+ -\sum_{i<j<k}\E\bigl[\Delta_i\Delta_j\Delta_k\bar Z_l\bigr]+\E[\Delta_1\Delta_2\Delta_3\Delta_4]
+ -\sum_i\E\Bigl[\xi_i\prod_{j\ne i}\bar Z_j\Bigr].
+\]
+The third term is at most $16$; the second at most $32\,\E|\bar Z|\le32\sqrt n$; the fourth is at most
+$4\|\xi\uno_{\G}\|_2\|\bar Z^3\|_2$ plus an exponentially small term, which is $O(n^{-1/2})$ by
+Lemma~\ref{lem:xi2} and (M2). In the first we replace $\bar Z_k,\bar Z_l$ by the values
+$\bar Z_k^-,\bar Z_l^-$ for $R^{-r}$, with an error $O(\sqrt n)$, and condition on $(r,R^{-r})$. If
+$p_i$ and $p_j$ share a column (four cases), $\E[\Delta_i\Delta_j\mid r,R^{-r}]=2Q+\varrho$ with
+$\|Q-q_*\|_2\le C/\sqrt n$, $|q_*|\le C/n$ and $|\varrho|\le C/n$ on $\G$, as in the proofs of
+Propositions~\ref{prop:tercer} and~\ref{prop:T3}; since $\|\bar Z_k^-\bar Z_l^-\|_2\le Cn$, the term is
+$O(\sqrt n)$. If $p_i$ and $p_j$ are disjoint (two cases), $\E[\Delta_i\Delta_j\mid r,R^{-r}]$ is a sum
+of four covariances between indicators of cells of distinct columns, which is $O(1/n)$ on $\G$ by (M5),
+counting the pairs with the same symbol as before; the term is $O(1)$. Thus $|\E W_4|\le Cn^{3/2}$.
+Finally $X_p=\bar Z_p-x_0$ with $0\le x_0\le\frac12$, and the terms of lower degree are at most
+$C\,\E|\bar Z|^3\le Cn^{3/2}$.
+\end{proof}
+
+\begin{corolario}[The quartic trace]\label{cor:traza4}
+For $1\le m\le cn$, $\E_{\mu_m}\tr B^4\le Cn^{-5/2}$.
+\end{corolario}
+\begin{proof}
+$\tr B^4=\tr B'^4=\sum_{i,k}((B'^2)_{ik})^2$. For $i=k$, $\E((B'^2)_{ii})^2\le C/n^4$ as in the proof of
+Lemma~\ref{lem:tres-cotas}, and there are $n$ such terms. For $i\ne k$,
+$(B'^2)_{ik}=2(g/n)B'_{ik}+P_{ik}$ with $P_{ik}=\sum_{j\ne i,k}B'_{ij}B'_{jk}$, and
+$((B'^2)_{ik})^2\le8(g/n)^2B'^2_{ik}+2P_{ik}^2$. The sum of the first terms is at most
+$8(g/n)^2\varepsilon_R$, of mean $O(n^{-3})$. Moreover
+\[
+ \sum_{i\ne k}P_{ik}^2=\frac1{d^8}\sum_{i,j,k\ \text{distinct}}X_{ij}^2X_{jk}^2
+ +\frac1{d^8}\sum_{i,j,k,j'\ \text{distinct}}X_{ij}X_{jk}X_{kj'}X_{j'i},
+\]
+of mean at most $n^3\cdot9n^2/d^8+n^4\cdot Cn^{3/2}/d^8\le Cn^{-5/2}$ by Lemma~\ref{lem:C4}. If $m=1$,
+$\tr B^4=(n-1)^{-7}$.
+\end{proof}
+
+\begin{lema}[Two disjoint pairs]\label{lem:cov22}
+For $2\le m\le cn$, $\bigl|\Cov_{\mu_m}(X_{12}^2,X_{34}^2)\bigr|\le Cn^{3/2}$.
+\end{lema}
+\begin{proof}
+Let $u=\bar Z_{12}^2$, $v=\bar Z_{34}^2$ and $\bar v=v-\E v$. Since
+$u-u'=2\bar Z_{12}\Delta_{12}-\Delta_{12}^2$, exchangeability and~\eqref{eq:regresion} give
+\[
+ \tfrac12\E[(u-u')(v-v')]=\E[\bar v\,(u-u')]
+ =2\lamR\Cov(u,v)+2\,\E[\bar v\bar Z_{12}\xi_{12}]-\E[\bar v\,\Delta_{12}^2].
+\]
+First, $|\E[\bar v\bar Z_{12}\xi_{12}]|\le\|\xi\uno_{\G}\|_2\|\bar v\bar Z_{12}\|_2$ plus an exponentially
+small term, which is $O(n^{-1/2})$. Second, in $\E[\bar v\Delta_{12}^2]$ we replace $v$ by
+$v^-=(\bar Z_{34}^-)^2$, with an error $O(\sqrt n)$, and condition: on $\G$,
+$\E[\Delta_{12}^2\mid r,R^{-r}]=4\frac{w_r}\ell(1-\frac{w_r}\ell)+O(1/n)$, a function of
+$\cod_{12}(R^{-r})$ with standard deviation $O(n^{-1/2})$, while that of $v^-$ is $O(n)$; the term is
+$O(\sqrt n)$. Third, $\E[(u-u')(v-v')]=4\E[\bar Z_{12}\bar Z_{34}\Delta_{12}\Delta_{34}]+O(\sqrt n)$,
+and the first term is $O(\sqrt n)$ as in the case of disjoint pairs in the proof of
+Lemma~\ref{lem:C4}. Hence $\lamR|\Cov(u,v)|\le C\sqrt n$, so $|\Cov(u,v)|\le Cn^{3/2}$. As
+$X_p^2=\bar Z_p^2-2x_0\bar Z_p+x_0^2$, the other terms of $\Cov(X_{12}^2,X_{34}^2)$ are at most
+$4x_0(\E\bar Z^4)^{1/2}(\E\bar Z^2)^{1/2}+4x_0^2n\le Cn^{3/2}$.
+\end{proof}
+
+\begin{corolario}[The variance of $\varepsilon_R$]\label{cor:vareps}
+For $2\le m\le cn$, $\Var_{\mu_m}F_R\le Cn^{11/2}$, $\Var_{\mu_m}\varepsilon_R\le Cn^{-5/2}$ and
+$\E[\varepsilon_R^3;\G]\le Cn^{-5/2}$.
+\end{corolario}
+\begin{proof}
+$F_R=2\sum_pX_p^2$ over the pairs of columns. There are at most $n^2$ equal pairs and $n^3$ pairs of
+pairs with a common column, with covariance at most $\E X^4\le9n^2$, and $n^4$ pairs of disjoint pairs,
+with covariance at most $Cn^{3/2}$ by Lemma~\ref{lem:cov22}. So $\Var F_R\le Cn^{11/2}$ and
+$\Var\varepsilon_R=\Var F_R/d^8$. Finally, on $\G$ we have $\varepsilon_R\le\frac12$ and
+$|\varepsilon_R-\E\varepsilon_R|\le1$, so
+$\varepsilon_R^3\le4(\E\varepsilon_R)^3+4(\varepsilon_R-\E\varepsilon_R)^2$.
+\end{proof}

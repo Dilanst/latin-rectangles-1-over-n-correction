@@ -1,0 +1,99 @@
+\subsection{One cell to second order}\label{sec:casilla}
+In this subsection $M$ is a binary mask of size $n$, regular of degree $\ell$, with $n/\ell\le M_0$ and
+$\|M/\ell-U\|_{\rm op}\le1-\gamma$, and $n$ is larger than a threshold that depends only on
+$(M_0,\gamma)$. Its rook point is $p_e=1/\ell$ on the support~\cite[proof of Lemma~6.1]{m1}, so that
+all the weights $\tau_e$ are equal to $\tauT=(\ell-1)/(\ell(\ell-2))$, and $\tauT\ell=(\ell-1)/(\ell-2)$.
+Let $b=M/\ell-U$, $B=b^\top b$, $B'=bb^\top$, $B_0$ and $\K=B_0(I+B_0)^{-1}$ as in
+Section~\ref{sec:base}, $\beta=(n-\ell)/(n\ell)$, $u_+=(\uno,\uno)$ and $v=(\uno,-\uno)$.
+
+\begin{lema}[One cell, second order]\label{lem:casilla2}
+There is $C'_U$, depending only on $(M_0,\gamma)$, such that for every cell $e$ of the support
+\[
+ \frac{\per M_e}{\per M}=\frac{1+\theta_e}\ell,\qquad\theta_e=\hat c_e+\rho_e,\qquad
+ |\rho_e|\le\frac{C'_U}{n^2}.
+\]
+\end{lema}
+\begin{proof}
+Let $e=(i,s)$ and let $a\ne i$ be another row of the mask. Every perfect matching that contains $e$
+contains exactly one cell $f$ of row $a$, and this cell is not in column $s$. Hence
+$\per M_e/\per M=\sum_{f\in a,\,f\ne f_0}\per M_{ef}/\per M$, where $f_0=(a,s)$ and
+$\mu=M_{as}\in\{0,1\}$ says whether $f_0$ lies in the support. The pairs $(e,f)$ of the sum lie in
+distinct rows and columns, so by Proposition~\ref{prop:R0}, whose constants depend only on
+$(M_0,\gamma)$,
+\[
+ \frac{\per M_{ef}}{\per M}=\frac1{\ell^2}\bigl\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\bigr\}+O(n^{-4}).
+\]
+The sum has $\ell-\mu$ terms. Since $p$ and $\tauT$ are constant, Proposition~\ref{prop:torres}(a)
+and~(d) give $\sum_{f\in a}\hat c_f=0$ and $\sum_{f\in a}\mathsf G(f,e)=0$, the latter because $e$ does
+not lie on the line $a$. Therefore
+\[
+ \frac{\per M_e}{\per M}=\frac1\ell\Bigl[1+\hat c_e
+ +\frac\mu\ell\bigl(\mathsf G(e,f_0)-1-\hat c_e-\hat c_{f_0}\bigr)\Bigr]+O(n^{-3}).
+\]
+The cells $e$ and $f_0$ share only the column $s$, so $|\mathsf G(e,f_0)-1|\le4c_G/n$ by
+Proposition~\ref{prop:torres}(d); with $|\hat c|\le C/n$ and $\ell\ge n/M_0$, the term with $\mu/\ell$
+is $O(n^{-2})$.
+\end{proof}
+
+\begin{lema}[The Green matrix of a regular mask]\label{lem:green}
+The blocks of $\K$ are $-B'(I-B')^{-1}$, $-B(I-B)^{-1}$ and $b(I-B)^{-1}=b+q$, with $q=bB(I-B)^{-1}$,
+and
+\[
+ G^0=\frac1{\tauT\ell}(I-\K)-\frac{u_+u_+^\top}{4n\tauT\ell}+\Bigl(1-\frac1{\tauT\ell}\Bigr)
+ \frac{vv^\top}{2n}.
+\]
+For every cell $e=(i,s)$ of the support,
+\begin{equation}\label{eq:Gee}
+ \mathsf G(e,e)=\mathsf G^0+\frac{\dd'_i+\dd_s-2q_{is}}{\tauT\ell},\qquad
+ \mathsf G^0=\frac{2-1/n}{\tauT\ell},
+\end{equation}
+where $\dd'_i=[B'^2(I-B')^{-1}]_{ii}$ and $\dd_s=[B^2(I-B)^{-1}]_{ss}$.
+\end{lema}
+\begin{proof}
+Since $B_0^2$ is block diagonal with blocks $B'$ and $B$ and $\K=(B_0-B_0^2)(I-B_0^2)^{-1}$, the blocks
+of $\K$ are as stated. Next, $S_T=\tauT\bigl(\begin{smallmatrix}\ell I&M\\ M^\top&\ell I
+\end{smallmatrix}\bigr)$ and $M/\ell=U+b$ with $b\uno=b^\top\uno=0$. As $\bigl(\begin{smallmatrix}0&U\\
+U&0\end{smallmatrix}\bigr)=(u_+u_+^\top-vv^\top)/(2n)$ and $\Pi=vv^\top/(2n)$,
+\[
+ S_T+\Pi=\tauT\ell\,(I+B_0)+\frac{\tauT\ell}{2n}u_+u_+^\top+\frac{1-\tauT\ell}{2n}vv^\top .
+\]
+The vectors $u_+$ and $v$ are orthogonal, of norm $\sqrt{2n}$, and $B_0u_+=B_0v=0$. Thus $S_T+\Pi$
+equals $2\tauT\ell$ on $u_+$, $1$ on $v$, and $\tauT\ell(I+B_0)$ on the orthogonal complement, which
+$B_0$ preserves. Since $\|B_0\|_{\rm op}=\|b\|_{\rm op}<1$, the inverse there is
+$(\tauT\ell)^{-1}(I-\K)$, and $I-\K$ is the identity on $u_+$ and $v$. This gives $G^0$. For a cell,
+$a_e^\top u_+=2$ and $a_e^\top v=0$, so
+$\mathsf G(e,e)=(\tauT\ell)^{-1}(2-1/n-\K_{ii}-\K_{\bar s\bar s}-2\K_{i\bar s})$, where $\bar s$ is
+the line of the column $s$. In a regular mask $B'_{ii}=B_{ss}=\beta$, and $b_{is}=\beta$ on the
+support; hence $-\K_{ii}=\beta+\dd'_i$, $-\K_{\bar s\bar s}=\beta+\dd_s$ and
+$\K_{i\bar s}=\beta+q_{is}$, and the three $\beta$ cancel.
+\end{proof}
+
+\begin{lema}[The correction $\hat c_e$]\label{lem:chat}
+For every cell $e=(i,s)$ of the support, where the sums without an explicit restriction run over
+$[n]$,
+\begin{multline*}
+ |\hat c_e|\le C\Bigl[\dd'_i+\dd_s+|q_{is}|+\frac1\ell\sum_{j:\,M_{js}=1}\dd'_j
+ +\frac1\ell\sum_{t:\,M_{it}=1}\dd_t+\frac1n\sum_j\dd'_j+\frac1n\sum_t\dd_t\\
+ +\frac1\ell\sum_t|q_{it}|+\frac1\ell\sum_j|q_{js}|+\frac1{n\ell}\sum_{j,t}|q_{jt}|\Bigr],
+\end{multline*}
+with $C$ depending only on $(M_0,\gamma)$.
+\end{lema}
+\begin{proof}
+By Proposition~\ref{prop:torres}(d), $\hat c_e=\tauT X_e/(2p)$ with
+$X_e=\sum_{e'}\tauT\varpi_{e'}\mathsf G(e,e')-\varpi_e$. Let $\delta_{e'}=\mathsf G(e',e')-\mathsf G^0$.
+As $p$ is constant, $\varpi_{e'}=\varpi^0+\dot\tau(p)\delta_{e'}$ with $\varpi^0$ constant, and the
+identity $\sum_{e'}\tauT\mathsf G(e,e')=1$ removes $\varpi^0$:
+$X_e=\dot\tau(p)\bigl[\sum_{e'}\tauT\,\delta_{e'}\,\mathsf G(e,e')-\delta_e\bigr]$. Here
+$\tauT/(2p)\le1$ and $0<\dot\tau(p)=(1-2p+2p^2)/(1-2p)^2\le5$, because $p=1/\ell\le\frac13$.
+By~\eqref{eq:Gee} and $\tauT\ell\ge1$, $|\delta_{e'}|\le\dd'_j+\dd_t+2|q_{jt}|$ for $e'=(j,t)$, and
+$\dd',\dd\ge0$. By Proposition~\ref{prop:torres}(d), $|\mathsf G(e,e')|\le3$ if $e'$ shares a line with
+$e$ and $|\mathsf G(e,e')|\le4c_G/n$ otherwise. The cells of the support that share a line with $e$ are
+the $\ell$ cells of row $i$ and the $\ell$ cells of column $s$. With $\tauT\le2/\ell$,
+\begin{multline*}
+ \sum_{e'}\tauT|\delta_{e'}||\mathsf G(e,e')|\le\frac6\ell\Bigl[\ell\,\dd'_i+\ell\,\dd_s
+ +\sum_{t:\,M_{it}=1}(\dd_t+2|q_{it}|)+\sum_{j:\,M_{js}=1}(\dd'_j+2|q_{js}|)\Bigr]\\
+ +\frac{8c_G}{n\ell}\sum_{(j,t)}\bigl(\dd'_j+\dd_t+2|q_{jt}|\bigr),
+\end{multline*}
+and on the support $\sum_{(j,t)}\dd'_j=\ell\sum_j\dd'_j$, $\sum_{(j,t)}\dd_t=\ell\sum_t\dd_t$. The term
+$-\delta_e$ contributes $\dd'_i+\dd_s+2|q_{is}|$.
+\end{proof}

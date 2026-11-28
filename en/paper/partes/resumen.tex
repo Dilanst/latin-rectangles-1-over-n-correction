@@ -1,0 +1,38 @@
+\begin{abstract}
+Let $L_{k,n}$ be the number of $k\times n$ Latin rectangles, $\At_{k,n}$ Li's refined form of the
+Godsil--McKay formula and $R'_{k,n}$ the expression of Hasheminezhad and McKay. The first paper of
+this series proved that $L_{k,n}\sim e^{k/(12n)}R'_{k,n}$ for $k\le cn$ with $c<1$. We determine the
+next term: for $1\le k\le cn$,
+\[
+ L_{k,n}=R'_{k,n}\exp\Bigl\{\frac k{12(n-1)}+O\Bigl(\frac k{n^{5/2}}\Bigr)\Bigr\},
+\]
+so that in the scale of $R'$ the whole second-order correction is the replacement of $n$ by $n-1$, and
+for $k$ proportional to $n$ these corrections add up to the term of order $1/n$ of the logarithm; in the
+scale of $\At$, row $m$ contributes $\psi(\tau)/n+\psi_1(\tau)/n^2$ with $\tau=m/n$,
+$g=\tau/(1-\tau)$, $\psi=(g^2-g)/6$ and $\psi_1=(g^3-3g)/12$. We also show that
+$\log(L_{k,n}/\At_{k,n})=\varphi(k/n)+O(k/n^2)$ for $k\le cn$, where
+$\varphi(x)=\int_0^x\psi(\tau)\,d\tau$, and that
+$\log(L_{k,n}/\At_{k,n})=-k(k-1)/(12n^2)+O(k^3/n^3)$ for $k\le n/4$, which fixes the constant for every
+bounded $k$. For the Latin square we prove that $L(n)\sim e^{1/12}R'_{n-1,n}$ holds if and
+only if the numbers of ways to fill the two halves of the square, cut along a uniform
+$\lfloor n/2\rfloor$-regular support, are asymptotically uncorrelated, in the sense that their
+covariance divided by the product of their means tends to $0$; we conjecture that they are. The
+resulting formula has the form of a conjecture of Timashov, with a different constant. Finally, we
+prove the analogous decoupling law
+when one row is added to a rectangle with a bounded number $a$ of rows: the correlation ratio is
+$1+(a-1)/(4n^4)+O(n^{-5})$. As in the first paper of the series, the method adapts the one
+developed in previous work on the $n$-queens problem. The proofs combine permanent estimates from
+the latest of those papers,
+exchangeable pairs, a second-order computation of the static functional by Gaussian diagrams, and an
+integral representation of the number of permutations that avoid a regular support.
+The main theorems have been formally verified in Lean~4.
+For the square and for one row added to a rectangle of fixed height, the formal proofs use
+hypotheses supplied by results of Canfield and McKay and of O'Neil, respectively.
+
+\medskip\noindent
+\textbf{Keywords:} Latin rectangles; Latin squares; asymptotic enumeration; permanents; exchangeable
+pairs; Erdős Problem 725; formal verification; Lean 4.
+
+\noindent
+\textbf{MSC 2020:} 05B15; 05A16; 60C05; 15A15.
+\end{abstract}

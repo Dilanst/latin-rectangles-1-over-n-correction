@@ -1,0 +1,104 @@
+\section{Preliminaries}\label{sec:base}
+\subsection{Rectangles, masks and normalisations}
+$\Lat_{m,n}$ is the set of $m\times n$ Latin rectangles and $\mu_m$ the uniform law on it. For
+$R\in\Lat_{m,n}$ let $A_R$ be the $n\times n$ matrix with $(A_R)_{is}=1$ if the symbol $s$ occurs in
+column $i$; it is an $m$-regular support. The \emph{residual mask} is $M_R=J-A_R$, which is
+$d$-regular with $d=n-m$, and the number of ways to add a row to $R$ is $\per M_R$. We write
+\[
+ \tau=\frac mn,\qquad g=\frac\tau{1-\tau}=\frac md,\qquad P_R=\frac{M_R}d,\qquad b=P_R-U,\qquad
+ B=b^\top b,\qquad B'=bb^\top,
+\]
+where $U=J/n$. Thus $P_R$ is doubly stochastic, and it is the doubly stochastic scaling of $M_R$.
+The identity $L_{k,n}=\prod_{m<k}\E_{\mu_m}\per M_R$ reduces the count to one row at a time; in the
+normalisation of~\cite{m1}, $\log(L_{k,n}/\At_{k,n})=\sum_{m<k}\log\E_{\mu_m}e^{Y_R}$ with
+$Y_R=\log(\per M_R/D_m)$ and $D_m=n!\,(1-\tau)^ne^{g/2}$ \cite[Lemma~3.1]{m1}.
+
+The two normalisations $\At_{k,n}$ and $R'_{k,n}$ of the introduction differ by an explicit factor:
+by~\cite[Lemma~10.1]{m1}, row $m$ contributes $\alpha(\tau)/n+O(n^{-2})$ to $\log(\At/R')$, with
+$\alpha+\psi=\frac1{12}$. This is why $\varphi(k/n)$ in the scale of $\At$ becomes $k/(12n)$ in the
+scale of $R'$. We use from~\cite{m1} its Corollary~1.3(a), which reads: let $0<c<1$; for $n\ge n_A$ and
+$1\le k\le cn$, with $C$ depending only on $c$,
+\begin{equation}\label{eq:escalaHM}
+ \Bigl|\log\frac{L_{k,n}}{R'_{k,n}}-\frac k{12n}\Bigr|\le\frac{C\,k}{n^{3/2}} .
+\end{equation}
+
+\subsection{The static estimate}
+Let $D$ be a doubly stochastic matrix of order $K$, $b=D-U_K$, $B=b^\top b$, and
+\[
+ \mathcal E(D)=\log\frac{K^K\per D}{K!}+\tfrac12\log\det(I-B).
+\]
+We say that $D$ belongs to the class $(M_0,\gamma)$, with $M_0\ge1$ and $0<\gamma\le1$, if its entries
+are at most $M_0/K$ and $\|b\|_{\rm op}\le1-\gamma$. Let $B_0$ be the symmetric matrix of order $2K$
+with zero diagonal blocks and off-diagonal blocks $b$ and $b^\top$; its rows and columns, the
+\emph{lines}, are the $K$ rows and the $K$ columns of $D$. Let $\K(s)=sB_0(I+sB_0)^{-1}$, $\K=\K(1)$
+and $h(s)=\det(I-s^2B)^{-1/2}$. The eigenvalues of $B_0$ are the singular values of $b$ and their
+negatives. Hence $\K(s)$ is defined wherever $I+sB_0$ is invertible, in particular for
+$|s|\,\|b\|_{\rm op}<1$; for these $s$ we take for $h(s)$ the branch given by the convergent series
+$\log h(s)=\sum_{j\ge1}s^{2j}\tr B^j/(2j)$. In the class $(M_0,\gamma)$ this disc contains every $s$
+with $|s|(1-\gamma)<1$, in particular $s=1$; if $\gamma=1$, then $b=0$, $\K(s)=0$ and $h(s)=1$ for
+every $s$.
+
+\begin{proposicion}[Static estimate $(L^*)$]\label{prop:Lestrella}
+By~\cite[Appendix~H]{m5}, there are $K_1$ and $C_1$, depending only on $(M_0,\gamma)$, such that
+for every $D$ of the class
+$(M_0,\gamma)$ with $K\ge K_1$,
+\begin{gather*}
+ \Bigl|\mathcal E(D)-\frac{\fe(KD)}K\Bigr|\le\frac{C_1}{K^2},\qquad
+ \fe=\mathfrak f(1)+\frac{h''(1)}{2h(1)},\\
+ \frac{\mathfrak f(s)}K=-\frac34\sum_a\K_{aa}^2+\sum_{a,a'}\Bigl(\tfrac12\K_{aa}\K_{aa'}\K_{a'a'}
+ +\tfrac13\K_{aa'}^3\Bigr),
+\end{gather*}
+where $a,a'$ run over the $2K$ lines and the entries of $\K$ are taken at $s$.
+\end{proposicion}
+For the residual mask of $R\in\Lat_{m,n}$ with $m\le cn$, the entries of $P_R$ are at most
+$1/((1-c)n)$, so that $M_0=1/(1-c)$, and the gap holds with very high probability under
+$\mu_m$~\cite[Lemma~5.1]{m1}; for $m\le n/4$ it holds for every $R$. On a residual mask with a gap,
+$\fe(nP_R)=\fz(\tau)+O(\tr B^2)$ with $\fz(\tau)=-\tau(1+\tau)/(6(1-\tau)^2)$
+\cite[Lemma~3.3]{m1}.
+
+\subsection{The expansion behind \texorpdfstring{$(L^*)$}{(L*)}}\label{sec:hechos}
+Sections~\ref{sec:estatica} and~\ref{sec:sublineal} use four steps of the proof of
+Proposition~\ref{prop:Lestrella}. Let
+\[
+ \mathcal R_b(s)=\sum_{\ell=0}^Ks^\ell\sum_{|I|=|V|=\ell}\per b[I,V],\qquad
+ F(w)=(1+w)e^{-w+w^2/2}=\sum_{g\ge0}\phi_gw^g,
+\]
+where $I$ and $V$ run over sets of rows and of columns; thus $\phi_0=1$, $\phi_1=\phi_2=0$,
+$\phi_3=\frac13$, $\phi_4=-\frac14$, $\phi_5=\frac15$ and $\phi_6=-\frac19$.
+Let $\widetilde{\E}$ be the formal Wick functional with covariance $\K(s)$ on variables $w_a$ indexed
+by the lines. Since $\K(s)$ need not be positive semidefinite, $\widetilde{\E}$ is not the mean of a
+real Gaussian vector: it is defined by Wick's rule, as an identity of formal power series in the
+entries of the covariance, as in the proof of~\cite[Lemma~A.5]{m1}.
+Wick's rule
+expands $\widetilde{\E}\prod_aF(w_a)$ as a sum of \emph{diagrams}: distinct lines $a_1,\dots,a_v$ with
+degrees
+$g_i\ge3$ and a pairing of the $\sum g_i$ half-edges; the value of a diagram is $\prod_i\phi_{g_i}$
+times the product of the entries $\K_{aa'}(s)$ of its pairs, and its \emph{excess} is the number of
+pairs minus $v$. Expanding each entry $\K(st)=\sum_{r\ge1}(-1)^{r-1}(st)^rB_0^r$, let $f_m^{(j)}(s)$
+be the coefficient of $t^m$ in the sum of the diagrams of excess $j$. Let $T$ have the gamma law with
+parameter $K+1$, $\delta=\gamma/4$, $r_0=1+\gamma/4$ and $q=(1+\delta)r_0$.
+
+\begin{proposicion}[Four steps of the proof of $(L^*)$]\label{prop:hechos}
+Let $D$ be of the class $(M_0,\gamma)$. There are $K_0$, $\kappa$, $\kappa_0$, $\kappa_1$, $C_F$ and
+$c_F>0$, depending only on $(M_0,\gamma)$, such that for $K\ge K_0$, with $N=\lceil\kappa\sqrt K\rceil$:
+\begin{itemize}
+\item[\textup{(F1)}] $K^K\per D/K!=\E\,\mathcal R_b(K/T)$;
+\item[\textup{(F2)}] as power series in $s$, $\mathcal R_b(s)=h(s)\,\mathcal W_b(s)$, where the
+coefficients of $\mathcal W_b$ are the sums of the diagrams; the series converges for $|s|\le q$, and
+there $|\K_{aa'}(s)|\le\kappa_0/K$ and $\sum_{a'}|\K_{aa'}(s)|\le\kappa_1$ for all lines $a,a'$;
+\item[\textup{(F3)}] for $s\in[1-\delta,1+\delta]$,
+\[
+ \mathcal W_b(s)-1-\frac{\mathfrak f(s)}K=-\frac56\sum_a\K_{aa}(s)^3+\sum_{m\le N}f_m^{(2)}(s)+E_3(s),
+ \qquad|E_3(s)|\le\frac{C_F}{K^3},
+\]
+the series $\sum_mf_m^{(2)}(s)$ of the class of excess two converges absolutely to the sum of the
+diagrams of excess two, $\sum_m|f_m^{(2)}(s)|\le C_FK^{-2}$, and $\sum_{m>N}|f_m^{(2)}(s)|\le
+C_Fr_0^{-N}K^{-2}$;
+\item[\textup{(F4)}] $\E\bigl[|\mathcal R_b(K/T)|;\ |K/T-1|>\delta\bigr]\le C_F\exp(-c_FK+C_F\sqrt K)$.
+\end{itemize}
+\end{proposicion}
+These are steps of the proof of $(L^*)$ in~\cite[Appendix~H]{m5}; there, the bounds for the
+propagator in~(F2), the bound for the classes of excess $j\ge3$ contained in $E_3$, the tails and the
+bound~(F4) are stated in one sentence each. Complete proofs, uniform in the class $(M_0,\gamma)$, are
+given in~\cite[Appendix~A]{m1}. The tail of the class of excess two is smaller than any power of $K$,
+because $N$ is of order $\sqrt K$.

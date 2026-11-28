@@ -1,0 +1,107 @@
+\subsection{Triple intersections and a first bound for the cubic trace}
+Let $t=t_{123}(R)=|S_1\cap S_2\cap S_3|$, $p_1=\{1,2\}$, $p_2=\{1,3\}$, $p_3=\{2,3\}$, and for a row
+$r$ write $S_i^-=S_i(R^{-r})$ and
+$e_r(\sigma)=\uno[\sigma(1)\in S_2^-\cap S_3^-]+\uno[\sigma(2)\in S_1^-\cap S_3^-]
++\uno[\sigma(3)\in S_1^-\cap S_2^-]$.
+
+\begin{lema}[Triple intersections]\label{lem:triples}
+For $2\le m\le cn$, $\Var_{\mu_m}t_{123}\le Cn$.
+\end{lema}
+\begin{proof}
+If $m=2$ then $t=0$; let $m\ge3$ and let $(R,R')$ be the pair of (M6).
+
+\emph{Identities.} A symbol enters the triple intersection when row $r$ is added if and only if that
+row puts it in one of the three columns and the other two already contain it; so
+$t(R)=t(R^{-r})+e_r(\sigma_r)$. A symbol of $S_1\cap S_2\cap S_3$ occupies the three columns in three
+distinct rows, each of which counts it once: $\sum_re_r(\sigma_r)=3t$ and $\sum_rt(R^{-r})=(m-3)t$.
+
+\emph{Regression of $t$.} Given $R^{-r}$, the cell $(1,s)$ lies in the support of the mask if
+$s\notin S_1^-$, and there are $\cod_{p_3}(R^{-r})-t(R^{-r})$ symbols in
+$(S_2^-\cap S_3^-)\setminus S_1^-$. By (M5), on $\G$,
+\[
+ \E[e_r(\sigma')\mid R^{-r}]=\frac1\ell\Bigl(\sum_p\cod_p(R^{-r})-3t(R^{-r})\Bigr)+\vartheta_r,\qquad
+ |\vartheta_r|\le\frac{3mC_U}{\ell n}\le\frac{3M_0C_U}n,
+\]
+and always $|\vartheta_r|\le3+3M_0$. Since $t(R)-t(R')=e_r(\sigma_r)-e_r(\sigma')$ and $\ell+m-3=n-2$,
+\[
+ \E[t-t'\mid R]=\lambda_3\,t-\frac{m-2}{m\ell}\sum_p\cod_p-\frac1m\sum_r\vartheta_r,\qquad
+ \lambda_3=\frac{3(n-2)}{m\ell}.
+\]
+
+\emph{A combination with a linear regression.} Let $\kappa=(m-2)/(n-4)$ and
+$f=t-\kappa\sum_p\cod_p$. Since $\lambda_3-\lamR=(n-4)/(m\ell)$, this choice gives
+$(m-2)/(m\ell)+\kappa\lamR=\kappa\lambda_3$, and by~\eqref{eq:regresion}
+$\E[f-f'\mid R]=\lambda_3(f-f_*)+\zeta(R)$ with a constant $f_*$ and
+$\zeta=-m^{-1}\sum_r\vartheta_r-\kappa\sum_p\xi_p$. For large $n$, $\kappa\le2$; then $|\zeta|\le C/n$ on
+$\G$ and $|\zeta|\le3+27M_0$ always, so that $\|\zeta\|_2\le C/n$ by (M3).
+
+\emph{The variance.} Let $\bar f=f-\E f$. By exchangeability $\E[(f-f')\bar f]=\frac12\E(f-f')^2$, and
+by the regression $\E[(f-f')\bar f]=\lambda_3\Var f+\E[\bar f\zeta]$. Since
+$|e_r(\sigma_r)-e_r(\sigma')|\le3$ and $|\Delta_p|\le2$, $|f-f'|\le3+6\kappa\le15$. With
+$1/\lambda_3\le n$ and $v=(\Var f)^{1/2}$ we get $v^2\le\lambda_3^{-1}(\frac{225}2+Cv/n)\le113\,n+Cv$,
+hence $\Var f\le Cn$. Finally $\Var t\le2\Var f+2\kappa^2\Var(\sum_p\cod_p)\le2\Var f+72\,n$.
+\end{proof}
+The proof uses Li's pair and Chatterjee's inequality only through (M2) and (M3), that is, through the
+good event and the bound $\Var\cod\le n$; the same concentration argument applies to $t$.
+
+\begin{proposicion}[Cyclic third moment, first bound]\label{prop:tercer}
+For $1\le m\le cn$, the mean $\E_{\mu_m}[X_{12}X_{13}X_{23}]$ has absolute value at most $Cn$.
+\end{proposicion}
+\begin{proof}
+If $m=1$ then $X_{ii'}=-1/n$. Let $m\ge2$, $\bar Z_i=\bar Z_{p_i}$, $\Delta_i=\Delta_{p_i}$,
+$\xi_i=\xi_{p_i}$ and $W=\bar Z_1\bar Z_2\bar Z_3$. With $W'=\prod_i(\bar Z_i-\Delta_i)$, $\E W=\E W'$
+and~\eqref{eq:regresion} give, with $\{i,j,k\}=\{1,2,3\}$,
+\begin{equation}\label{eq:identidad-W}
+ 3\lamR\,\E W=\sum_i\E[\bar Z_i\Delta_j\Delta_k]-\sum_i\E[\xi_i\bar Z_j\bar Z_k]
+ -\E[\Delta_1\Delta_2\Delta_3].
+\end{equation}
+Here $|\Delta_1\Delta_2\Delta_3|\le8$, and $|\E[\xi_i\bar Z_j\bar Z_k]|\le C$ by (M2), (M3) and (M6).
+By the symmetry between columns the three terms $\E[\bar Z_i\Delta_j\Delta_k]$ are equal; consider
+$\E[\bar Z_1\Delta_2\Delta_3]$. The pairs $p_2$ and $p_3$ share column $3$. For a row $r$ let
+\[
+ A_1=\uno[\sigma(1)\in S_3^-],\quad A_2=\uno[\sigma(3)\in S_1^-],\quad
+ B_1=\uno[\sigma(2)\in S_3^-],\quad B_2=\uno[\sigma(3)\in S_2^-],
+\]
+so that $\cod_{p_2}(R)-\cod_{p_2}(R^{-r})=A_1+A_2$ and $\cod_{p_3}(R)-\cod_{p_3}(R^{-r})=B_1+B_2$ at
+$\sigma=\sigma_r$. Given $(r,R^{-r})$, $\sigma_r$ and $\sigma'$ are independent with the same law, so
+$\E[\Delta_2\Delta_3\mid r,R^{-r}]=2\Cov(A_1+A_2,B_1+B_2\mid R^{-r})$. Let $N_1=|S_1^-\setminus S_3^-|$,
+$N_2=|S_2^-\setminus S_3^-|$, $N_{12}=|(S_1^-\cap S_2^-)\setminus S_3^-|$ and
+$Q_r=N_{12}/\ell-N_1N_2/\ell^2$. On $\G$, by (M5): $A_2$ and $B_2$ depend on the same cell, and
+$\Cov(A_2,B_2)=Q_r+O(1/n)$; the cells $(1,s)$, $s\in S_3^-\setminus S_1^-$, and $(3,s')$,
+$s'\in S_2^-\setminus S_3^-$, lie in distinct rows and columns of the mask, so
+$|\Cov(A_1,B_2)|\le(m^2/\ell^2)(4C_U/n)$, and likewise for $(A_2,B_1)$; for $(A_1,B_1)$ the pairs of
+cells with distinct symbols give $O(1/n)$ in the same way, and the pairs with the same symbol have joint
+probability zero and contribute at most $m(1+C_U/n)^2/\ell^2\le C/n$ to the product of the marginals.
+Hence $\E[\Delta_2\Delta_3\mid r,R^{-r}]=2Q_r+\varrho_r$, with $|\varrho_r|\le C/n$ when $R\in\G$
+and $|\varrho_r|\le C$ always.
+
+Let $\bar Z_1^-=\cod_{p_1}(R^{-r})-m(m-1)/(n-1)$. Since $0\le\bar Z_1-\bar Z_1^-\le2$,
+$|\E[\bar Z_1\Delta_2\Delta_3]-\E[\bar Z_1^-(2Q_r+\varrho_r)]|\le8$, and
+$|\E[\bar Z_1^-\varrho_r]|\le C$ because $\|\bar Z_1^-\|_2\le\sqrt n+2$. Let $q_*=\E N_{12}/\ell-
+\E N_1\,\E N_2/\ell^2$. Now $N_1=m-1-\cod_{p_2}(R^{-r})$, $N_2=m-1-\cod_{p_3}(R^{-r})$ and
+$N_{12}=\cod_{p_1}(R^{-r})-t(R^{-r})$; removing a row lowers a codegree by at most $2$ and $t$ by at
+most $3$, so by (M2) and Lemma~\ref{lem:triples} the three have standard deviation at most $C\sqrt n$,
+and $\|Q_r-q_*\|_2\le C\sqrt n/\ell\le C/\sqrt n$ (because $N_1/\ell,\E N_2/\ell\le M_0$). As
+$|\E\bar Z_1^-|=2(m-1)/(n-1)$ and $|q_*|\le M_0+M_0^2$, $|\E[\bar Z_1^-Q_r]|\le C$. Thus the right-hand
+side of~\eqref{eq:identidad-W} is bounded, and $1/(3\lamR)\le n$ gives $|\E W|\le Cn$. Finally, with
+$x_0=md/(n(n-1))\in[0,\frac12]$, $X_p=\bar Z_p-x_0$ and
+\begin{equation}\label{eq:XW}
+ \E[X_{12}X_{13}X_{23}]=\E W-3x_0\Cov(\cod_{p_1},\cod_{p_2})-x_0^3,
+\end{equation}
+where $\Cov(\cod_{p_1},\cod_{p_2})=-\Var\cod/(n-2)$ because $\sum_{j\ne1}|S_1\cap S_j|=m(m-1)$ is
+constant and the law is symmetric in the columns.
+\end{proof}
+
+\begin{corolario}[The cubic trace, first bound]\label{cor:traza}
+For every $R$,
+\begin{equation}\label{eq:traza3}
+ \tr B^3=\frac{g^3}{n^2}+\frac{3g}n\cdot\frac{F_R}{d^4}+\frac1{d^6}\sum_{i,j,l\ \text{distinct}}
+ X_{ij}X_{jl}X_{li},
+\end{equation}
+and for $1\le m\le cn$, $|\E_{\mu_m}\tr B^3|\le C/n^2$.
+\end{corolario}
+\begin{proof}
+$\tr B^3=\tr B'^3=\sum_{i,j,l}B'_{ij}B'_{jl}B'_{li}$; separate the indices according to their
+coincidences and use (M1). By the symmetry between columns, the mean of the last sum is
+$n(n-1)(n-2)\E[X_{12}X_{13}X_{23}]$; and $g\le M_0$, $d\ge n/M_0$, $\E F_R/d^4\le\E\varepsilon_R\le C/n$.
+\end{proof}
