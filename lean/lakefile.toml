@@ -1,0 +1,10 @@
+name = "Erdos725Articulo2"
+version = "0.1.0"
+defaultTargets = ["Erdos725Articulo2"]
+
+[[require]]
+name = "Erdos725Articulo1"
+path = "base/articulo1"
+
+[[lean_lib]]
+name = "Erdos725Articulo2"
